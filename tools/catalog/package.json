@@ -1,0 +1,17 @@
+{
+  "name": "catalog",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Checks libraries.json against npm and the installed effect, and writes the README, docs/ and the pick-effect-library skill from it.",
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "devDependencies": {
+    "@effect/platform-node": "catalog:stack",
+    "@r_masseater/node-repo": "catalog:",
+    "@types/node": "catalog:",
+    "effect": "catalog:stack",
+    "vite-plus": "catalog:stack"
+  }
+}

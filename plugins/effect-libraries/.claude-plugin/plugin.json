@@ -1,0 +1,11 @@
+{
+  "name": "effect-libraries",
+  "description": "Tells Claude which Effect 4 module or package to use for a task, from the list in masseater/awesome-effect-ts-libraries.",
+  "author": {
+    "name": "masseater",
+    "url": "https://github.com/masseater"
+  },
+  "homepage": "https://github.com/masseater/awesome-effect-ts-libraries",
+  "repository": "https://github.com/masseater/awesome-effect-ts-libraries",
+  "license": "AGPL-3.0-only"
+}
