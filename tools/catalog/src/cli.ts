@@ -15,19 +15,24 @@ import { Command, Flag } from "effect/cli";
 import type { HttpClient, HttpClientError } from "effect/http";
 
 import type { Catalog, Entry } from "./catalog.ts";
-import { CatalogJson, moduleDir, replacementProblems } from "./catalog.ts";
+import { CatalogJson, moduleDir, catalogProblems } from "./catalog.ts";
 import type { Finding } from "./findings.ts";
 import { packageFindings, toolFindings } from "./findings.ts";
 import { fetchPackage } from "./npm-registry.ts";
 import { CATALOG_FILE, DOCS_DIR, README_FILE, REFERENCES_DIR, SKILL_FILE } from "./paths.ts";
 import {
+  CAPABILITIES_PAGE,
   REPLACEMENTS_PAGE,
+  SHOWCASE_PAGE,
   pageOf,
+  renderCapabilitiesDoc,
+  renderCapabilitiesReference,
   renderDoc,
   renderReadme,
   renderReference,
   renderReplacementsDoc,
   renderReplacementsReference,
+  renderShowcaseDoc,
   renderSkill,
 } from "./render.ts";
 
@@ -67,7 +72,7 @@ const readCatalog = Effect.gen(function* reading() {
   const fs = yield* FileSystem.FileSystem;
   const text = yield* fs.readFileString(CATALOG_FILE);
   const catalog = yield* Schema.decodeEffect(CatalogJson)(text);
-  const problems = replacementProblems(catalog);
+  const problems = catalogProblems(catalog);
   const message = pipe(problems, Arr.join("; "));
   yield* Arr.match(problems, {
     onEmpty: () => Effect.void,
@@ -187,6 +192,9 @@ const outputsOf = (catalog: Catalog): readonly Output[] => [
   { file: SKILL_FILE, text: renderSkill(catalog) },
   { file: `${DOCS_DIR}${REPLACEMENTS_PAGE}`, text: renderReplacementsDoc(catalog) },
   { file: `${REFERENCES_DIR}${REPLACEMENTS_PAGE}`, text: renderReplacementsReference(catalog) },
+  { file: `${DOCS_DIR}${CAPABILITIES_PAGE}`, text: renderCapabilitiesDoc(catalog) },
+  { file: `${REFERENCES_DIR}${CAPABILITIES_PAGE}`, text: renderCapabilitiesReference(catalog) },
+  { file: `${DOCS_DIR}${SHOWCASE_PAGE}`, text: renderShowcaseDoc(catalog) },
   ...pipe(
     catalog.categories,
     Arr.map((category) => ({ file: `${DOCS_DIR}${pageOf(category)}`, text: renderDoc(category) })),

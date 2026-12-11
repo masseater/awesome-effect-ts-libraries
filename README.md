@@ -34,6 +34,14 @@ Only Effect 4 is listed. Every package here depends on an `effect` range that in
 
 The [replacement table](docs/replacing-common-libraries.md) maps libraries that TypeScript projects commonly use, such as zod, Hono, Drizzle, better-auth, Pulumi and agent frameworks, to the Effect module or package to use instead, and says where Effect has none.
 
+## What Effect makes possible
+
+[What Effect makes possible](docs/what-effect-makes-possible.md) lists what Effect adds rather than replaces, such as interruption, structured concurrency, scoped resources, in-memory transactions, durable workflows and test time, with the modules that do it.
+
+## Built with Effect
+
+[Built with Effect](docs/built-with-effect.md) lists sites, apps and library families written with Effect 4.
+
 ## Using the list from Claude Code
 
 The same list is the `pick-effect-library` skill of the `effect-libraries` plugin in this repository's marketplace.

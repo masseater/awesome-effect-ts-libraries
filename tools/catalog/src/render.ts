@@ -1,6 +1,6 @@
 import { Array as Arr, Match, Option, Order, String as Str, pipe } from "effect";
 
-import type { Catalog, Category, Entry, Replacement } from "./catalog.ts";
+import type { Capability, Catalog, Category, Entry, Replacement, Showcase } from "./catalog.ts";
 import { findEntry, moduleDir } from "./catalog.ts";
 
 /** @hime5 catalog.render.source-root */
@@ -22,6 +22,20 @@ const REPLACEMENTS_TITLE = "Replacing common libraries";
 const REPLACEMENTS_NEED =
   "Each row names libraries that TypeScript projects commonly use and what an Effect 4 program uses instead, with the modules of `effect` first. Native means the replacement is written in Effect, wrapper that it wraps the same library or service, build that you assemble it from the modules listed, and none that Effect has nothing for it.";
 
+/** @hime5 catalog.render.capabilities-title */
+const CAPABILITIES_TITLE = "What Effect makes possible";
+
+/** @hime5 catalog.render.capabilities-need */
+const CAPABILITIES_NEED =
+  "Things an Effect 4 program can do with `effect` and the official packages that plain TypeScript has no library for, because they need errors, services, resources and concurrency to be tracked by one runtime. Each row names what becomes possible and the modules that do it.";
+
+/** @hime5 catalog.render.showcase-title */
+const SHOWCASE_TITLE = "Built with Effect";
+
+/** @hime5 catalog.render.showcase-need */
+const SHOWCASE_NEED =
+  "Sites, apps and library families written with Effect 4, to read as examples of how real code puts the modules together.";
+
 /** @hime5 catalog.render.fit-label */
 const FIT_LABEL: Readonly<Record<Replacement["fit"], string>> = {
   native: "Native",
@@ -39,6 +53,12 @@ export const pageOf = (category: Category): string => `${anchorOf(category.title
 
 /** @hime5 catalog.render.replacements-page */
 export const REPLACEMENTS_PAGE = `${anchorOf(REPLACEMENTS_TITLE)}.md`;
+
+/** @hime5 catalog.render.capabilities-page */
+export const CAPABILITIES_PAGE = `${anchorOf(CAPABILITIES_TITLE)}.md`;
+
+/** @hime5 catalog.render.showcase-page */
+export const SHOWCASE_PAGE = `${anchorOf(SHOWCASE_TITLE)}.md`;
 
 const npmLink = (name: string): string => `[\`${name}\`](${NPM_ROOT}${name})`;
 
@@ -138,6 +158,14 @@ export const renderReadme = (catalog: Catalog): string =>
     "",
     `The [replacement table](docs/${REPLACEMENTS_PAGE}) maps libraries that TypeScript projects commonly use, such as zod, Hono, Drizzle, better-auth, Pulumi and agent frameworks, to the Effect module or package to use instead, and says where Effect has none.`,
     "",
+    `## ${CAPABILITIES_TITLE}`,
+    "",
+    `[${CAPABILITIES_TITLE}](docs/${CAPABILITIES_PAGE}) lists what Effect adds rather than replaces, such as interruption, structured concurrency, scoped resources, in-memory transactions, durable workflows and test time, with the modules that do it.`,
+    "",
+    `## ${SHOWCASE_TITLE}`,
+    "",
+    `[${SHOWCASE_TITLE}](docs/${SHOWCASE_PAGE}) lists sites, apps and library families written with Effect 4.`,
+    "",
     "## Using the list from Claude Code",
     "",
     "The same list is the `pick-effect-library` skill of the `effect-libraries` plugin in this repository's marketplace.",
@@ -168,6 +196,8 @@ export const renderSkill = (catalog: Catalog): string =>
     "",
     `When the project uses or is about to add a common library such as zod, Hono, Drizzle, pino or the Vercel AI SDK, read [${REPLACEMENTS_TITLE}](references/${REPLACEMENTS_PAGE}) first.`,
     "",
+    `When deciding whether Effect is worth it for a part of the program, or looking for what Effect adds beyond replacing a library, read [${CAPABILITIES_TITLE}](references/${CAPABILITIES_PAGE}).`,
+    "",
     "Read the page of the task at hand:",
     "",
     ...pipe(
@@ -189,14 +219,20 @@ const replacementCells =
     replacement.pick,
   ];
 
-/** @hime5 catalog.render.table-head */
-const TABLE_HEAD = ["Need", "Instead of", "Use", "Fit", "How"];
+/** @hime5 catalog.render.replacements-head */
+const REPLACEMENTS_HEAD = ["Need", "Instead of", "Use", "Fit", "How"];
+
+/** @hime5 catalog.render.capabilities-head */
+const CAPABILITIES_HEAD = ["What you can do", "Use", "How"];
 
 const tableRow = (cells: readonly string[]): string => `| ${pipe(cells, Arr.join(" | "))} |`;
 
-const table = (rows: readonly (readonly string[])[]): readonly string[] => {
+const table = (
+  heads: readonly string[],
+  rows: readonly (readonly string[])[],
+): readonly string[] => {
   const widths = pipe(
-    TABLE_HEAD,
+    heads,
     Arr.map((head, column) => {
       const cellOf = (row: readonly string[]): string =>
         pipe(
@@ -218,7 +254,7 @@ const table = (rows: readonly (readonly string[])[]): readonly string[] => {
     Arr.map((width) => pipe("-", Str.repeat(width))),
   );
   return [
-    tableRow(padded(TABLE_HEAD)),
+    tableRow(padded(heads)),
     tableRow(rule),
     ...pipe(rows, Arr.map(padded), Arr.map(tableRow)),
   ];
@@ -226,7 +262,14 @@ const table = (rows: readonly (readonly string[])[]): readonly string[] => {
 
 export const renderReplacementsDoc = (catalog: Catalog): string => {
   const rows = pipe(catalog.replacements, Arr.map(replacementCells(catalog)));
-  return lines([`# ${REPLACEMENTS_TITLE}`, "", REPLACEMENTS_NEED, "", ...table(rows), ""]);
+  return lines([
+    `# ${REPLACEMENTS_TITLE}`,
+    "",
+    REPLACEMENTS_NEED,
+    "",
+    ...table(REPLACEMENTS_HEAD, rows),
+    "",
+  ]);
 };
 
 const replacementLine = (replacement: Replacement): string =>
@@ -248,5 +291,55 @@ export const renderReplacementsReference = (catalog: Catalog): string =>
     REPLACEMENTS_NEED,
     "",
     ...pipe(catalog.replacements, Arr.map(replacementLine)),
+    "",
+  ]);
+
+const capabilityCells =
+  (catalog: Catalog) =>
+  (capability: Capability): readonly string[] => [
+    capability.need,
+    pipe(capability.use, Arr.map(linkOfUse(catalog)), Arr.join(", ")),
+    capability.pick,
+  ];
+
+export const renderCapabilitiesDoc = (catalog: Catalog): string => {
+  const rows = pipe(catalog.capabilities, Arr.map(capabilityCells(catalog)));
+  return lines([
+    `# ${CAPABILITIES_TITLE}`,
+    "",
+    CAPABILITIES_NEED,
+    "",
+    ...table(CAPABILITIES_HEAD, rows),
+    "",
+  ]);
+};
+
+const capabilityLine = (capability: Capability): string =>
+  `- ${capability.need}: use ${codes(capability.use)}. ${capability.pick}`;
+
+export const renderCapabilitiesReference = (catalog: Catalog): string =>
+  lines([
+    "---",
+    "description: Read when deciding whether Effect is worth it for part of a program, or when looking for what Effect adds beyond replacing a library.",
+    "---",
+    "",
+    `# ${CAPABILITIES_TITLE}`,
+    "",
+    CAPABILITIES_NEED,
+    "",
+    ...pipe(catalog.capabilities, Arr.map(capabilityLine)),
+    "",
+  ]);
+
+const showcaseLine = (showcase: Showcase): string =>
+  `- [${showcase.name}](${showcase.url}) - ${showcase.summary}`;
+
+export const renderShowcaseDoc = (catalog: Catalog): string =>
+  lines([
+    `# ${SHOWCASE_TITLE}`,
+    "",
+    SHOWCASE_NEED,
+    "",
+    ...pipe(catalog.showcase, Arr.map(showcaseLine)),
     "",
   ]);

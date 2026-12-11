@@ -1,25 +1,26 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import type { Catalog } from "./catalog.ts";
-import { replacementProblems } from "./catalog.ts";
+import type { Catalog, Category } from "./catalog.ts";
+import { catalogProblems } from "./catalog.ts";
+
+/** @hime5 catalog.catalog-test.category */
+const category: Category = {
+  title: "Calling HTTP",
+  need: "Call services.",
+  entries: [
+    {
+      kind: "module",
+      path: "effect/http",
+      modules: ["HttpClient"],
+      summary: "A client.",
+      pick: "Use it.",
+    },
+  ],
+};
 
 /** @hime5 catalog.catalog-test.catalog */
 const catalog: Catalog = {
-  categories: [
-    {
-      title: "Calling HTTP",
-      need: "Call services.",
-      entries: [
-        {
-          kind: "module",
-          path: "effect/http",
-          modules: ["HttpClient"],
-          summary: "A client.",
-          pick: "Use it.",
-        },
-      ],
-    },
-  ],
+  categories: [category],
   replacements: [
     {
       need: "HTTP clients",
@@ -29,11 +30,15 @@ const catalog: Catalog = {
       pick: "Use it.",
     },
   ],
+  capabilities: [
+    { need: "Cancel requests", use: ["effect/http/HttpClient"], pick: "Interrupt it." },
+  ],
+  showcase: [],
 };
 
-describe("replacementProblems", () => {
+describe("catalogProblems", () => {
   it("accepts replacements that name listed entries", () => {
-    expect(replacementProblems(catalog)).toStrictEqual([]);
+    expect(catalogProblems(catalog)).toStrictEqual([]);
   });
 
   it("reports a replacement that no entry lists and a fit that contradicts the list", () => {
@@ -44,9 +49,57 @@ describe("replacementProblems", () => {
       ],
     };
 
-    expect(replacementProblems(broken)).toStrictEqual([
+    expect(catalogProblems(broken)).toStrictEqual([
       '"Clients" must list replacements unless its fit is none, and none otherwise',
       '"Clients" uses effect/http/Missing, which no entry lists',
+    ]);
+  });
+});
+
+describe("catalogProblems on capabilities and order", () => {
+  it("reports a capability that names nothing or something unlisted", () => {
+    const broken: Catalog = {
+      ...catalog,
+      capabilities: [
+        { need: "Nothing", use: [], pick: "" },
+        { need: "Missing", use: ["effect/Missing"], pick: "" },
+      ],
+    };
+
+    expect(catalogProblems(broken)).toStrictEqual([
+      '"Nothing" must name what to use',
+      '"Missing" uses effect/Missing, which no entry lists',
+    ]);
+  });
+
+  it("reports entries and uses that put community or official packages before modules", () => {
+    const broken: Catalog = {
+      ...catalog,
+      categories: [
+        {
+          ...category,
+          entries: [
+            { kind: "package", name: "@effect/vitest", summary: "", pick: "" },
+            ...category.entries,
+          ],
+        },
+      ],
+      replacements: [
+        {
+          need: "Tests",
+          instead: ["jest"],
+          use: ["@effect/vitest", "effect/http/HttpClient"],
+          fit: "wrapper",
+          pick: "",
+        },
+      ],
+    };
+    const message =
+      "must list effect modules first, then @effect/* packages, then community packages";
+
+    expect(catalogProblems(broken)).toStrictEqual([
+      `"Calling HTTP" ${message}`,
+      `"Tests" ${message}`,
     ]);
   });
 });
