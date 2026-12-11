@@ -10,7 +10,8 @@ import {
   String as Str,
   pipe,
 } from "effect";
-import { HttpClient, HttpClientResponse } from "effect/http";
+
+import { NOT_FOUND, fetchResponse } from "./rate-limit.ts";
 
 /** @hime5 catalog.npm-registry.registry */
 const REGISTRY = "https://registry.npmjs.org/";
@@ -42,9 +43,6 @@ export type PublishedPackage = Readonly<{
   publishedAt: Option.Option<DateTime.Utc>;
   dependencies: readonly string[];
 }>;
-
-/** @hime5 catalog.npm-registry.not-found-status */
-const NOT_FOUND = 404;
 
 const namesIn = (
   dependencies: Record.ReadonlyRecord<string, string> | undefined,
@@ -98,15 +96,12 @@ const publishedOf = (packument: typeof Packument.Type): PublishedPackage => {
 };
 
 const fetchPackage = Effect.fn("fetchPackage")(function* fetching(name: string) {
-  const client = yield* HttpClient.HttpClient;
-  const response = yield* client.get(`${REGISTRY}${pipe(name, Str.replace("/", "%2f"))}`);
+  const response = yield* fetchResponse(`${REGISTRY}${pipe(name, Str.replace("/", "%2f"))}`);
   if (response.status === NOT_FOUND) {
     return Option.none<PublishedPackage>();
   }
   const packument = yield* pipe(
-    response,
-    HttpClientResponse.filterStatusOk,
-    Effect.flatMap((ok) => ok.json),
+    response.json,
     Effect.flatMap(Schema.decodeUnknownEffect(Packument)),
   );
   return Option.some(publishedOf(packument));

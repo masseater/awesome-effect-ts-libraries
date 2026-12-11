@@ -11,12 +11,12 @@ describe("missingHeadings", () => {
   });
 
   it("names the sections a report leaves out, without counting a heading inside a line", () => {
-    const report = Arr.join(["## Pull request", "None.", "Skipped ## Candidates."], "\n");
+    const report = Arr.join(["## Commits", "None.", "Skipped ## Candidates."], "\n");
 
     expect(missingHeadings(report)).toStrictEqual(
       pipe(
         REPORT_HEADINGS,
-        Arr.filter((heading) => heading !== "## Pull request"),
+        Arr.filter((heading) => heading !== "## Commits"),
       ),
     );
   });

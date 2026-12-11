@@ -13,7 +13,7 @@ import { CatalogFailed } from "./check.ts";
 
 /** @hime5 catalog.run-report.headings */
 export const REPORT_HEADINGS = [
-  "## Pull request",
+  "## Commits",
   "## Check of the list",
   "## Candidates",
   "## Effect ecosystem",
@@ -85,22 +85,42 @@ const failOnMissing = (report: string): Effect.Effect<void, CatalogFailed> =>
       ),
   });
 
+/** @hime5 catalog.run-report.read-results */
+const readResults = Effect.gen(function* reading() {
+  const fs = yield* FileSystem.FileSystem;
+  const executionFile = yield* Config.String("EXECUTION_FILE");
+  const messages = yield* Effect.flatMap(
+    fs.readFileString(executionFile),
+    Schema.decodeEffect(Execution),
+  );
+  return pipe(messages, Arr.filter(isResult));
+});
+
+/**
+ * @hime5 catalog.run-report.read-run-report
+ * @stability unstable
+ */
+export const readRunReport = readResults.pipe(Effect.map(reportOf));
+
+/**
+ * @hime5 catalog.run-report.append-summary
+ * @stability unstable
+ */
+export const appendSummary = Effect.fn("appendSummary")(function* appending(text: string) {
+  const fs = yield* FileSystem.FileSystem;
+  const summaryFile = yield* Config.String("GITHUB_STEP_SUMMARY");
+  yield* Console.log(text);
+  yield* fs.writeFileString(summaryFile, text, { flag: "a" });
+});
+
 /**
  * @hime5 catalog.run-report.write-run-report
  * @stability unstable
  */
 export const writeRunReport = Effect.gen(function* writing() {
-  const fs = yield* FileSystem.FileSystem;
-  const executionFile = yield* Config.String("EXECUTION_FILE");
-  const summaryFile = yield* Config.String("GITHUB_STEP_SUMMARY");
-  const messages = yield* Effect.flatMap(
-    fs.readFileString(executionFile),
-    Schema.decodeEffect(Execution),
-  );
-  const results = pipe(messages, Arr.filter(isResult));
+  const results = yield* readResults;
   const denials = yield* denialLines(results);
   const text = pipe([reportOf(results), "", "Denied:", ...denials, ""], Arr.join("\n"));
-  yield* Console.log(text);
-  yield* fs.writeFileString(summaryFile, text, { flag: "a" });
+  yield* appendSummary(text);
   yield* failOnMissing(reportOf(results));
 });

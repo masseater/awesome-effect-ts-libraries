@@ -5,12 +5,12 @@ import {
   Option,
   Predicate,
   Record,
-  Schedule,
   Schema,
   String as Str,
   pipe,
 } from "effect";
-import { HttpClient, HttpClientResponse } from "effect/http";
+
+import { NOT_FOUND, fetchResponse } from "./rate-limit.ts";
 
 /** @hime5 catalog.npm-search.registry */
 const REGISTRY = "https://registry.npmjs.org/";
@@ -20,15 +20,6 @@ const DOWNLOADS = "https://api.npmjs.org/downloads/point/last-week/";
 
 /** @hime5 catalog.npm-search.search-size */
 export const SEARCH_SIZE = 10;
-
-/** @hime5 catalog.npm-search.not-found-status */
-const NOT_FOUND = 404;
-
-/** @hime5 catalog.npm-search.retries */
-const RETRIES = 6;
-
-/** @hime5 catalog.npm-search.first-delay */
-const FIRST_DELAY = "2 seconds";
 
 /** @hime5 catalog.npm-search.no-downloads */
 const NO_DOWNLOADS = 0;
@@ -91,11 +82,6 @@ const SCOPE_PREFIX = "@";
 /** @hime5 catalog.npm-search.decode-search */
 const decodeSearch = Schema.decodeUnknownEffect(SearchResult);
 
-export const retried = <Value, Failure, Services>(
-  effect: Effect.Effect<Value, Failure, Services>,
-): Effect.Effect<Value, Failure, Services> =>
-  Effect.retry(effect, { schedule: Schedule.exponential(FIRST_DELAY), times: RETRIES });
-
 const repositoryOf = (repository: typeof Repository.Type | undefined): Option.Option<string> =>
   pipe(
     Option.fromUndefinedOr(repository),
@@ -121,25 +107,23 @@ const latestOf = (manifest: typeof LatestManifest.Type): Latest => ({
 });
 
 const getJson = Effect.fn("getJson")(function* getting(url: string) {
-  const client = yield* HttpClient.HttpClient;
-  const response = yield* client.get(url);
+  const response = yield* fetchResponse(url);
   if (response.status === NOT_FOUND) {
     return Option.none<unknown>();
   }
-  const ok = yield* HttpClientResponse.filterStatusOk(response);
-  const json = yield* ok.json;
+  const json = yield* response.json;
   return Option.some(json);
 });
 
 /** @stability unstable */
 export const fetchLatest = Effect.fn("fetchLatest")(function* fetching(name: string) {
-  const found = yield* retried(getJson(`${REGISTRY}${name}/latest`));
+  const found = yield* getJson(`${REGISTRY}${name}/latest`);
   const manifest = yield* Effect.transposeOption(pipe(found, Option.map(decodeLatest)));
   return pipe(manifest, Option.map(latestOf));
 });
 
 const fetchOneWeekly = Effect.fn("fetchOneWeekly")(function* fetching(name: string) {
-  const found = yield* retried(getJson(`${DOWNLOADS}${name}`));
+  const found = yield* getJson(`${DOWNLOADS}${name}`);
   const weekly = yield* Effect.transposeOption(pipe(found, Option.map(decodeWeekly)));
   return Option.match(weekly, {
     onNone: () => NO_DOWNLOADS,
@@ -152,7 +136,7 @@ export type WeeklyPair = readonly [string, number];
 
 const fetchBulkWeekly = Effect.fn("fetchBulkWeekly")(function* fetching(names: readonly string[]) {
   const joined = pipe(names, Arr.join(","));
-  const found = yield* retried(getJson(`${DOWNLOADS}${joined}`));
+  const found = yield* getJson(`${DOWNLOADS}${joined}`);
   const bulk = yield* Effect.transposeOption(pipe(found, Option.map(decodeBulk)));
   const weeklyOf = (name: string): number =>
     pipe(
@@ -200,7 +184,7 @@ const hitOf = (found: typeof SearchObject.Type): SearchHit => ({
 /** @stability unstable */
 export const searchNpm = Effect.fn("searchNpm")(function* searching(text: string) {
   const query = new URLSearchParams({ text, size: String(SEARCH_SIZE) });
-  const found = yield* retried(getJson(`${REGISTRY}-/v1/search?${query.toString()}`));
+  const found = yield* getJson(`${REGISTRY}-/v1/search?${query.toString()}`);
   const result = yield* Effect.transposeOption(pipe(found, Option.map(decodeSearch)));
   return Option.match(result, {
     onNone: (): readonly SearchHit[] => [],
@@ -210,9 +194,6 @@ export const searchNpm = Effect.fn("searchNpm")(function* searching(text: string
 
 /** @stability unstable */
 export const fetchText = Effect.fn("fetchText")(function* fetching(url: string) {
-  const client = yield* HttpClient.HttpClient;
-  const response = yield* retried(
-    client.get(url).pipe(Effect.flatMap(HttpClientResponse.filterStatusOk)),
-  );
+  const response = yield* fetchResponse(url);
   return yield* response.text;
 });

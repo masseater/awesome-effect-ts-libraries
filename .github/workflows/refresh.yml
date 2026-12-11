@@ -58,13 +58,21 @@ jobs:
             4. Read the latest State of JS results and add a row for each library they rank that the table neither lists nor declines.
             5. Read the modules of the installed effect and the official @effect packages, and add to `capabilities` what they make possible that no library in `replacements` gives on its own. Search GitHub and the web for sites, apps and library families written with Effect 4, and add to `showcase` each one whose dependencies include an Effect 4 release.
             6. Run `vp run catalog#catalog`, `vp run catalog#render` and `vp run verify`, and fix what fails until all three pass.
-            7. If anything changed, commit it on a new branch named `refresh/${{ github.run_id }}`, push it, and open a pull request against main with `gh api repos/${{ github.repository }}/pulls`. Write the commit message and the pull request title as a Conventional Commit whose subject is in Japanese, such as `feat(catalog): Bunny.net の公式クライアントを加える`, because the squashed commit takes the title and the commit message check rejects a subject without Japanese. Run `vp exec msch --message "<title> (#1)"` and fix the title until it passes before you open the pull request. Put the report of step 8 in its body, with the source you checked for each addition and removal. Do not mark it as a draft. Then turn on auto-merge with `gh pr merge <number> --auto --squash`; if GitHub answers that the pull request is in clean status, merge it with `gh pr merge <number> --squash`.
-            8. End with this report, in this order and with these headings, whether or not anything changed: `## Pull request` with its URL or why nothing changed; `## Check of the list` with the summary lines of the last `vp run catalog#catalog` and what you fixed; `## Candidates` with every library and package of step 2 and what you decided for it; `## Effect ecosystem` with each source of step 3, what it had since the last commit and what you added; `## State of JS` with the edition you read and each library you added or found already decided; `## Capabilities` and `## Showcase` with what you searched, what you added and what you passed over and why.
+            7. Commit on a branch named `refresh/${{ github.run_id }}` at the end of each step above that changed something, so that the work of the steps already done survives if the run stops. Never push and never open a pull request: the job pushes the branch and opens the pull request after you finish, with the subject of your last commit as its title and your report as its body. Write every commit message as a Conventional Commit whose subject is in Japanese, such as `feat(catalog): Bunny.net の公式クライアントを加える`, because the squashed commit takes the title and the commit message check rejects a subject without Japanese, and make the subject of the last commit sum up the whole run. Run `vp exec msch --message "<subject> (#1)"` and fix the subject until it passes before each commit.
+            8. End with this report, in this order and with these headings, whether or not anything changed, naming the source you checked for each addition and removal: `## Commits` with the subject of each commit, or why nothing changed; `## Check of the list` with the summary lines of the last `vp run catalog#catalog` and what you fixed; `## Candidates` with every library and package of step 2 and what you decided for it; `## Effect ecosystem` with each source of step 3, what it had since the last commit and what you added; `## State of JS` with the edition you read and each library you added or found already decided; `## Capabilities` and `## Showcase` with what you searched, what you added and what you passed over and why.
         env:
           GH_TOKEN: ${{ env.GITHUB_APP_TOKEN }}
       - if: always() && steps.claude.outputs.execution_file != ''
         env:
           EXECUTION_FILE: ${{ steps.claude.outputs.execution_file }}
         run: vp run catalog#report
+      - if: always() && steps.claude.outputs.execution_file != ''
+        uses: masseater/ecosystems/.github/shared-actions/credentials@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+        with:
+          only: github
+      - if: always() && steps.claude.outputs.execution_file != ''
+        env:
+          EXECUTION_FILE: ${{ steps.claude.outputs.execution_file }}
+        run: vp run catalog#publish
       - if: always() && steps.claude.outcome == 'success'
         run: vp run catalog#catalog
