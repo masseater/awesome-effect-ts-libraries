@@ -129,6 +129,7 @@ const tagsFor = (
     Record.fromEntries,
   );
 
+/** @stability unstable */
 export const writeTags = Effect.fn("writeTags")(function* writing(
   entries: readonly Entry[],
   published: Published,
@@ -138,6 +139,7 @@ export const writeTags = Effect.fn("writeTags")(function* writing(
   yield* fs.writeFileString(TAGS_FILE, formatTags(tagsFor(entries, published, effectVersions)));
 });
 
+/** @stability unstable */
 export const readTags = Effect.fn("readTags")(function* reading() {
   const fs = yield* FileSystem.FileSystem;
   const text = yield* fs.readFileString(TAGS_FILE);

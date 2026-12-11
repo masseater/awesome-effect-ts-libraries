@@ -195,6 +195,9 @@ catalogs:
     '@types/node':
       specifier: 26.6.11
       version: 26.6.11
+    mdast-util-from-markdown:
+      specifier: 2.1.0
+      version: 2.1.0
     oxlint-tsgolint:
       specifier: 7.0.2009
       version: 7.0.2009
@@ -286,6 +289,9 @@ importers:
       effect:
         specifier: catalog:stack
         version: 4.2.1
+      mdast-util-from-markdown:
+        specifier: 'catalog:'
+        version: 2.1.0
       vite-plus:
         specifier: catalog:stack
         version: 1.9.0(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(typescript@7.1.0-beta)(yaml@2.9.1)

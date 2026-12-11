@@ -31,6 +31,7 @@
         "allowedExperimentalApis": [],
         "allowedUnstableApis": [
           "@effect/platform-node",
+          "catalog",
           "effect/Crypto",
           "effect/FileSystem",
           "effect/Path",
