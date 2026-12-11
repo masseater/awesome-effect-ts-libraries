@@ -28,7 +28,7 @@ Read the page of the task at hand:
 - [Testing](references/testing.md): Test Effects with Vitest or another runner, control time, run documentation examples and drive browsers.
 - [Logging, tracing and metrics](references/logging-tracing-and-metrics.md): Export traces, logs and metrics, and inspect running programs.
 - [Authentication, authorization and cryptography](references/authentication-authorization-and-cryptography.md): Sign and verify tokens, hash passwords, check permissions and sign users in.
-- [Deploying infrastructure and calling cloud APIs](references/deploying-infrastructure-and-calling-cloud-apis.md): Define cloud resources as code and call Cloudflare, AWS or Vercel APIs.
+- [Deploying infrastructure and calling cloud APIs](references/deploying-infrastructure-and-calling-cloud-apis.md): Define cloud resources as code and call Cloudflare, AWS, Vercel or Neon APIs.
 - [Service SDKs](references/service-sdks.md): Call a specific third-party service with an SDK written in Effect.
 - [Streams, concurrency and scheduling](references/streams-concurrency-and-scheduling.md): Process streams, run work concurrently, retry, schedule and coordinate fibers.
 - [Editor, lint and documentation tooling](references/editor-lint-and-documentation-tooling.md): Get Effect diagnostics in the editor and type checker, format Effect code and generate documentation.

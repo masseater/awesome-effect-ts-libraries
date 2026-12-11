@@ -953,7 +953,7 @@
     },
     {
       "title": "Deploying infrastructure and calling cloud APIs",
-      "need": "Define cloud resources as code and call Cloudflare, AWS or Vercel APIs.",
+      "need": "Define cloud resources as code and call Cloudflare, AWS, Vercel or Neon APIs.",
       "entries": [
         {
           "kind": "package",
@@ -989,6 +989,13 @@
           "effectRange": "^4.1.0",
           "summary": "Vercel AI Gateway, OIDC, OTLP flushing and Postgres pools.",
           "pick": "Use on Vercel."
+        },
+        {
+          "kind": "package",
+          "name": "@neon/effect",
+          "effectRange": "^4.0.0-rc.117",
+          "summary": "Neon's own Effect bindings for its API: calls return Effects, paginated lists return Streams and errors are tagged.",
+          "pick": "Use to manage Neon projects, branches and databases. Connect to the database itself with @effect/sql-pg."
         }
       ]
     },
