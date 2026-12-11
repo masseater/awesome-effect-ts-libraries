@@ -7,4 +7,4 @@ Define cloud resources as code and call Cloudflare, AWS, Vercel or Neon APIs.
 - [`@distilled.cloud/aws`](https://www.npmjs.com/package/@distilled.cloud/aws) - A generated AWS API client with typed errors. Use to call AWS APIs.
 - [`effect-cf`](https://www.npmjs.com/package/effect-cf) - Primitives for Cloudflare Workers bindings. Use for bindings that @effect/platform-cloudflare does not wrap.
 - [`effect-vercel`](https://www.npmjs.com/package/effect-vercel) - Vercel AI Gateway, OIDC, OTLP flushing and Postgres pools. Use on Vercel.
-- [`@neon/effect`](https://www.npmjs.com/package/@neon/effect) - Neon's own Effect bindings for its API: calls return Effects, paginated lists return Streams and errors are tagged. Use to manage Neon projects, branches and databases. Connect to the database itself with @effect/sql-pg.
+- [`@neon/effect`](https://www.npmjs.com/package/@neon/effect) - Neon's own Effect bindings for @neon/sdk: calls return Effects, paginated lists return Streams and errors are tagged. Use to manage Neon projects, branches and databases. Connect to the database itself with @effect/sql-pg.

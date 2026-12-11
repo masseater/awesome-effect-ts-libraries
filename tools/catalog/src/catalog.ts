@@ -121,6 +121,35 @@ export const refsOf: (entry: Entry) => readonly string[] = Match.type<Entry>().p
   }),
 );
 
+const packageNamesOf: (entry: Entry) => readonly string[] = Match.type<Entry>().pipe(
+  Match.discriminatorsExhaustive("kind")({
+    module: (): readonly string[] => [],
+    package: (entry) => [entry.name],
+    tool: (entry) => [entry.name],
+  }),
+);
+
+export const entriesOf = (catalog: Catalog): readonly Entry[] =>
+  pipe(
+    catalog.categories,
+    Arr.flatMap((category) => category.entries),
+  );
+
+export const replacedLibraries = (catalog: Catalog): readonly string[] =>
+  pipe(
+    catalog.replacements,
+    Arr.flatMap((replacement) => replacement.instead),
+    Arr.dedupe,
+  );
+
+export const publishedNames = (catalog: Catalog): readonly string[] =>
+  pipe(
+    entriesOf(catalog),
+    Arr.flatMap(packageNamesOf),
+    Arr.appendAll(replacedLibraries(catalog)),
+    Arr.dedupe,
+  );
+
 export const findEntry = (catalog: Catalog, ref: string): Option.Option<Entry> =>
   pipe(
     catalog.categories,
@@ -134,8 +163,10 @@ const rankOfName = (name: string): number =>
     Match.orElse(() => RANK.community),
   );
 
+export const isModuleRef: (ref: string) => boolean = Str.startsWith(EFFECT_PREFIX);
+
 const rankOfRef = (ref: string): number =>
-  Match.value(Str.startsWith(EFFECT_PREFIX)(ref)).pipe(
+  Match.value(isModuleRef(ref)).pipe(
     Match.when(true, () => RANK.module),
     Match.orElse(() => rankOfName(ref)),
   );

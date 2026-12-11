@@ -1,5 +1,15 @@
 import { DEPENDENCY_SECTION } from "@r_masseater/node-repo/kestrion";
-import { DateTime, Effect, Option, Predicate, Record, Schema, String as Str, pipe } from "effect";
+import {
+  Array as Arr,
+  DateTime,
+  Effect,
+  Option,
+  Predicate,
+  Record,
+  Schema,
+  String as Str,
+  pipe,
+} from "effect";
 import { HttpClient, HttpClientResponse } from "effect/http";
 
 /** @hime5 catalog.npm-registry.registry */
@@ -13,6 +23,7 @@ const Manifest = Schema.Struct({
   deprecated: Schema.optional(Schema.Union([Schema.String, Schema.Boolean])),
   dependencies: Dependencies,
   peerDependencies: Dependencies,
+  optionalDependencies: Dependencies,
 });
 
 /** @hime5 catalog.npm-registry.packument */
@@ -29,10 +40,20 @@ export type PublishedPackage = Readonly<{
   deprecated: Option.Option<string>;
   effectRange: Option.Option<string>;
   publishedAt: Option.Option<DateTime.Utc>;
+  dependencies: readonly string[];
 }>;
 
 /** @hime5 catalog.npm-registry.not-found-status */
 const NOT_FOUND = 404;
+
+const namesIn = (
+  dependencies: Record.ReadonlyRecord<string, string> | undefined,
+): readonly string[] =>
+  pipe(
+    Option.fromUndefinedOr(dependencies),
+    Option.map(Record.keys),
+    Option.getOrElse((): readonly string[] => []),
+  );
 
 const publishedOf = (packument: typeof Packument.Type): PublishedPackage => {
   const { latest } = packument["dist-tags"];
@@ -62,10 +83,21 @@ const publishedOf = (packument: typeof Packument.Type): PublishedPackage => {
       Option.flatMap((time) => DateTime.make(time)),
       Option.map(DateTime.toUtc),
     ),
+    dependencies: pipe(
+      manifest,
+      Option.map((found) =>
+        Arr.dedupe([
+          ...namesIn(found.dependencies),
+          ...namesIn(found.peerDependencies),
+          ...namesIn(found.optionalDependencies),
+        ]),
+      ),
+      Option.getOrElse((): readonly string[] => []),
+    ),
   };
 };
 
-export const fetchPackage = Effect.fn("fetchPackage")(function* fetching(name: string) {
+const fetchPackage = Effect.fn("fetchPackage")(function* fetching(name: string) {
   const client = yield* HttpClient.HttpClient;
   const response = yield* client.get(`${REGISTRY}${pipe(name, Str.replace("/", "%2f"))}`);
   if (response.status === NOT_FOUND) {
@@ -78,4 +110,30 @@ export const fetchPackage = Effect.fn("fetchPackage")(function* fetching(name: s
     Effect.flatMap(Schema.decodeUnknownEffect(Packument)),
   );
   return Option.some(publishedOf(packument));
+});
+
+/** @hime5 catalog.npm-registry.published */
+export type Published = Record.ReadonlyRecord<string, Option.Option<PublishedPackage>>;
+
+export const publishedIn = (published: Published, name: string): Option.Option<PublishedPackage> =>
+  pipe(Record.get(published, name), Option.flatten);
+
+export const dependenciesIn =
+  (published: Published) =>
+  (name: string): readonly string[] =>
+    Option.match(publishedIn(published, name), {
+      onNone: (): readonly string[] => [],
+      onSome: (found) => found.dependencies,
+    });
+
+export const fetchPackages = Effect.fn("fetchPackages")(function* fetching(
+  names: readonly string[],
+  concurrency: number,
+) {
+  const pairs = yield* Effect.forEach(
+    names,
+    (name) => Effect.map(fetchPackage(name), (found) => [name, found] as const),
+    { concurrency },
+  );
+  return Record.fromEntries(pairs);
 });
