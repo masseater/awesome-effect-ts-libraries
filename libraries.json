@@ -799,6 +799,12 @@
           "name": "dfx",
           "summary": "A full Discord library with the gateway, REST and interactions.",
           "pick": "Use when a Discord bot needs gateway events or API calls that effect/chat does not cover."
+        },
+        {
+          "kind": "package",
+          "name": "@neontechspace/fluxerly",
+          "summary": "A bot SDK for Fluxer whose effect entry point gives the REST API, the gateway, command routing and sharding as scoped Effects and Streams, with a test client.",
+          "pick": "Use for a Fluxer bot, which effect/chat has no adapter for. Import from @neontechspace/fluxerly/effect."
         }
       ]
     },
@@ -1323,6 +1329,12 @@
           "name": "@neon/effect",
           "summary": "Neon's own Effect bindings for @neon/sdk: calls return Effects, paginated lists return Streams and errors are tagged.",
           "pick": "Use to manage Neon projects, branches and databases. Connect to the database itself with @effect/sql-pg."
+        },
+        {
+          "kind": "package",
+          "name": "@bunny.net/api-client-effect-v4",
+          "summary": "Bunny.net's own Effect 4 client for its CDN, storage, DNS, Edge Scripting, Magic Containers and database APIs, generated from Bunny's OpenAPI descriptions on effect/http, with a typed error for each documented status.",
+          "pick": "Use to call the Bunny.net API. Install one surface package, such as @bunny.net/api-client-effect-v4-core, when only one API is needed."
         }
       ]
     },
@@ -1466,6 +1478,12 @@
           "name": "effect-analyzer",
           "summary": "Static analysis that extracts structure, complexity and diagrams from Effect code.",
           "pick": "Use to visualize or measure an Effect codebase."
+        },
+        {
+          "kind": "package",
+          "name": "stato-docs",
+          "summary": "Static documentation sites from Markdown, written with Effect UI, whose reference pages are generated from the Schemas, HttpApi contracts and RPC groups a program defines.",
+          "pick": "Use for a documentation site with guides next to the reference of an Effect API. Use @effect/docgen for the API documentation of a library."
         }
       ]
     }
@@ -4097,6 +4115,13 @@
       "use": ["@effect/docgen"],
       "fit": "native",
       "pick": "Checks the examples in JSDoc as well."
+    },
+    {
+      "need": "Documentation sites",
+      "instead": ["vitepress", "@docusaurus/core", "@astrojs/starlight"],
+      "use": ["stato-docs"],
+      "fit": "native",
+      "pick": "Stato builds a static site from Markdown with Vite and adds reference pages generated from Schema, HttpApi and RPC definitions, rebuilt on every build. It has no theme or plugin ecosystem like these generators."
     },
     {
       "need": "API reports and declaration rollups",
