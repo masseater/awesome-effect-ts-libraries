@@ -6,8 +6,9 @@ description: Read when the task is calling language models and building agents.
 
 Call language models, give them tools, stream responses, build agents and MCP servers or clients.
 
-- `effect/ai`: LanguageModel, Chat, Tool, Toolkit, Prompt, EmbeddingModel, DecisionModel, Skill. A provider-independent interface for text generation, structured output, tool calls, embeddings and agent skills. Use for every model call; choose a provider package below.
+- `effect/ai`: LanguageModel, Chat, Tool, Toolkit, Prompt, EmbeddingModel, DecisionModel, Skill, Decision, Tokenizer, TranscriptionModel. A provider-independent interface for text generation, structured output, tool calls, embeddings, classification decisions, token counting, speech-to-text and agent skills. Use for every model call; choose a provider package below.
 - `effect/ai`: McpServer, McpClient. Model Context Protocol servers and clients whose tools and resources are Schema-typed. Use to expose or consume MCP tools.
+- `effect/ai`: AgUi, AgUiServer. Serves an agent over the Agent User Interaction (AG-UI) protocol: a run's prompt in, its streamed text and tool calls out as server-sent events. Use to stream an agent into a chat interface, whether the interface is written with effect/ui or with an AG-UI client.
 - `@effect/ai-anthropic`: Anthropic provider for effect/ai. Use for Claude models.
 - `@effect/ai-openai`: OpenAI provider for effect/ai. Use for OpenAI models.
 - `@effect/ai-openai-compat`: Provider for any API compatible with OpenAI. Use for local or third-party servers that speak the OpenAI API.
