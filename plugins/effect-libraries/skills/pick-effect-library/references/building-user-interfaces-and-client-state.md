@@ -19,3 +19,4 @@ Build a frontend, hold reactive client state or bind Effect to React, Solid, Vue
 - `foldkit`: A frontend framework in the Elm Architecture whose commands are Effects. Use when an Elm-style model and update loop is wanted instead of Effect UI.
 - `@lucas-barake/effect-form`: Forms validated with Schema, with React bindings. Use for forms in React.
 - `effect-machine`: Schema-first state machines with transitions checked at compile time. Use for flows with explicit states, such as checkouts and wizards.
+- `effect-tca`: Feature reducers with scoped effects, child composition, Effect Atom bindings and a TestStore that asserts every action and state change. Use when features are written as reducers and tests must assert each action they receive.

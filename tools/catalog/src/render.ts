@@ -27,7 +27,7 @@ const CAPABILITIES_TITLE = "What Effect makes possible";
 
 /** @hime5 catalog.render.capabilities-need */
 const CAPABILITIES_NEED =
-  "Things an Effect 4 program can do with `effect` and the official packages that plain TypeScript has no library for, because they need errors, services, resources and concurrency to be tracked by one runtime. Each row names what becomes possible and the modules that do it.";
+  "Things an Effect 4 program can do with `effect` and the official packages that common TypeScript libraries do not give on their own, because they need errors, services, resources and concurrency to be tracked by one runtime. Each row names what becomes possible and the modules that do it. Where a library from the replacements does part of it, the row names that library and says what it leaves out.";
 
 /** @hime5 catalog.render.showcase-title */
 const SHOWCASE_TITLE = "Built with Effect";
@@ -223,7 +223,7 @@ const replacementCells =
 const REPLACEMENTS_HEAD = ["Need", "Instead of", "Use", "Fit", "How"];
 
 /** @hime5 catalog.render.capabilities-head */
-const CAPABILITIES_HEAD = ["What you can do", "Use", "How"];
+const CAPABILITIES_HEAD = ["What you can do", "Partly done by", "Use", "How"];
 
 const tableRow = (cells: readonly string[]): string => `| ${pipe(cells, Arr.join(" | "))} |`;
 
@@ -298,6 +298,7 @@ const capabilityCells =
   (catalog: Catalog) =>
   (capability: Capability): readonly string[] => [
     capability.need,
+    pipe(capability.partly, Arr.map(npmLink), Arr.join(", ")),
     pipe(capability.use, Arr.map(linkOfUse(catalog)), Arr.join(", ")),
     capability.pick,
   ];
@@ -315,7 +316,11 @@ export const renderCapabilitiesDoc = (catalog: Catalog): string => {
 };
 
 const capabilityLine = (capability: Capability): string =>
-  `- ${capability.need}: use ${codes(capability.use)}. ${capability.pick}`;
+  Arr.match(capability.partly, {
+    onEmpty: () => `- ${capability.need}: use ${codes(capability.use)}. ${capability.pick}`,
+    onNonEmpty: (partly) =>
+      `- ${capability.need}: use ${codes(capability.use)}. Part of it is done by ${codes(partly)}. ${capability.pick}`,
+  });
 
 export const renderCapabilitiesReference = (catalog: Catalog): string =>
   lines([
