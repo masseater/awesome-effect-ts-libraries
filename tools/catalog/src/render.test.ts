@@ -8,6 +8,8 @@ import {
   renderDoc,
   renderReadme,
   renderReference,
+  renderReplacementsDoc,
+  renderReplacementsReference,
   renderSkill,
 } from "./render.ts";
 
@@ -33,7 +35,19 @@ const category: Category = {
 };
 
 /** @hime5 catalog.render-test.catalog */
-const catalog: Catalog = { categories: [category] };
+const catalog: Catalog = {
+  categories: [category],
+  replacements: [
+    {
+      need: "HTTP clients",
+      instead: ["axios"],
+      use: ["effect/http/HttpClient", "@effect/platform-node"],
+      fit: "native",
+      pick: "Use HttpClient.",
+    },
+    { need: "Payments", instead: ["stripe"], use: [], fit: "none", pick: "Keep it." },
+  ],
+};
 
 describe("anchorOf", () => {
   it("follows GitHub's heading anchors", () => {
@@ -84,5 +98,28 @@ describe("renderSkill", () => {
     expect(skill).toContain(
       `- [Calling HTTP, GraphQL and RPC](references/${pageOf(category)}): Call services.`,
     );
+  });
+});
+
+describe("renderReplacementsDoc", () => {
+  it("writes an aligned table with modules linked to source and packages to npm", () => {
+    const page = renderReplacementsDoc(catalog);
+
+    expect(page).toContain("| Need         | Instead of ");
+    expect(page).toContain("| ------------ | ------------------------------------------------ |");
+    expect(page).toContain(
+      "| HTTP clients | [`axios`](https://www.npmjs.com/package/axios)   | [`effect/http/HttpClient`](https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts), [`@effect/platform-node`](https://www.npmjs.com/package/@effect/platform-node) | Native | Use HttpClient. |",
+    );
+  });
+});
+
+describe("renderReplacementsReference", () => {
+  it("says when nothing in Effect replaces a library", () => {
+    const page = renderReplacementsReference(catalog);
+
+    expect(page).toContain(
+      "- HTTP clients (Native): instead of `axios`, use `effect/http/HttpClient`, `@effect/platform-node`. Use HttpClient.",
+    );
+    expect(page).toContain("- Payments (None): nothing in Effect replaces `stripe`. Keep it.");
   });
 });

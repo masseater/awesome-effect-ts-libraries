@@ -15,12 +15,21 @@ import { Command, Flag } from "effect/cli";
 import type { HttpClient, HttpClientError } from "effect/http";
 
 import type { Catalog, Entry } from "./catalog.ts";
-import { CatalogJson, moduleDir } from "./catalog.ts";
+import { CatalogJson, moduleDir, replacementProblems } from "./catalog.ts";
 import type { Finding } from "./findings.ts";
 import { packageFindings, toolFindings } from "./findings.ts";
 import { fetchPackage } from "./npm-registry.ts";
 import { CATALOG_FILE, DOCS_DIR, README_FILE, REFERENCES_DIR, SKILL_FILE } from "./paths.ts";
-import { pageOf, renderDoc, renderReadme, renderReference, renderSkill } from "./render.ts";
+import {
+  REPLACEMENTS_PAGE,
+  pageOf,
+  renderDoc,
+  renderReadme,
+  renderReference,
+  renderReplacementsDoc,
+  renderReplacementsReference,
+  renderSkill,
+} from "./render.ts";
 
 /** @hime5 catalog.cli.version */
 const VERSION = "0.0.1";
@@ -57,8 +66,27 @@ const effectDist = new URL(".", import.meta.resolve("effect")).pathname;
 const readCatalog = Effect.gen(function* reading() {
   const fs = yield* FileSystem.FileSystem;
   const text = yield* fs.readFileString(CATALOG_FILE);
-  return yield* Schema.decodeEffect(CatalogJson)(text);
+  const catalog = yield* Schema.decodeEffect(CatalogJson)(text);
+  const problems = replacementProblems(catalog);
+  const message = pipe(problems, Arr.join("; "));
+  yield* Arr.match(problems, {
+    onEmpty: () => Effect.void,
+    onNonEmpty: () => Effect.fail(CatalogFailed.make({ message })),
+  });
+  return catalog;
 });
+
+const replacedFindings = (
+  name: string,
+): Effect.Effect<readonly Finding[], CheckError, CheckNeeds> =>
+  Effect.map(fetchPackage(name), (published) =>
+    Option.match(published, {
+      onNone: (): readonly Finding[] => [
+        { severity: "error", entry: name, message: "is replaced in the list but is not on npm" },
+      ],
+      onSome: (): readonly Finding[] => [],
+    }),
+  );
 
 const moduleFindings = Effect.fn("moduleFindings")(function* checking(
   path: string,
@@ -140,12 +168,25 @@ const checkCatalog = Effect.gen(function* checking() {
   const nested = yield* Effect.forEach(entries, entryFindings({ effectVersions, now }), {
     concurrency: CONCURRENCY,
   });
-  yield* report(entries.length, Arr.flatten(nested));
+  const replaced = pipe(
+    catalog.replacements,
+    Arr.flatMap((replacement) => replacement.instead),
+    Arr.dedupe,
+  );
+  const replacedNested = yield* Effect.forEach(replaced, replacedFindings, {
+    concurrency: CONCURRENCY,
+  });
+  yield* report(entries.length + replaced.length, [
+    ...Arr.flatten(nested),
+    ...Arr.flatten(replacedNested),
+  ]);
 });
 
 const outputsOf = (catalog: Catalog): readonly Output[] => [
   { file: README_FILE, text: renderReadme(catalog) },
   { file: SKILL_FILE, text: renderSkill(catalog) },
+  { file: `${DOCS_DIR}${REPLACEMENTS_PAGE}`, text: renderReplacementsDoc(catalog) },
+  { file: `${REFERENCES_DIR}${REPLACEMENTS_PAGE}`, text: renderReplacementsReference(catalog) },
   ...pipe(
     catalog.categories,
     Arr.map((category) => ({ file: `${DOCS_DIR}${pageOf(category)}`, text: renderDoc(category) })),

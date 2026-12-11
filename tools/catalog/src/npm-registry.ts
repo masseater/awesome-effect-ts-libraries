@@ -1,5 +1,5 @@
 import { DEPENDENCY_SECTION } from "@r_masseater/node-repo/kestrion";
-import { DateTime, Effect, Option, Record, Schema, String as Str, pipe } from "effect";
+import { DateTime, Effect, Option, Predicate, Record, Schema, String as Str, pipe } from "effect";
 import { HttpClient, HttpClientResponse } from "effect/http";
 
 /** @hime5 catalog.npm-registry.registry */
@@ -10,7 +10,7 @@ const Dependencies = Schema.optional(Schema.Record(Schema.String, Schema.String)
 
 /** @hime5 catalog.npm-registry.manifest */
 const Manifest = Schema.Struct({
-  deprecated: Schema.optional(Schema.String),
+  deprecated: Schema.optional(Schema.Union([Schema.String, Schema.Boolean])),
   dependencies: Dependencies,
   peerDependencies: Dependencies,
 });
@@ -51,6 +51,7 @@ const publishedOf = (packument: typeof Packument.Type): PublishedPackage => {
     deprecated: pipe(
       manifest,
       Option.flatMap((found) => Option.fromUndefinedOr(found.deprecated)),
+      Option.filter(Predicate.isString),
     ),
     effectRange: pipe(
       rangeIn(DEPENDENCY_SECTION.peerDependencies),
