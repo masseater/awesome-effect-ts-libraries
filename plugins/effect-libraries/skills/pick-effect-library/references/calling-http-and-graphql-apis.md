@@ -8,6 +8,6 @@ Call REST, OpenAPI or GraphQL services with typed requests, retries and decoded 
 
 - `effect/http`: HttpClient, HttpClientRequest, HttpClientResponse, FetchHttpClient. An HTTP client with middleware, retries, tracing and Schema decoding of responses. Use for every outgoing HTTP call instead of fetch or axios.
 - `effect/http-api`: HttpApiClient. A client derived from an HttpApi definition, with no code generation. Use when the server is also written with HttpApi.
-- `@effect/openapi-generator` (effect `^4.2.1`): Generates Schema types, HttpClient clients and HttpApi modules from an OpenAPI document. Use for a third-party REST API that publishes OpenAPI.
+- `@effect/openapi-generator`: Generates Schema types, HttpClient clients and HttpApi modules from an OpenAPI document. Use for a third-party REST API that publishes OpenAPI.
 - `effect/graphql`: GraphQLClient. A GraphQL client whose operations are typed by Schema. Use to call a GraphQL API.
-- `@effect/graphql-generator` (effect `^4.2.1`): Generates GraphQL operations and Schema types from GraphQL documents. Use with GraphQLClient when the operations live in .graphql files.
+- `@effect/graphql-generator`: Generates GraphQL operations and Schema types from GraphQL documents. Use with GraphQLClient when the operations live in .graphql files.

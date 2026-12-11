@@ -14,7 +14,7 @@ import type { PlatformError } from "effect";
 import { Command, Flag } from "effect/cli";
 import type { HttpClient, HttpClientError } from "effect/http";
 
-import type { Catalog, Category, Entry } from "./catalog.ts";
+import type { Catalog, Entry } from "./catalog.ts";
 import { CatalogJson, moduleDir } from "./catalog.ts";
 import type { Finding } from "./findings.ts";
 import { packageFindings, toolFindings } from "./findings.ts";
@@ -60,12 +60,6 @@ const readCatalog = Effect.gen(function* reading() {
   return yield* Schema.decodeEffect(CatalogJson)(text);
 });
 
-const writeCatalog = Effect.fn("writeCatalog")(function* writing(catalog: Catalog) {
-  const fs = yield* FileSystem.FileSystem;
-  const text = yield* Schema.encodeEffect(CatalogJson)(catalog);
-  yield* fs.writeFileString(CATALOG_FILE, `${text}\n`);
-});
-
 const moduleFindings = Effect.fn("moduleFindings")(function* checking(
   path: string,
   modules: readonly string[],
@@ -98,7 +92,6 @@ const entryFindings =
             packageFindings({
               ...context,
               name: found.name,
-              recorded: found.effectRange,
               published,
             }),
           ),
@@ -148,39 +141,6 @@ const checkCatalog = Effect.gen(function* checking() {
     concurrency: CONCURRENCY,
   });
   yield* report(entries.length, Arr.flatten(nested));
-});
-
-const syncedEntry = (entry: Entry): Effect.Effect<Entry, CheckError, CheckNeeds> =>
-  Match.value(entry).pipe(
-    Match.discriminatorsExhaustive("kind")({
-      module: (found) => Effect.succeed<Entry>(found),
-      tool: (found) => Effect.succeed<Entry>(found),
-      package: (found) =>
-        Effect.map(fetchPackage(found.name), (published): Entry => ({
-          ...found,
-          effectRange: pipe(
-            published,
-            Option.flatMap((latest) => latest.effectRange),
-            Option.getOrElse(() => found.effectRange),
-          ),
-        })),
-    }),
-  );
-
-const syncedCategory = (category: Category): Effect.Effect<Category, CheckError, CheckNeeds> =>
-  Effect.map(
-    Effect.forEach(category.entries, syncedEntry, { concurrency: CONCURRENCY }),
-    (entries) => ({
-      ...category,
-      entries,
-    }),
-  );
-
-/** @hime5 catalog.cli.sync-catalog */
-const syncCatalog = Effect.gen(function* syncing() {
-  const catalog = yield* readCatalog;
-  const categories = yield* Effect.forEach(catalog.categories, syncedCategory, { concurrency: 1 });
-  yield* writeCatalog({ categories });
 });
 
 const outputsOf = (catalog: Catalog): readonly Output[] => [
@@ -287,7 +247,6 @@ const checkFlag = Flag.Boolean("check").pipe(
 const command = Command.make("catalog").pipe(
   Command.withSubcommands([
     Command.make("check", {}, () => checkCatalog),
-    Command.make("sync", {}, () => syncCatalog),
     Command.make(
       "render",
       {

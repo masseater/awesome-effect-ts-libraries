@@ -7,35 +7,30 @@
         {
           "kind": "package",
           "name": "@effect/platform-node",
-          "effectRange": "^4.2.1",
           "summary": "Node.js services: NodeRuntime.runMain, file system, path, child processes, HTTP server and client, sockets.",
           "pick": "Use for any Node.js entry point. Provide NodeServices.layer and start with NodeRuntime.runMain."
         },
         {
           "kind": "package",
           "name": "@effect/platform-bun",
-          "effectRange": "^4.2.1",
           "summary": "The same services for the Bun runtime, including Bun.serve as the HTTP server.",
           "pick": "Use when the program runs on Bun."
         },
         {
           "kind": "package",
           "name": "@effect/platform-deno",
-          "effectRange": "^4.2.1",
           "summary": "The same services for the Deno runtime.",
           "pick": "Use when the program runs on Deno."
         },
         {
           "kind": "package",
           "name": "@effect/platform-browser",
-          "effectRange": "^4.2.1",
           "summary": "Browser services: fetch, storage, clipboard, geolocation, permissions and web workers.",
           "pick": "Use in browser code that needs platform services beyond the core modules."
         },
         {
           "kind": "package",
           "name": "@effect/platform-cloudflare",
-          "effectRange": "^4.2.1",
           "summary": "Cloudflare Workers and Durable Objects as Effect services and HTTP handlers.",
           "pick": "Use to write a Worker or a Durable Object as an Effect program."
         }
@@ -82,21 +77,18 @@
         {
           "kind": "package",
           "name": "@thomasfosterau/effect-parse",
-          "effectRange": "^4.0.0",
           "summary": "Parser combinators ported from Rust's nom and winnow, for text and bytes.",
           "pick": "Use to parse a custom text or binary format that no encoding module covers."
         },
         {
           "kind": "package",
           "name": "effect-grammar",
-          "effectRange": ">=4.0.0-rc.112 <5",
           "summary": "Bidirectional grammar combinators that become Schema codecs, so one grammar both parses and prints.",
           "pick": "Use when a text format must round-trip through parse and print."
         },
         {
           "kind": "package",
           "name": "effect-units",
-          "effectRange": "^4.0.0",
           "summary": "Quantities with units whose conversions are checked by the type system.",
           "pick": "Use when values carry physical or monetary units."
         }
@@ -123,7 +115,6 @@
         {
           "kind": "package",
           "name": "@effect/openapi-generator",
-          "effectRange": "^4.2.1",
           "summary": "Generates Schema types, HttpClient clients and HttpApi modules from an OpenAPI document.",
           "pick": "Use for a third-party REST API that publishes OpenAPI."
         },
@@ -137,7 +128,6 @@
         {
           "kind": "package",
           "name": "@effect/graphql-generator",
-          "effectRange": "^4.2.1",
           "summary": "Generates GraphQL operations and Schema types from GraphQL documents.",
           "pick": "Use with GraphQLClient when the operations live in .graphql files."
         }
@@ -193,7 +183,6 @@
         {
           "kind": "package",
           "name": "effect-orpc",
-          "effectRange": ">=4.0.0",
           "summary": "Runs oRPC procedures as Effects.",
           "pick": "Use only when an existing oRPC API has to stay; new APIs use HttpApi or Rpc."
         }
@@ -220,91 +209,78 @@
         {
           "kind": "package",
           "name": "@effect/sql-pg",
-          "effectRange": "^4.2.1",
           "summary": "PostgreSQL driver for SqlClient.",
           "pick": "Use for PostgreSQL."
         },
         {
           "kind": "package",
           "name": "@effect/sql-pglite",
-          "effectRange": "^4.2.1",
           "summary": "PGlite driver, PostgreSQL in WebAssembly.",
           "pick": "Use for PostgreSQL in the browser or in tests without a server."
         },
         {
           "kind": "package",
           "name": "@effect/sql-sqlite-node",
-          "effectRange": "^4.2.1",
           "summary": "SQLite driver for Node.js.",
           "pick": "Use for SQLite on Node.js."
         },
         {
           "kind": "package",
           "name": "@effect/sql-sqlite-bun",
-          "effectRange": "^4.2.1",
           "summary": "SQLite driver for bun:sqlite.",
           "pick": "Use for SQLite on Bun."
         },
         {
           "kind": "package",
           "name": "@effect/sql-sqlite-wasm",
-          "effectRange": "^4.2.1",
           "summary": "SQLite in WebAssembly for the browser.",
           "pick": "Use for SQLite in the browser."
         },
         {
           "kind": "package",
           "name": "@effect/sql-sqlite-react-native",
-          "effectRange": "^4.2.1",
           "summary": "SQLite driver for React Native.",
           "pick": "Use for SQLite in a React Native app."
         },
         {
           "kind": "package",
           "name": "@effect/sql-sqlite-do",
-          "effectRange": "^4.2.1",
           "summary": "SQLite storage of Cloudflare Durable Objects.",
           "pick": "Use inside a Durable Object."
         },
         {
           "kind": "package",
           "name": "@effect/sql-d1",
-          "effectRange": "^4.2.1",
           "summary": "Cloudflare D1 driver.",
           "pick": "Use for D1."
         },
         {
           "kind": "package",
           "name": "@effect/sql-libsql",
-          "effectRange": "^4.2.1",
           "summary": "libSQL and Turso driver.",
           "pick": "Use for libSQL or Turso."
         },
         {
           "kind": "package",
           "name": "@effect/sql-mysql2",
-          "effectRange": "^4.2.1",
           "summary": "MySQL driver on mysql2.",
           "pick": "Use for MySQL or MariaDB."
         },
         {
           "kind": "package",
           "name": "@effect/sql-mssql",
-          "effectRange": "^4.2.1",
           "summary": "Microsoft SQL Server driver.",
           "pick": "Use for SQL Server."
         },
         {
           "kind": "package",
           "name": "@effect/sql-clickhouse",
-          "effectRange": "^4.2.1",
           "summary": "ClickHouse driver.",
           "pick": "Use for ClickHouse."
         },
         {
           "kind": "package",
           "name": "effect-qb",
-          "effectRange": ">=4.0.0 <5.0.0",
           "summary": "A typed query builder that renders per dialect and runs through SqlClient.",
           "pick": "Use when queries are built dynamically and tagged templates get hard to type."
         }
@@ -317,21 +293,18 @@
         {
           "kind": "package",
           "name": "effect-dynamodb",
-          "effectRange": "^4.2.0",
           "summary": "A Schema-driven DynamoDB ORM with single-table design and geo queries.",
           "pick": "Use for DynamoDB."
         },
         {
           "kind": "package",
           "name": "effect-firebase",
-          "effectRange": "^4.0.0",
           "summary": "Firestore schemas, models and Firebase adapters.",
           "pick": "Use for Firebase and Firestore."
         },
         {
           "kind": "package",
           "name": "supabase-effect",
-          "effectRange": "^4.0.0",
           "summary": "A wrapper around the Supabase JS client.",
           "pick": "Use for Supabase."
         }
@@ -399,56 +372,48 @@
         {
           "kind": "package",
           "name": "effect-mq",
-          "effectRange": "^4.0.4",
           "summary": "Background jobs with Schema definitions, a worker runtime and a PostgreSQL store.",
           "pick": "Use for a job queue on PostgreSQL without running a cluster."
         },
         {
           "kind": "package",
           "name": "@wmaurer/effect-sql-pg-boss",
-          "effectRange": "^4.0.6",
           "summary": "Sends and works pg-boss jobs inside @effect/sql-pg transactions.",
           "pick": "Use when pg-boss is already the job queue."
         },
         {
           "kind": "package",
           "name": "effect-inngest",
-          "effectRange": "^4.0.0",
           "summary": "Inngest functions whose steps are Effects.",
           "pick": "Use when Inngest runs the workflows."
         },
         {
           "kind": "package",
           "name": "effect-hatchet",
-          "effectRange": "^4.0.0",
           "summary": "Hatchet bindings with an in-memory implementation for tests.",
           "pick": "Use when Hatchet runs the workflows."
         },
         {
           "kind": "package",
           "name": "@t0ster/restate-effect",
-          "effectRange": "^4.1.0",
           "summary": "Restate services whose handlers are Effects with typed errors across calls.",
           "pick": "Use when Restate runs the workflows."
         },
         {
           "kind": "package",
           "name": "effect-workflow-lambda",
-          "effectRange": "^4.0.0",
           "summary": "A WorkflowEngine on AWS Lambda and SQS.",
           "pick": "Use to run effect/workflow on AWS Lambda."
         },
         {
           "kind": "package",
           "name": "effect-encore",
-          "effectRange": ">=4.1.0 <5",
           "summary": "Declarative actors and durable workflows on top of effect/cluster.",
           "pick": "Use when effect/cluster entities feel too low level."
         },
         {
           "kind": "package",
           "name": "effect-cqrs",
-          "effectRange": "^4.0.6",
           "summary": "CQRS and event sourcing with aggregates, commands and SQL event stores.",
           "pick": "Use for event-sourced aggregates."
         }
@@ -504,77 +469,66 @@
         {
           "kind": "package",
           "name": "@effect/ai-anthropic",
-          "effectRange": "^4.2.1",
           "summary": "Anthropic provider for effect/ai.",
           "pick": "Use for Claude models."
         },
         {
           "kind": "package",
           "name": "@effect/ai-openai",
-          "effectRange": "^4.2.1",
           "summary": "OpenAI provider for effect/ai.",
           "pick": "Use for OpenAI models."
         },
         {
           "kind": "package",
           "name": "@effect/ai-openai-compat",
-          "effectRange": "^4.2.1",
           "summary": "Provider for any API compatible with OpenAI.",
           "pick": "Use for local or third-party servers that speak the OpenAI API."
         },
         {
           "kind": "package",
           "name": "@effect/ai-openrouter",
-          "effectRange": "^4.2.1",
           "summary": "OpenRouter provider for effect/ai.",
           "pick": "Use to reach many models through OpenRouter."
         },
         {
           "kind": "package",
           "name": "@effect/ai-amazon-bedrock",
-          "effectRange": "^4.2.1",
           "summary": "Amazon Bedrock provider for effect/ai.",
           "pick": "Use for models on Bedrock."
         },
         {
           "kind": "package",
           "name": "@effect/ai-cloudflare",
-          "effectRange": "^4.2.1",
           "summary": "Cloudflare Workers AI provider for DecisionModel.",
           "pick": "Use for decisions made by Workers AI models."
         },
         {
           "kind": "package",
           "name": "@effect/ai-typesafe",
-          "effectRange": "^4.2.1",
           "summary": "TypeSafe provider for DecisionModel.",
           "pick": "Use for decisions made by TypeSafe models."
         },
         {
           "kind": "package",
           "name": "ai-effect",
-          "effectRange": "^4",
           "summary": "The Vercel AI SDK wrapped in Effects and Streams with typed errors.",
           "pick": "Use only when a project already depends on the Vercel AI SDK."
         },
         {
           "kind": "package",
           "name": "@gjermundgaraba/effect-actions",
-          "effectRange": "~4.2.0",
           "summary": "Defines an action once with Schema and serves it over HTTP, MCP, an AI toolkit and a CLI.",
           "pick": "Use when the same operation must be reachable by people, programs and agents."
         },
         {
           "kind": "package",
           "name": "@jpowersdev/effect-agent",
-          "effectRange": "^4.1.0",
           "summary": "Drives the Claude Code and Codex CLIs with resumable sessions and one event stream.",
           "pick": "Use to run coding agents from an Effect program."
         },
         {
           "kind": "package",
           "name": "effect-claudecode",
-          "effectRange": "^4.0.0-beta.80",
           "summary": "Claude Code plugins written with Effect: hooks, skills, settings and MCP servers.",
           "pick": "Use to write a Claude Code plugin in Effect."
         }
@@ -594,42 +548,36 @@
         {
           "kind": "package",
           "name": "@effect/chat-discord",
-          "effectRange": "^4.2.1",
           "summary": "Discord adapter for effect/chat.",
           "pick": "Use for Discord through effect/chat."
         },
         {
           "kind": "package",
           "name": "@effect/chat-slack",
-          "effectRange": "^4.2.1",
           "summary": "Slack adapter for effect/chat.",
           "pick": "Use for Slack."
         },
         {
           "kind": "package",
           "name": "@effect/chat-teams",
-          "effectRange": "^4.2.1",
           "summary": "Microsoft Teams adapter for effect/chat.",
           "pick": "Use for Teams."
         },
         {
           "kind": "package",
           "name": "@effect/chat-telegram",
-          "effectRange": "^4.2.1",
           "summary": "Telegram Bot API adapter for effect/chat.",
           "pick": "Use for Telegram."
         },
         {
           "kind": "package",
           "name": "@effect/chat-whatsapp",
-          "effectRange": "^4.2.1",
           "summary": "WhatsApp Cloud API adapter for effect/chat.",
           "pick": "Use for WhatsApp."
         },
         {
           "kind": "package",
           "name": "dfx",
-          "effectRange": "^4.0.0",
           "summary": "A full Discord library with the gateway, REST and interactions.",
           "pick": "Use when a Discord bot needs gateway events or API calls that effect/chat does not cover."
         }
@@ -656,63 +604,54 @@
         {
           "kind": "package",
           "name": "@effect/atom-react",
-          "effectRange": "^4.2.1",
           "summary": "React hooks for effect/reactivity atoms.",
           "pick": "Use in React."
         },
         {
           "kind": "package",
           "name": "@effect/atom-solid",
-          "effectRange": "^4.2.1",
           "summary": "SolidJS bindings for atoms.",
           "pick": "Use in Solid."
         },
         {
           "kind": "package",
           "name": "@effect/atom-vue",
-          "effectRange": "^4.2.1",
           "summary": "Vue bindings for atoms.",
           "pick": "Use in Vue."
         },
         {
           "kind": "package",
           "name": "effect-atom-svelte",
-          "effectRange": "~4.1.0 || ~4.2.0",
           "summary": "Svelte 5 bindings for atoms, with async atoms awaitable in markup.",
           "pick": "Use in Svelte."
         },
         {
           "kind": "package",
           "name": "@effect/ui-native",
-          "effectRange": "^4.2.1",
           "summary": "Renders Effect UI on React Native's Fabric without React.",
           "pick": "Use for a mobile app in Effect UI."
         },
         {
           "kind": "package",
           "name": "@effect/ui-devtools",
-          "effectRange": "^4.2.1",
           "summary": "An inspector, overlay and MCP server for Effect UI's message log.",
           "pick": "Use while developing an Effect UI app."
         },
         {
           "kind": "package",
           "name": "foldkit",
-          "effectRange": "~4.1.0",
           "summary": "A frontend framework in the Elm Architecture whose commands are Effects.",
           "pick": "Use when an Elm-style model and update loop is wanted instead of Effect UI."
         },
         {
           "kind": "package",
           "name": "@lucas-barake/effect-form",
-          "effectRange": "^4.0.0",
           "summary": "Forms validated with Schema, with React bindings.",
           "pick": "Use for forms in React."
         },
         {
           "kind": "package",
           "name": "effect-machine",
-          "effectRange": ">=4.0.0 <5",
           "summary": "Schema-first state machines with transitions checked at compile time.",
           "pick": "Use for flows with explicit states, such as checkouts and wizards."
         }
@@ -725,35 +664,30 @@
         {
           "kind": "package",
           "name": "react-router-effect",
-          "effectRange": "^4.1.0",
           "summary": "React Router framework-mode loaders and actions written as Effects.",
           "pick": "Use in a React Router app."
         },
         {
           "kind": "package",
           "name": "svelte-effect-runtime",
-          "effectRange": "^4.0.0",
           "summary": "An Effect runtime for Svelte components and SvelteKit.",
           "pick": "Use in a Svelte or SvelteKit app."
         },
         {
           "kind": "package",
           "name": "effect-query",
-          "effectRange": "^4.0.0-beta.23",
           "summary": "TanStack Query adapters for Rpc and HttpApi clients.",
           "pick": "Use when TanStack Query already manages server state."
         },
         {
           "kind": "package",
           "name": "effect-zero",
-          "effectRange": "^4.0.0",
           "summary": "Zero mutators written as Effects.",
           "pick": "Use with Rocicorp Zero."
         },
         {
           "kind": "package",
           "name": "effect-start",
-          "effectRange": "^4.0.7",
           "summary": "A declarative full-stack app framework on Effect.",
           "pick": "Use to start a full-stack app with routing and server code in one place."
         }
@@ -787,21 +721,18 @@
         {
           "kind": "package",
           "name": "@effect/ui-opentui",
-          "effectRange": "^4.2.1",
           "summary": "Renders Effect UI in the terminal through OpenTUI.",
           "pick": "Use for an interactive terminal UI."
         },
         {
           "kind": "package",
           "name": "effect-boxes",
-          "effectRange": ">=4.0.0",
           "summary": "Flex, container and grid layout for terminal text.",
           "pick": "Use for static terminal layouts and reports."
         },
         {
           "kind": "package",
           "name": "effective-progress",
-          "effectRange": "^4.0.0-rc.112",
           "summary": "Nested progress bars for CLIs.",
           "pick": "Use to show progress of long tasks."
         }
@@ -814,7 +745,6 @@
         {
           "kind": "package",
           "name": "@effect/vitest",
-          "effectRange": "^4.2.1",
           "summary": "it.effect, it.layer and property tests for Vitest.",
           "pick": "Use for every test of Effect code."
         },
@@ -828,35 +758,30 @@
         {
           "kind": "package",
           "name": "@effect/doctest",
-          "effectRange": "^4.2.1",
           "summary": "Runs the examples in JSDoc as Vitest tests.",
           "pick": "Use to keep documentation examples working."
         },
         {
           "kind": "package",
           "name": "effect-playwright",
-          "effectRange": "^4.0.0",
           "summary": "Playwright as Effect services and layers.",
           "pick": "Use for browser tests and scraping."
         },
         {
           "kind": "package",
           "name": "effect-bdd",
-          "effectRange": "^4.2.1",
           "summary": "Runs Gherkin feature files with steps written as Effects.",
           "pick": "Use when specifications are written in Gherkin."
         },
         {
           "kind": "package",
           "name": "effect-rstest",
-          "effectRange": ">=4.0.7 <5.0.0",
           "summary": "Effect helpers for Rstest.",
           "pick": "Use when the test runner is Rstest."
         },
         {
           "kind": "package",
           "name": "effect-bun-test",
-          "effectRange": "^3.19.0 || ^4.0.0",
           "summary": "Effect helpers for bun test.",
           "pick": "Use when the test runner is bun test."
         }
@@ -876,7 +801,6 @@
         {
           "kind": "package",
           "name": "@effect/opentelemetry",
-          "effectRange": "^4.2.1",
           "summary": "Bridges Effect to the OpenTelemetry SDK for Node.js and the web.",
           "pick": "Use only when the OpenTelemetry SDK is needed, such as for its instrumentations."
         },
@@ -890,7 +814,6 @@
         {
           "kind": "package",
           "name": "effect-wide-event",
-          "effectRange": ">=4.0.0",
           "summary": "One structured event per request.",
           "pick": "Use for wide-event logging."
         }
@@ -924,28 +847,24 @@
         {
           "kind": "package",
           "name": "gatehouse-effect",
-          "effectRange": "^4.2.0",
           "summary": "RBAC, ABAC and ReBAC authorization policies.",
           "pick": "Use for authorization rules."
         },
         {
           "kind": "package",
           "name": "@qadi/core",
-          "effectRange": "^4.0.0",
           "summary": "An authorization engine with explainable decisions and field-level permissions.",
           "pick": "Use when decisions must be explained or limited to fields."
         },
         {
           "kind": "package",
           "name": "@yielded/auth",
-          "effectRange": "^4.0.0-rc.112",
           "summary": "Authentication, sessions and identity workflows.",
           "pick": "Use to build sign-in and sessions."
         },
         {
           "kind": "package",
           "name": "effect-logto",
-          "effectRange": "^4.0.0",
           "summary": "A Logto client for the Management, Account and Experience APIs.",
           "pick": "Use with Logto."
         }
@@ -958,42 +877,36 @@
         {
           "kind": "package",
           "name": "alchemy",
-          "effectRange": "~4.2.0",
           "summary": "Infrastructure as code written as Effect programs.",
           "pick": "Use to define Cloudflare, AWS and other resources."
         },
         {
           "kind": "package",
           "name": "@distilled.cloud/cloudflare",
-          "effectRange": "~4.1.7",
           "summary": "A generated Cloudflare API client with typed errors.",
           "pick": "Use to call the Cloudflare API."
         },
         {
           "kind": "package",
           "name": "@distilled.cloud/aws",
-          "effectRange": "~4.1.7",
           "summary": "A generated AWS API client with typed errors.",
           "pick": "Use to call AWS APIs."
         },
         {
           "kind": "package",
           "name": "effect-cf",
-          "effectRange": "^4.1.0",
           "summary": "Primitives for Cloudflare Workers bindings.",
           "pick": "Use for bindings that @effect/platform-cloudflare does not wrap."
         },
         {
           "kind": "package",
           "name": "effect-vercel",
-          "effectRange": "^4.1.0",
           "summary": "Vercel AI Gateway, OIDC, OTLP flushing and Postgres pools.",
           "pick": "Use on Vercel."
         },
         {
           "kind": "package",
           "name": "@neon/effect",
-          "effectRange": "^4.0.0-rc.117",
           "summary": "Neon's own Effect bindings for its API: calls return Effects, paginated lists return Streams and errors are tagged.",
           "pick": "Use to manage Neon projects, branches and databases. Connect to the database itself with @effect/sql-pg."
         }
@@ -1006,21 +919,18 @@
         {
           "kind": "package",
           "name": "@timmo001/effect-gh",
-          "effectRange": "^4.1.0",
           "summary": "GitHub REST and GraphQL APIs with typed errors.",
           "pick": "Use for GitHub."
         },
         {
           "kind": "package",
           "name": "effect-attio",
-          "effectRange": "^4.0.0",
           "summary": "The Attio REST API on HttpClient.",
           "pick": "Use for Attio."
         },
         {
           "kind": "package",
           "name": "@putdotio/sdk",
-          "effectRange": "^4.2.0",
           "summary": "The put.io API.",
           "pick": "Use for put.io."
         }
@@ -1090,14 +1000,12 @@
         {
           "kind": "package",
           "name": "@effect/docgen",
-          "effectRange": "^4.2.1",
           "summary": "Generates documentation from JSDoc and checks its examples.",
           "pick": "Use for documentation sites of libraries."
         },
         {
           "kind": "package",
           "name": "effect-analyzer",
-          "effectRange": "^4.0.7",
           "summary": "Static analysis that extracts structure, complexity and diagrams from Effect code.",
           "pick": "Use to visualize or measure an Effect codebase."
         }

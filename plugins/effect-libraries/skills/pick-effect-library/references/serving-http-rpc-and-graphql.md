@@ -10,4 +10,4 @@ Serve an API with typed endpoints, middleware, OpenAPI documentation, RPC or Gra
 - `effect/http`: HttpRouter, HttpServer, HttpMiddleware, HttpServerResponse, HttpStaticServer. A router and server for handlers that do not fit an HttpApi, such as webhooks, static files and streaming. Use for low-level routes next to an HttpApi.
 - `effect/rpc`: Rpc, RpcGroup, RpcServer, RpcClient, RpcSerialization. Typed procedure calls over HTTP, WebSocket, workers or sockets, with streaming responses. Use between services or a frontend and backend that are both written with Effect.
 - `effect/graphql`: GraphQL, GraphQLGroup, GraphQLResolver, GraphQLMiddleware. A code-first GraphQL server built from Schema. Use when clients need GraphQL.
-- `effect-orpc` (effect `>=4.0.0`): Runs oRPC procedures as Effects. Use only when an existing oRPC API has to stay; new APIs use HttpApi or Rpc.
+- `effect-orpc`: Runs oRPC procedures as Effects. Use only when an existing oRPC API has to stay; new APIs use HttpApi or Rpc.

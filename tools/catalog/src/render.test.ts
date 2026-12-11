@@ -26,7 +26,6 @@ const category: Category = {
     {
       kind: "package",
       name: "@effect/platform-node",
-      effectRange: "^4.2.1",
       summary: "Node.",
       pick: "Use on Node.",
     },
