@@ -187,8 +187,8 @@ catalogs:
       specifier: 0.11.0
       version: 0.11.0
     '@r_masseater/msch':
-      specifier: 0.167.0
-      version: 0.167.0
+      specifier: 0.167.2
+      version: 0.167.2
     '@r_masseater/node-repo':
       specifier: 0.8.0
       version: 0.8.0
@@ -240,7 +240,7 @@ importers:
         version: 0.76.0
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.167.0(d73403408416199515317d3f926760f8)
+        version: 0.167.2(d73403408416199515317d3f926760f8)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -1366,8 +1366,8 @@ packages:
       '@effect/platform-node': ^4.1.0
       effect: ^4.1.0
 
-  '@r_masseater/msch@0.167.0':
-    resolution: {integrity: sha512-4Bh2yQ8HKAyaJmvfYc90tHSh2wTE3P+kItUZczbsusNo/gBW+kiBjPp6JarLsbNk5cMWgLPJdLiKWnnLW5Rdxw==}
+  '@r_masseater/msch@0.167.2':
+    resolution: {integrity: sha512-7SP4ZVcpsLWeo4FjXei7wErP/rr5CP1vdxrwSN69f15AZO0j1ejT2nLGxHrfFi0fYblWaufysOaJKJlfBOliyQ==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -5631,7 +5631,7 @@ snapshots:
       - vite
       - vite-plus
 
-  '@r_masseater/msch@0.167.0(d73403408416199515317d3f926760f8)':
+  '@r_masseater/msch@0.167.2(d73403408416199515317d3f926760f8)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@commitlint/types': 21.3.0

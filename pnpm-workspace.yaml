@@ -14,7 +14,7 @@ minimumReleaseAgeExcludePrune: true
 
 catalog:
   "@r_masseater/agent-effect-plugins": 0.11.0
-  "@r_masseater/msch": 0.167.0
+  "@r_masseater/msch": 0.167.2
   "@r_masseater/node-repo": 0.8.0
   "@types/node": 26.6.11
   vite: npm:@voidzero-dev/vite-plus-core@8.4.0
