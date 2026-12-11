@@ -6,10 +6,13 @@ import {
   anchorOf,
   pageOf,
   renderDoc,
+  renderCapabilitiesDoc,
+  renderCapabilitiesReference,
   renderReadme,
   renderReference,
   renderReplacementsDoc,
   renderReplacementsReference,
+  renderShowcaseDoc,
   renderSkill,
 } from "./render.ts";
 
@@ -47,6 +50,14 @@ const catalog: Catalog = {
     },
     { need: "Payments", instead: ["stripe"], use: [], fit: "none", pick: "Keep it." },
   ],
+  capabilities: [
+    {
+      need: "Cancel a request",
+      use: ["effect/http/HttpClient", "@effect/platform-node"],
+      pick: "Interrupt its fiber.",
+    },
+  ],
+  showcase: [{ name: "Yielded", url: "https://yielded.dev", summary: "Libraries." }],
 };
 
 describe("anchorOf", () => {
@@ -121,5 +132,38 @@ describe("renderReplacementsReference", () => {
       "- HTTP clients (Native): instead of `axios`, use `effect/http/HttpClient`, `@effect/platform-node`. Use HttpClient.",
     );
     expect(page).toContain("- Payments (None): nothing in Effect replaces `stripe`. Keep it.");
+  });
+});
+
+describe("renderCapabilitiesDoc", () => {
+  it("writes a table that links what to use", () => {
+    const page = renderCapabilitiesDoc(catalog);
+
+    expect(Str.startsWith("# What Effect makes possible\n")(page)).toBe(true);
+    expect(page).toContain(
+      "| Cancel a request | [`effect/http/HttpClient`](https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts), [`@effect/platform-node`](https://www.npmjs.com/package/@effect/platform-node) | Interrupt its fiber. |",
+    );
+  });
+});
+
+describe("renderCapabilitiesReference", () => {
+  it("writes one unlinked line per capability", () => {
+    expect(renderCapabilitiesReference(catalog)).toContain(
+      "- Cancel a request: use `effect/http/HttpClient`, `@effect/platform-node`. Interrupt its fiber.",
+    );
+  });
+});
+
+describe("renderShowcaseDoc", () => {
+  it("links each project", () => {
+    expect(renderShowcaseDoc(catalog)).toContain("- [Yielded](https://yielded.dev) - Libraries.");
+  });
+});
+
+describe("renderSkill and renderReadme", () => {
+  it("point to the capabilities page", () => {
+    expect(renderSkill(catalog)).toContain("(references/what-effect-makes-possible.md)");
+    expect(renderReadme(catalog)).toContain("(docs/what-effect-makes-possible.md)");
+    expect(renderReadme(catalog)).toContain("(docs/built-with-effect.md)");
   });
 });

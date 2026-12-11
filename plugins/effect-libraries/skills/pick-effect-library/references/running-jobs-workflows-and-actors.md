@@ -4,7 +4,7 @@ description: Read when the task is running jobs, workflows and actors.
 
 # Running jobs, workflows and actors
 
-Run background jobs, durable workflows that survive restarts, cron jobs or sharded actors.
+Run background jobs, durable workflows that survive restarts, cron jobs or sharded actors, and talk to message brokers.
 
 - `effect/workflow`: Workflow, Activity, DurableClock, DurableDeferred, DurableQueue, WorkflowEngine. Durable workflows whose steps are replayed after a crash. Use for long-running processes that must resume where they stopped.
 - `effect/cluster`: Entity, Sharding, ClusterCron, Singleton, ClusterWorkflowEngine, SqlMessageStorage, Snowflake. Sharded entities (actors), singletons and cron across a cluster, with messages stored in SQL. Use when work is spread over several machines.
@@ -16,3 +16,5 @@ Run background jobs, durable workflows that survive restarts, cron jobs or shard
 - `effect-workflow-lambda`: A WorkflowEngine on AWS Lambda and SQS. Use to run effect/workflow on AWS Lambda.
 - `effect-encore`: Declarative actors and durable workflows on top of effect/cluster. Use when effect/cluster entities feel too low level.
 - `effect-cqrs`: CQRS and event sourcing with aggregates, commands and SQL event stores. Use for event-sourced aggregates.
+- `@effect-kafka/core`: Kafka producers and consumers as scoped services with typed errors, run on KafkaJS, Confluent's client or a native client. Use to publish to or consume from Kafka.
+- `effect-nats`: A NATS client written in Effect. Use to publish to or subscribe from NATS.

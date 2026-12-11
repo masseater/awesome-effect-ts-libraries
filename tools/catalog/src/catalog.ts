@@ -1,4 +1,13 @@
-import { Array as Arr, Match, Option, Schema, String as Str, pipe } from "effect";
+import {
+  Array as Arr,
+  Equivalence,
+  Match,
+  Option,
+  Order,
+  Schema,
+  String as Str,
+  pipe,
+} from "effect";
 
 /** @hime5 catalog.catalog.module-entry */
 export const ModuleEntry = Schema.Struct({
@@ -50,10 +59,30 @@ export const ReplacementSchema = Schema.Struct({
 
 export type Replacement = typeof ReplacementSchema.Type;
 
+/** @hime5 catalog.catalog.capability */
+export const CapabilitySchema = Schema.Struct({
+  need: Schema.String,
+  use: Schema.Array(Schema.String),
+  pick: Schema.String,
+});
+
+export type Capability = typeof CapabilitySchema.Type;
+
+/** @hime5 catalog.catalog.showcase */
+export const ShowcaseSchema = Schema.Struct({
+  name: Schema.String,
+  url: Schema.String,
+  summary: Schema.String,
+});
+
+export type Showcase = typeof ShowcaseSchema.Type;
+
 /** @hime5 catalog.catalog.catalog */
 export const CatalogSchema = Schema.Struct({
   categories: Schema.Array(CategorySchema),
   replacements: Schema.Array(ReplacementSchema),
+  capabilities: Schema.Array(CapabilitySchema),
+  showcase: Schema.Array(ShowcaseSchema),
 });
 
 export type Catalog = typeof CatalogSchema.Type;
@@ -66,6 +95,15 @@ export const CatalogJson = Schema.fromJsonString(CatalogSchema, { space: JSON_IN
 
 /** @hime5 catalog.catalog.effect-prefix */
 const EFFECT_PREFIX = "effect/";
+
+/** @hime5 catalog.catalog.official-prefix */
+const OFFICIAL_PREFIX = "@effect/";
+
+/** @hime5 catalog.catalog.rank */
+const RANK = { module: 0, official: 1, community: 2 } as const;
+
+/** @hime5 catalog.catalog.ranks-equal */
+const ranksEqual = Arr.makeEquivalence(Equivalence.Number);
 
 export const moduleDir = (path: string): string =>
   pipe(Str.concat(path, "/"), Str.slice(EFFECT_PREFIX.length));
@@ -89,6 +127,34 @@ export const findEntry = (catalog: Catalog, ref: string): Option.Option<Entry> =
     Arr.findFirst((entry) => pipe(refsOf(entry), Arr.contains(ref))),
   );
 
+const rankOfName = (name: string): number =>
+  Match.value(Str.startsWith(OFFICIAL_PREFIX)(name)).pipe(
+    Match.when(true, () => RANK.official),
+    Match.orElse(() => RANK.community),
+  );
+
+const rankOfRef = (ref: string): number =>
+  Match.value(Str.startsWith(EFFECT_PREFIX)(ref)).pipe(
+    Match.when(true, () => RANK.module),
+    Match.orElse(() => rankOfName(ref)),
+  );
+
+const rankOfEntry: (entry: Entry) => number = Match.type<Entry>().pipe(
+  Match.discriminatorsExhaustive("kind")({
+    module: () => RANK.module,
+    package: (entry) => rankOfName(entry.name),
+    tool: (entry) => rankOfName(entry.name),
+  }),
+);
+
+const orderProblems = (label: string, ranks: readonly number[]): readonly string[] =>
+  Match.value(ranksEqual(ranks, Arr.sort(ranks, Order.Number))).pipe(
+    Match.when(false, () => [
+      `"${label}" must list effect modules first, then @effect/* packages, then community packages`,
+    ]),
+    Match.orElse(() => []),
+  );
+
 const fitProblems = (replacement: Replacement): readonly string[] =>
   Match.value((replacement.fit === "none") === Arr.isReadonlyArrayNonEmpty(replacement.use)).pipe(
     Match.when(true, () => [
@@ -97,17 +163,50 @@ const fitProblems = (replacement: Replacement): readonly string[] =>
     Match.orElse(() => []),
   );
 
-const unlistedProblems = (catalog: Catalog, replacement: Replacement): readonly string[] =>
+const unlistedProblems = (
+  catalog: Catalog,
+  need: string,
+  use: readonly string[],
+): readonly string[] =>
   pipe(
-    replacement.use,
+    use,
     Arr.filter((ref) => Option.isNone(findEntry(catalog, ref))),
-    Arr.map((ref) => `"${replacement.need}" uses ${ref}, which no entry lists`),
+    Arr.map((ref) => `"${need}" uses ${ref}, which no entry lists`),
   );
 
-export const replacementProblems = (catalog: Catalog): readonly string[] =>
-  pipe(
-    catalog.replacements,
-    Arr.flatMap((replacement) =>
-      Arr.appendAll(fitProblems(replacement), unlistedProblems(catalog, replacement)),
+const usedProblems = (
+  catalog: Catalog,
+  need: string,
+  use: readonly string[],
+): readonly string[] => [
+  ...unlistedProblems(catalog, need, use),
+  ...orderProblems(need, pipe(use, Arr.map(rankOfRef))),
+];
+
+const capabilityProblems = (catalog: Catalog, capability: Capability): readonly string[] => [
+  ...Arr.match(capability.use, {
+    onEmpty: () => [`"${capability.need}" must name what to use`],
+    onNonEmpty: () => [],
+  }),
+  ...usedProblems(catalog, capability.need, capability.use),
+];
+
+export const catalogProblems = (catalog: Catalog): readonly string[] => [
+  ...pipe(
+    catalog.categories,
+    Arr.flatMap((category) =>
+      orderProblems(category.title, pipe(category.entries, Arr.map(rankOfEntry))),
     ),
-  );
+  ),
+  ...pipe(
+    catalog.replacements,
+    Arr.flatMap((replacement) => [
+      ...fitProblems(replacement),
+      ...usedProblems(catalog, replacement.need, replacement.use),
+    ]),
+  ),
+  ...pipe(
+    catalog.capabilities,
+    Arr.flatMap((capability) => capabilityProblems(catalog, capability)),
+  ),
+];
