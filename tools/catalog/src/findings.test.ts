@@ -29,7 +29,6 @@ const published = (overrides: Partial<PublishedPackage>): Option.Option<Publishe
 
 const checkOf = (overrides: Partial<PackageCheck>): PackageCheck => ({
   name: "pkg",
-  recorded: "^4.0.0",
   published: published({}),
   effectVersions,
   now,
@@ -57,17 +56,16 @@ describe("packageFindings", () => {
 
   it("reports a package that only supports Effect 3", () => {
     const check = checkOf({
-      recorded: "^3.0.0",
       published: published({ effectRange: Option.some("^3.0.0") }),
     });
 
     expect(severities(check)).toStrictEqual(["error"]);
   });
 
-  it("warns about a range pinned below the latest release and a changed range", () => {
+  it("warns about a range pinned below the latest release", () => {
     const check = checkOf({ published: published({ effectRange: Option.some("~4.1.0") }) });
 
-    expect(severities(check)).toStrictEqual(["warning", "warning"]);
+    expect(severities(check)).toStrictEqual(["warning"]);
   });
 
   it("reports deprecation and staleness", () => {

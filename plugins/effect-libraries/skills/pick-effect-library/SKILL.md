@@ -7,7 +7,7 @@ description: Use when adding a dependency to Effect 4 code or choosing which Eff
 
 Pick what an Effect 4 program uses for a task in this order: a module of `effect` itself, an official `@effect/*` package, then a community package. Effect 4 merged the former `@effect/platform`, `@effect/rpc`, `@effect/cluster`, `@effect/sql`, `@effect/ai` and `@effect/workflow` into `effect`, so import those from the subpaths the pages give and never install the Effect 3 packages.
 
-Every package listed depends on an `effect` range that includes a stable Effect 4 release. A range that stops below the `effect` in the project means the package lags behind; check its npm page before adding it.
+Every package listed depends on an `effect` range that includes a stable Effect 4 release.
 
 Read the page of the task at hand:
 

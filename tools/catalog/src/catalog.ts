@@ -13,7 +13,6 @@ export const ModuleEntry = Schema.Struct({
 export const PackageEntry = Schema.Struct({
   kind: Schema.Literal("package"),
   name: Schema.String,
-  effectRange: Schema.String,
   summary: Schema.String,
   pick: Schema.String,
 });

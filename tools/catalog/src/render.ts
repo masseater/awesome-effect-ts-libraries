@@ -34,7 +34,7 @@ const linkedLine: (entry: Entry) => string = Match.type<Entry>().pipe(
     module: (entry) =>
       `- **\`${entry.path}\`** ${linkedModules(entry.path, entry.modules)} - ${entry.summary} ${entry.pick}`,
     package: (entry) =>
-      `- [\`${entry.name}\`](${NPM_ROOT}${entry.name}) - ${entry.summary} ${entry.pick} Depends on effect \`${entry.effectRange}\`.`,
+      `- [\`${entry.name}\`](${NPM_ROOT}${entry.name}) - ${entry.summary} ${entry.pick}`,
     tool: (entry) =>
       `- [\`${entry.name}\`](${NPM_ROOT}${entry.name}) - ${entry.summary} ${entry.pick}`,
   }),
@@ -44,8 +44,7 @@ const plainLine: (entry: Entry) => string = Match.type<Entry>().pipe(
   Match.discriminatorsExhaustive("kind")({
     module: (entry) =>
       `- \`${entry.path}\`: ${pipe(entry.modules, Arr.join(", "))}. ${entry.summary} ${entry.pick}`,
-    package: (entry) =>
-      `- \`${entry.name}\` (effect \`${entry.effectRange}\`): ${entry.summary} ${entry.pick}`,
+    package: (entry) => `- \`${entry.name}\`: ${entry.summary} ${entry.pick}`,
     tool: (entry) => `- \`${entry.name}\`: ${entry.summary} ${entry.pick}`,
   }),
 );
@@ -115,7 +114,7 @@ export const renderSkill = (catalog: Catalog): string =>
     "",
     "Pick what an Effect 4 program uses for a task in this order: a module of `effect` itself, an official `@effect/*` package, then a community package. Effect 4 merged the former `@effect/platform`, `@effect/rpc`, `@effect/cluster`, `@effect/sql`, `@effect/ai` and `@effect/workflow` into `effect`, so import those from the subpaths the pages give and never install the Effect 3 packages.",
     "",
-    "Every package listed depends on an `effect` range that includes a stable Effect 4 release. A range that stops below the `effect` in the project means the package lags behind; check its npm page before adding it.",
+    "Every package listed depends on an `effect` range that includes a stable Effect 4 release.",
     "",
     "Read the page of the task at hand:",
     "",

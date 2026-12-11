@@ -20,7 +20,6 @@ export type ToolCheck = Readonly<{
 /** @hime5 catalog.findings.package-check */
 export type PackageCheck = ToolCheck &
   Readonly<{
-    recorded: string;
     effectVersions: readonly string[];
   }>;
 
@@ -69,7 +68,6 @@ type RangeCheck = Readonly<{
   name: string;
   latest: string;
   range: string;
-  recorded: string;
 }>;
 
 const verdictFindings = (
@@ -93,13 +91,6 @@ const verdictFindings = (
           `${check.latest} depends on effect ${check.range}, which excludes the latest Effect 4 release`,
         ),
       },
-      {
-        when: check.range !== check.recorded,
-        finding: warning(
-          check.name,
-          `the catalog records effect ${check.recorded}, npm has ${check.range}`,
-        ),
-      },
     ],
     Arr.filter(({ when }) => when),
     Arr.map(({ finding }) => finding),
@@ -118,7 +109,7 @@ const rangeFindings = (check: PackageCheck, found: PublishedPackage): readonly F
         ],
         onSome: (verdict) =>
           verdictFindings(
-            { name: check.name, latest: found.latest, range, recorded: check.recorded },
+            { name: check.name, latest: found.latest, range },
             verdict.effect4,
             verdict.acceptsLatest,
           ),
