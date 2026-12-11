@@ -1,0 +1,58 @@
+name: refresh
+
+on:
+  schedule:
+    - cron: "23 21 * * 0"
+  workflow_dispatch:
+
+permissions: {}
+
+env:
+  TAKUMI_GUARD_TOKEN: ${{ secrets.TAKUMI_GUARD_TOKEN }}
+  VP_REMOTE_CACHE: read
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    concurrency:
+      group: refresh
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+        with:
+          only: shared,github
+      - id: setup
+        uses: masseater/ecosystems/.github/shared-actions/setup@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+        with:
+          cache: "true"
+          save: "false"
+          session-path: "true"
+          native: "false"
+          tools: "true"
+          rust-cache: "false"
+          sccache: "false"
+          telemetry: "false"
+      - uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
+        with:
+          claude_code_oauth_token: ${{ env.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ env.GITHUB_APP_TOKEN }}
+          claude_args: >-
+            --model claude-opus-5-5
+            --max-turns 200
+            --allowedTools "Bash,Read,Edit,Write,Glob,Grep,WebSearch,WebFetch"
+          prompt: |
+            You maintain the list of Effect 4 modules and packages in this repository. Read AGENTS.md and tools/catalog/AGENTS.md first.
+
+            1. Run `vp run catalog:sync`. Fix every error it prints in catalog.json: remove a package that is not on npm, is deprecated or no longer matches a stable Effect 4 release, and correct or remove a module that the installed effect no longer has. For each warning, decide whether the entry should stay and say why in the pull request.
+            2. Find what changed in the Effect ecosystem since the last commit to catalog.json. Read the release posts and "This Week in Effect" issues on https://effect.website/blog newer than that commit, the list of packages under https://github.com/Effect-TS/effect/tree/main/packages, and https://github.com/Marve10s/awesome-effect. Search the web for packages released in that period too. Add new modules of effect, new official @effect packages, and community packages that cover a need the list does not, following the rules in AGENTS.md. Check each package on npm before adding it.
+            3. Run `vp run catalog`, `vp run render` and `vp run verify`, and fix what fails until all three pass.
+            4. If anything changed, commit it on a new branch named `refresh/${{ github.run_id }}` with a Conventional Commit message, push it, and open a pull request against main with `gh api repos/${{ github.repository }}/pulls`. In its body, list what you added, removed and kept despite a warning, each with the source you checked. Do not mark it as a draft.
+        env:
+          GH_TOKEN: ${{ env.GITHUB_APP_TOKEN }}

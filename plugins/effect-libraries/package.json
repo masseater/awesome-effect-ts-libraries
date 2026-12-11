@@ -1,0 +1,9 @@
+{
+  "name": "effect-libraries",
+  "private": true,
+  "description": "Tells Claude which Effect 4 module or package to use for a task, from the list in masseater/awesome-effect-ts-libraries.",
+  "type": "module",
+  "devDependencies": {
+    "@r_masseater/agent-effect-plugins": "catalog:"
+  }
+}

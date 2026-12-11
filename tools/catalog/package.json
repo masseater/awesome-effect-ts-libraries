@@ -1,0 +1,21 @@
+{
+  "name": "catalog",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Checks catalog.json against npm and the installed effect, and renders the README and the effect-libraries skill from it.",
+  "type": "module",
+  "scripts": {
+    "catalog": "node src/check-catalog.ts",
+    "catalog:sync": "node src/check-catalog.ts --sync",
+    "render": "node src/render-catalog.ts",
+    "render:check": "node src/render-catalog.ts --check"
+  },
+  "devDependencies": {
+    "@effect/platform-node": "catalog:stack",
+    "@effect/vitest": "catalog:stack",
+    "@r_masseater/node-repo": "catalog:",
+    "@types/node": "catalog:",
+    "effect": "catalog:stack",
+    "vite-plus": "catalog:stack"
+  }
+}
