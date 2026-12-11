@@ -11,3 +11,4 @@ Get Effect diagnostics in the editor and type checker, format Effect code and ge
 - `@effect/dprint`: A dprint plugin that stacks fluent chains and groups imports for Effect code. Use when dprint formats the code.
 - `@effect/docgen`: Generates documentation from JSDoc and checks its examples. Use for documentation sites of libraries.
 - `effect-analyzer`: Static analysis that extracts structure, complexity and diagrams from Effect code. Use to visualize or measure an Effect codebase.
+- `stato-docs`: Static documentation sites from Markdown, written with Effect UI, whose reference pages are generated from the Schemas, HttpApi contracts and RPC groups a program defines. Use for a documentation site with guides next to the reference of an Effect API. Use @effect/docgen for the API documentation of a library.
