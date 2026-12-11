@@ -9,6 +9,10 @@ import { appendSummary, readRunReport } from "./run-report.ts";
 /** @hime5 catalog.publish.longest-body */
 const LONGEST_BODY = 60_000;
 
+/** @hime5 catalog.publish.unfinished */
+const UNFINISHED =
+  "Claude stopped before writing its report, so these are the commits it made before the step timed out. The job log has the rest.";
+
 /** @hime5 catalog.publish.success */
 const SUCCESS = 0;
 
@@ -74,7 +78,7 @@ const openPull = Effect.fn("openPull")(function* opening(
   title: string,
 ) {
   const client = yield* HttpClient.HttpClient;
-  const report = yield* readRunReport;
+  const report = yield* Effect.orElseSucceed(readRunReport, () => UNFINISHED);
   const request = yield* pipe(
     HttpClientRequest.post(`https://api.github.com/repos/${target.repository}/pulls`),
     HttpClientRequest.bearerToken(token),
