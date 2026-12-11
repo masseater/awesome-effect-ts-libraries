@@ -62,6 +62,7 @@ export type Replacement = typeof ReplacementSchema.Type;
 /** @hime5 catalog.catalog.capability */
 export const CapabilitySchema = Schema.Struct({
   need: Schema.String,
+  partly: Schema.Array(Schema.String),
   use: Schema.Array(Schema.String),
   pick: Schema.String,
 });
@@ -183,12 +184,28 @@ const usedProblems = (
   ...orderProblems(need, pipe(use, Arr.map(rankOfRef))),
 ];
 
+const replacedNames = (catalog: Catalog): ReadonlySet<string> =>
+  new Set(
+    pipe(
+      catalog.replacements,
+      Arr.flatMap((replacement) => replacement.instead),
+    ),
+  );
+
+const partlyProblems = (catalog: Catalog, capability: Capability): readonly string[] =>
+  pipe(
+    capability.partly,
+    Arr.filter((name) => !replacedNames(catalog).has(name)),
+    Arr.map((name) => `"${capability.need}" names ${name}, which no replacement lists`),
+  );
+
 const capabilityProblems = (catalog: Catalog, capability: Capability): readonly string[] => [
   ...Arr.match(capability.use, {
     onEmpty: () => [`"${capability.need}" must name what to use`],
     onNonEmpty: () => [],
   }),
   ...usedProblems(catalog, capability.need, capability.use),
+  ...partlyProblems(catalog, capability),
 ];
 
 export const catalogProblems = (catalog: Catalog): readonly string[] => [

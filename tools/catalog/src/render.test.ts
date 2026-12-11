@@ -53,8 +53,15 @@ const catalog: Catalog = {
   capabilities: [
     {
       need: "Cancel a request",
+      partly: ["axios"],
       use: ["effect/http/HttpClient", "@effect/platform-node"],
       pick: "Interrupt its fiber.",
+    },
+    {
+      need: "Retry",
+      partly: [],
+      use: ["effect/http/HttpClient"],
+      pick: "Use a Schedule.",
     },
   ],
   showcase: [{ name: "Yielded", url: "https://yielded.dev", summary: "Libraries." }],
@@ -141,7 +148,7 @@ describe("renderCapabilitiesDoc", () => {
 
     expect(Str.startsWith("# What Effect makes possible\n")(page)).toBe(true);
     expect(page).toContain(
-      "| Cancel a request | [`effect/http/HttpClient`](https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts), [`@effect/platform-node`](https://www.npmjs.com/package/@effect/platform-node) | Interrupt its fiber. |",
+      "| Cancel a request | [`axios`](https://www.npmjs.com/package/axios) | [`effect/http/HttpClient`](https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts), [`@effect/platform-node`](https://www.npmjs.com/package/@effect/platform-node) | Interrupt its fiber. |",
     );
   });
 });
@@ -149,7 +156,10 @@ describe("renderCapabilitiesDoc", () => {
 describe("renderCapabilitiesReference", () => {
   it("writes one unlinked line per capability", () => {
     expect(renderCapabilitiesReference(catalog)).toContain(
-      "- Cancel a request: use `effect/http/HttpClient`, `@effect/platform-node`. Interrupt its fiber.",
+      "- Cancel a request: use `effect/http/HttpClient`, `@effect/platform-node`. Part of it is done by `axios`. Interrupt its fiber.",
+    );
+    expect(renderCapabilitiesReference(catalog)).toContain(
+      "- Retry: use `effect/http/HttpClient`. Use a Schedule.",
     );
   });
 });

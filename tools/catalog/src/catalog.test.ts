@@ -31,7 +31,12 @@ const catalog: Catalog = {
     },
   ],
   capabilities: [
-    { need: "Cancel requests", use: ["effect/http/HttpClient"], pick: "Interrupt it." },
+    {
+      need: "Cancel requests",
+      partly: [],
+      use: ["effect/http/HttpClient"],
+      pick: "Interrupt it.",
+    },
   ],
   showcase: [],
 };
@@ -61,14 +66,16 @@ describe("catalogProblems on capabilities and order", () => {
     const broken: Catalog = {
       ...catalog,
       capabilities: [
-        { need: "Nothing", use: [], pick: "" },
-        { need: "Missing", use: ["effect/Missing"], pick: "" },
+        { need: "Nothing", partly: [], use: [], pick: "" },
+        { need: "Missing", partly: ["got"], use: ["effect/Missing"], pick: "" },
+        { need: "Compared", partly: ["axios"], use: ["effect/http/HttpClient"], pick: "" },
       ],
     };
 
     expect(catalogProblems(broken)).toStrictEqual([
       '"Nothing" must name what to use',
       '"Missing" uses effect/Missing, which no entry lists',
+      '"Missing" names got, which no replacement lists',
     ]);
   });
 

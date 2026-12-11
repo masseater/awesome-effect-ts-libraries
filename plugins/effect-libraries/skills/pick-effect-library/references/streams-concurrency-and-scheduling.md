@@ -12,3 +12,4 @@ Process streams, run work concurrently, retry, schedule and coordinate fibers.
 - `effect/workers`: Worker, WorkerRunner, SharedMemory. Runs Effects in web workers and worker threads. Use to move CPU-bound work off the main thread.
 - `effect/socket`: Socket, SocketServer. WebSocket and TCP sockets as Effects and streams. Use for raw socket connections.
 - `effect/net`: Host, NetAddress, IpNetwork, IpInterface, Dns, AddressResolver. IP addresses, CIDR ranges, host names and DNS lookups as values and services. Use instead of ipaddr.js, ip-address or node:dns.
+- `effect-webtransport`: WebTransport sessions, streams and datagrams as scoped services, with Socket and Rpc adapters and a WebSocket fallback. Use to talk over WebTransport, which effect/socket does not cover.

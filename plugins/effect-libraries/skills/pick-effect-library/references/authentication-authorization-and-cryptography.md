@@ -6,8 +6,8 @@ description: Read when the task is authentication, authorization and cryptograph
 
 Sign and verify tokens, hash passwords, check permissions and sign users in.
 
-- `effect/jose`: Jwt, Jws, Jwe, Jwk, Jwks. JWT, JWS, JWE and JWK on WebCrypto. Use instead of jose or jsonwebtoken.
-- `effect/crypto`: Password, Digest, SecureRandom, Signature, Aead, Mac, Kdf, Cipher, KeyAgreement, KeyWrap, WebCrypto. Password hashing, digests, random values and identifiers such as UUID and ULID, key derivation, key agreement, key wrapping, signatures and encryption, on WebCrypto or a polyfill. Use instead of bcrypt, uuid, ulid or node:crypto.
+- `effect/jose`: Jwt, Jws, Jwe, Jwk, Jwks. JWT, JWS, JWE and JWK on WebCrypto. Use instead of jose or jsonwebtoken. It also covers what @yielded/jose offers, remote key sets and claims decoded by a Schema, so that package is not listed.
+- `effect/crypto`: Password, Digest, SecureRandom, Signature, Aead, Mac, Kdf, Cipher, KeyAgreement, KeyWrap, WebCrypto. Password hashing, digests, random values and identifiers such as UUID and ULID, key derivation, key agreement, key wrapping, signatures and encryption, on WebCrypto or a polyfill. Use instead of bcrypt, uuid, ulid or node:crypto. It also covers what @yielded/crypto offers, including Argon2id and XChaCha20-Poly1305, so that package is not listed.
 - `effect/http-api`: HttpApiSecurity, HttpApiMiddleware. Bearer, API key, basic and cookie security for HttpApi endpoints. Use to protect HttpApi endpoints.
 - `gatehouse-effect`: RBAC, ABAC and ReBAC authorization policies. Use for authorization rules.
 - `@qadi/core`: An authorization engine with explainable decisions and field-level permissions. Use when decisions must be explained or limited to fields.
