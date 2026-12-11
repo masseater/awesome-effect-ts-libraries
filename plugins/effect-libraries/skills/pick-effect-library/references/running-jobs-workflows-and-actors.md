@@ -7,7 +7,7 @@ description: Read when the task is running jobs, workflows and actors.
 Run background jobs, durable workflows that survive restarts, cron jobs or sharded actors.
 
 - `effect/workflow`: Workflow, Activity, DurableClock, DurableDeferred, DurableQueue, WorkflowEngine. Durable workflows whose steps are replayed after a crash. Use for long-running processes that must resume where they stopped.
-- `effect/cluster`: Entity, Sharding, ClusterCron, Singleton, ClusterWorkflowEngine, SqlMessageStorage. Sharded entities (actors), singletons and cron across a cluster, with messages stored in SQL. Use when work is spread over several machines.
+- `effect/cluster`: Entity, Sharding, ClusterCron, Singleton, ClusterWorkflowEngine, SqlMessageStorage, Snowflake. Sharded entities (actors), singletons and cron across a cluster, with messages stored in SQL. Use when work is spread over several machines.
 - `effect-mq`: Background jobs with Schema definitions, a worker runtime and a PostgreSQL store. Use for a job queue on PostgreSQL without running a cluster.
 - `@wmaurer/effect-sql-pg-boss`: Sends and works pg-boss jobs inside @effect/sql-pg transactions. Use when pg-boss is already the job queue.
 - `effect-inngest`: Inngest functions whose steps are Effects. Use when Inngest runs the workflows.

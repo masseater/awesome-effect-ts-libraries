@@ -55,10 +55,17 @@
             "Match",
             "Config",
             "ConfigProvider",
-            "Redacted"
+            "Redacted",
+            "Brand",
+            "Types",
+            "Newtype",
+            "Equal",
+            "Hash",
+            "Request",
+            "RequestResolver"
           ],
-          "summary": "Programs as values with typed errors, services provided by layers, results and options, tagged data, pattern matching, and configuration read from the environment with secrets kept redacted.",
-          "pick": "Use as the base of every program. Do not add a result type, a dependency injection container or an environment loader next to it."
+          "summary": "Programs as values with typed errors, services provided by layers, results and options, tagged data, pattern matching, branded and utility types, structural equality, batched requests, and configuration read from the environment with secrets kept redacted.",
+          "pick": "Use as the base of every program. Do not add a result type, a dependency injection container, a pattern matching library, a type utility library, a data loader or an environment loader next to it."
         }
       ]
     },
@@ -85,10 +92,24 @@
             "BigDecimal",
             "DateTime",
             "Duration",
-            "SemVer"
+            "SemVer",
+            "BigInt",
+            "Rational",
+            "ByteSize",
+            "Bytes",
+            "Random",
+            "SemVerRange",
+            "Optic",
+            "Graph",
+            "Trie",
+            "HashRing",
+            "TextDiff",
+            "JsonPatch",
+            "JsonPointer",
+            "Formatter"
           ],
-          "summary": "Pipeable functions for arrays, records, structs and strings, immutable hash collections, orderings, exact decimals, time zones, durations and semantic versions.",
-          "pick": "Use before reaching for lodash, ramda, date-fns or semver."
+          "summary": "Pipeable functions for arrays, records, structs and strings, immutable hash collections, orderings, exact decimals and fractions, byte sizes, seeded random numbers, time zones, durations, semantic versions, optics, graphs, tries, consistent hashing, text diffs, JSON patches and readable formatting of values.",
+          "pick": "Use before reaching for lodash, ramda, immer, date-fns, semver, graphology, diff or fast-json-patch."
         }
       ]
     },
@@ -116,6 +137,7 @@
             "Ini",
             "Ndjson",
             "Base64",
+            "Base64Url",
             "Hex",
             "Tar",
             "Zip",
@@ -212,9 +234,10 @@
             "HttpApiMiddleware",
             "HttpApiSecurity",
             "HttpApiScalar",
-            "OpenApi"
+            "OpenApi",
+            "HttpApiSwagger"
           ],
-          "summary": "Declares an API once and derives the server, the client and OpenAPI documentation from it.",
+          "summary": "Declares an API once and derives the server, the client and OpenAPI documentation served with Scalar or Swagger UI from it.",
           "pick": "Use for a public or REST-shaped API. Prefer it over hand-written routes."
         },
         {
@@ -225,16 +248,24 @@
             "HttpServer",
             "HttpMiddleware",
             "HttpServerResponse",
-            "HttpStaticServer"
+            "HttpStaticServer",
+            "HttpStatus",
+            "Multipart",
+            "Cookies",
+            "UrlParams",
+            "Url",
+            "Mime",
+            "Etag",
+            "ProblemDetails"
           ],
-          "summary": "A router and server for handlers that do not fit an HttpApi, such as webhooks, static files and streaming.",
-          "pick": "Use for low-level routes next to an HttpApi."
+          "summary": "A router and server for handlers that do not fit an HttpApi, such as webhooks, static files and streaming, with middleware for CORS, compression and rate limits, multipart uploads, cookies, query strings, MIME types, ETags and RFC 9457 problem details.",
+          "pick": "Use for low-level routes next to an HttpApi, and instead of the request parsing and response helpers an Express app collects."
         },
         {
           "kind": "module",
           "path": "effect/rpc",
-          "modules": ["Rpc", "RpcGroup", "RpcServer", "RpcClient", "RpcSerialization"],
-          "summary": "Typed procedure calls over HTTP, WebSocket, workers or sockets, with streaming responses.",
+          "modules": ["Rpc", "RpcGroup", "RpcServer", "RpcClient", "RpcSerialization", "OpenRpc"],
+          "summary": "Typed procedure calls over HTTP, WebSocket, workers or sockets, with streaming responses and OpenRPC documents.",
           "pick": "Use between services or a frontend and backend that are both written with Effect."
         },
         {
@@ -381,9 +412,19 @@
         {
           "kind": "module",
           "path": "effect",
-          "modules": ["Cache", "ScopedCache", "RcMap", "Pool", "Semaphore"],
-          "summary": "In-memory caches, reference-counted resources, pools and semaphores.",
-          "pick": "Use for caching and limiting concurrency inside one process."
+          "modules": [
+            "Cache",
+            "ScopedCache",
+            "RcMap",
+            "Pool",
+            "Semaphore",
+            "RcRef",
+            "LayerMap",
+            "PartitionedSemaphore",
+            "TxReentrantLock"
+          ],
+          "summary": "In-memory caches, reference-counted resources, layers cached by key, pools, semaphores and read-write locks.",
+          "pick": "Use for caching, locking and limiting concurrency inside one process."
         },
         {
           "kind": "module",
@@ -428,7 +469,8 @@
             "ClusterCron",
             "Singleton",
             "ClusterWorkflowEngine",
-            "SqlMessageStorage"
+            "SqlMessageStorage",
+            "Snowflake"
           ],
           "summary": "Sharded entities (actors), singletons and cron across a cluster, with messages stored in SQL.",
           "pick": "Use when work is spread over several machines."
@@ -518,9 +560,12 @@
             "Prompt",
             "EmbeddingModel",
             "DecisionModel",
-            "Skill"
+            "Skill",
+            "Decision",
+            "Tokenizer",
+            "TranscriptionModel"
           ],
-          "summary": "A provider-independent interface for text generation, structured output, tool calls, embeddings and agent skills.",
+          "summary": "A provider-independent interface for text generation, structured output, tool calls, embeddings, classification decisions, token counting, speech-to-text and agent skills.",
           "pick": "Use for every model call; choose a provider package below."
         },
         {
@@ -529,6 +574,13 @@
           "modules": ["McpServer", "McpClient"],
           "summary": "Model Context Protocol servers and clients whose tools and resources are Schema-typed.",
           "pick": "Use to expose or consume MCP tools."
+        },
+        {
+          "kind": "module",
+          "path": "effect/ai",
+          "modules": ["AgUi", "AgUiServer"],
+          "summary": "Serves an agent over the Agent User Interaction (AG-UI) protocol: a run's prompt in, its streamed text and tool calls out as server-sent events.",
+          "pick": "Use to stream an agent into a chat interface, whether the interface is written with effect/ui or with an AG-UI client."
         },
         {
           "kind": "package",
@@ -660,9 +712,100 @@
         {
           "kind": "module",
           "path": "effect/ui",
-          "modules": ["Component", "View", "Router", "Query", "Validation"],
-          "summary": "Effect UI, a frontend library whose components, routing and data loading are Effects, rendered to HTML by effect/ui/html.",
+          "modules": [
+            "Component",
+            "View",
+            "Router",
+            "Query",
+            "Validation",
+            "Route",
+            "Head",
+            "Feature",
+            "Virtualizer"
+          ],
+          "summary": "Effect UI, a frontend library whose components, routing, document head, data loading and virtual lists are Effects, rendered to HTML by effect/ui/html.",
           "pick": "Use for a new frontend written entirely in Effect."
+        },
+        {
+          "kind": "module",
+          "path": "effect/ui/html",
+          "modules": [
+            "Html",
+            "HtmlServer",
+            "HtmlServerVite",
+            "BrowserRouter",
+            "Canvas",
+            "Markdown",
+            "MarkdownParser",
+            "MarkdownVite"
+          ],
+          "summary": "Renders Effect UI to the DOM and to HTML on the server, routes in the browser, draws canvases from data, and parses CommonMark with GFM into views without dependencies.",
+          "pick": "Use as the host of an Effect UI app, and for Markdown instead of markdown-it, marked or remark when raw HTML is not needed."
+        },
+        {
+          "kind": "module",
+          "path": "effect/ui/kit",
+          "modules": [
+            "Accordion",
+            "AlertDialog",
+            "Autocomplete",
+            "Avatar",
+            "Button",
+            "Calendar",
+            "Checkbox",
+            "CheckboxGroup",
+            "Collapsible",
+            "Combobox",
+            "ContextMenu",
+            "DateField",
+            "DatePicker",
+            "Dialog",
+            "DirectionProvider",
+            "Dismissal",
+            "Drawer",
+            "Field",
+            "Fieldset",
+            "FileDrop",
+            "Form",
+            "Input",
+            "ListNavigation",
+            "Menu",
+            "Menubar",
+            "Meter",
+            "NavigationLinks",
+            "NavigationMenu",
+            "NumberField",
+            "OTPField",
+            "Popover",
+            "Positioning",
+            "PreviewCard",
+            "Progress",
+            "RadioGroup",
+            "RangeCalendar",
+            "ScrollArea",
+            "Select",
+            "Separator",
+            "Slider",
+            "Sortable",
+            "SortableGroup",
+            "SortableList",
+            "Swipe",
+            "Switch",
+            "Tabs",
+            "TimeField",
+            "Toast",
+            "Toaster",
+            "Toggle",
+            "ToggleGroup",
+            "Toolbar",
+            "Tooltip",
+            "Typeahead",
+            "VirtualGrid",
+            "VirtualKeyboard",
+            "VirtualList"
+          ],
+          "summary": "Unstyled, accessible components for Effect UI: dialogs, menus, selects, comboboxes, popovers, tooltips, tabs, toasts, date and time fields, calendars, sliders, sortable lists, virtual lists and grids.",
+          "pick": "Use with effect/ui instead of Radix, Headless UI, React Aria, a virtual list or a drag and drop library, and style it with your own CSS."
         },
         {
           "kind": "module",
@@ -770,8 +913,15 @@
         {
           "kind": "module",
           "path": "effect/cli",
-          "modules": ["Command", "Argument", "Flag", "Prompt", "Completions"],
-          "summary": "Commands, arguments, flags, prompts, help and shell completions.",
+          "modules": [
+            "Command",
+            "Argument",
+            "Flag",
+            "Prompt",
+            "Completions",
+            "TerminalCapabilities"
+          ],
+          "summary": "Commands, arguments, flags, prompts, help, shell completions and detection of color and TTY support.",
           "pick": "Use for every CLI instead of commander or yargs."
         },
         {
@@ -784,9 +934,24 @@
         {
           "kind": "module",
           "path": "effect",
-          "modules": ["Terminal", "Stdio", "Glob", "IgnoreFile", "FileSystem", "Path"],
-          "summary": "Terminal input and output, file system, glob and ignore files.",
+          "modules": [
+            "Terminal",
+            "Stdio",
+            "Glob",
+            "IgnoreFile",
+            "FileSystem",
+            "Path",
+            "PathFilter"
+          ],
+          "summary": "Terminal input and output, file system, glob patterns, path filters and ignore files.",
           "pick": "Use for file and terminal work in a CLI."
+        },
+        {
+          "kind": "module",
+          "path": "effect/persistence",
+          "modules": ["UserDirectories"],
+          "summary": "The platform's directories for an application's configuration, data, cache and state.",
+          "pick": "Use instead of env-paths or xdg-basedir."
         },
         {
           "kind": "package",
@@ -813,17 +978,52 @@
       "need": "Test Effects with Vitest or another runner, control time, run documentation examples and drive browsers.",
       "entries": [
         {
+          "kind": "module",
+          "path": "effect/testing",
+          "modules": ["TestClock", "TestConsole", "TestSchema", "TestTerminal"],
+          "summary": "A controllable clock, a captured console and terminal, and Schema-driven test data.",
+          "pick": "Use to test timeouts, schedules and output."
+        },
+        {
+          "kind": "module",
+          "path": "effect",
+          "modules": ["Arbitrary"],
+          "summary": "Derives fast-check arbitraries from a Schema and checks properties against them.",
+          "pick": "Use for property-based tests instead of writing arbitraries by hand."
+        },
+        {
+          "kind": "module",
+          "path": "effect/ui/testing",
+          "modules": ["Story", "Scene", "Play", "Locator", "TestHost"],
+          "summary": "Tests for Effect UI components: stories that drive update with messages, scenes that render without a host, and plays that act on them.",
+          "pick": "Use to test Effect UI components instead of Testing Library."
+        },
+        {
+          "kind": "module",
+          "path": "effect/ui/html/testing",
+          "modules": ["HtmlLocator", "HtmlPlay", "Ssr", "TestHtmlHost", "BrowserCase"],
+          "summary": "Finds elements by ARIA role and accessible name, plays user input on them and checks server-rendered HTML.",
+          "pick": "Use for DOM tests of Effect UI."
+        },
+        {
+          "kind": "module",
+          "path": "effect/http-api",
+          "modules": ["HttpApiTest"],
+          "summary": "Calls an HttpApi in memory with its typed client.",
+          "pick": "Use to test HttpApi handlers without a server."
+        },
+        {
+          "kind": "module",
+          "path": "effect/rpc",
+          "modules": ["RpcTest"],
+          "summary": "Calls an RpcGroup in memory with its typed client.",
+          "pick": "Use to test Rpc handlers without a transport."
+        },
+        {
           "kind": "package",
           "name": "@effect/vitest",
           "summary": "it.effect, it.layer and property tests for Vitest.",
           "pick": "Use for every test of Effect code."
-        },
-        {
-          "kind": "module",
-          "path": "effect/testing",
-          "modules": ["TestClock", "TestConsole", "TestSchema"],
-          "summary": "A controllable clock, a captured console and Schema-driven test data.",
-          "pick": "Use to test timeouts, schedules and output."
         },
         {
           "kind": "package",
@@ -864,8 +1064,8 @@
         {
           "kind": "module",
           "path": "effect",
-          "modules": ["Logger", "LogLevel", "Tracer", "Metric"],
-          "summary": "Structured logging with levels and annotations, spans and metrics built into every Effect.",
+          "modules": ["Logger", "LogLevel", "Tracer", "Metric", "ErrorReporter"],
+          "summary": "Structured logging with levels and annotations, spans and metrics built into every Effect, and reporting of failures to an error tracker.",
           "pick": "Use for every log line, span and metric. Choose an exporter below to send them out."
         },
         {
@@ -910,9 +1110,19 @@
         {
           "kind": "module",
           "path": "effect/crypto",
-          "modules": ["Password", "Digest", "SecureRandom", "Signature", "Aead", "Mac"],
-          "summary": "Password hashing, digests, random values, signatures and authenticated encryption.",
-          "pick": "Use instead of bcrypt or node:crypto."
+          "modules": [
+            "Password",
+            "Digest",
+            "SecureRandom",
+            "Signature",
+            "Aead",
+            "Mac",
+            "Kdf",
+            "Cipher",
+            "KeyAgreement"
+          ],
+          "summary": "Password hashing, digests, random values and identifiers such as UUID and ULID, key derivation, key agreement, signatures and encryption.",
+          "pick": "Use instead of bcrypt, uuid, ulid or node:crypto."
         },
         {
           "kind": "module",
@@ -1039,7 +1249,7 @@
         {
           "kind": "module",
           "path": "effect/workers",
-          "modules": ["Worker", "WorkerRunner"],
+          "modules": ["Worker", "WorkerRunner", "SharedMemory"],
           "summary": "Runs Effects in web workers and worker threads.",
           "pick": "Use to move CPU-bound work off the main thread."
         },
@@ -1049,6 +1259,13 @@
           "modules": ["Socket", "SocketServer"],
           "summary": "WebSocket and TCP sockets as Effects and streams.",
           "pick": "Use for raw socket connections."
+        },
+        {
+          "kind": "module",
+          "path": "effect/net",
+          "modules": ["Host", "NetAddress", "IpNetwork", "IpInterface", "Dns", "AddressResolver"],
+          "summary": "IP addresses, CIDR ranges, host names and DNS lookups as values and services.",
+          "pick": "Use instead of ipaddr.js, ip-address or node:dns."
         }
       ]
     },
@@ -1106,6 +1323,34 @@
       "pick": "Effect carries typed errors and required services; Layer provides the services."
     },
     {
+      "need": "Pattern matching",
+      "instead": ["ts-pattern"],
+      "use": ["effect/Match"],
+      "fit": "native",
+      "pick": "Match is exhaustive over tagged unions and returns from every branch."
+    },
+    {
+      "need": "Utility and branded types",
+      "instead": ["type-fest", "ts-toolbelt", "ts-essentials", "utility-types", "ts-brand"],
+      "use": ["effect/Types", "effect/Brand", "effect/Newtype"],
+      "fit": "native",
+      "pick": "Brand can also validate at construction; Newtype costs nothing at runtime."
+    },
+    {
+      "need": "Batching and deduplicating requests",
+      "instead": ["dataloader"],
+      "use": ["effect/Request", "effect/RequestResolver", "effect/sql/SqlResolver"],
+      "fit": "native",
+      "pick": "Requests made in the same step are batched and cached by the resolver."
+    },
+    {
+      "need": "Deep equality and hashing",
+      "instead": ["fast-deep-equal", "dequal", "lodash.isequal", "object-hash"],
+      "use": ["effect/Equal", "effect/Hash"],
+      "fit": "native",
+      "pick": "Equal compares structurally, and Data classes compare by value."
+    },
+    {
       "need": "Configuration and secrets",
       "instead": ["dotenv", "envalid", "convict", "@t3-oss/env-core"],
       "use": ["effect/Config", "effect/ConfigProvider", "effect/Redacted"],
@@ -1114,7 +1359,7 @@
     },
     {
       "need": "Collection and function utilities",
-      "instead": ["lodash", "lodash-es", "ramda", "remeda", "immutable"],
+      "instead": ["lodash", "lodash-es", "ramda", "remeda", "immutable", "collections"],
       "use": [
         "effect/Array",
         "effect/Record",
@@ -1126,6 +1371,48 @@
       "pick": "Every function is pipeable and keeps types precise."
     },
     {
+      "need": "Immutable updates and optics",
+      "instead": ["immer", "optics-ts", "monocle-ts", "immutability-helper"],
+      "use": ["effect/Optic", "effect/Struct"],
+      "fit": "native",
+      "pick": "An Optic focuses on a part of a value and returns an updated copy."
+    },
+    {
+      "need": "String casing",
+      "instead": ["change-case", "camelcase", "decamelize", "lodash.camelcase"],
+      "use": ["effect/String"],
+      "fit": "native",
+      "pick": "String converts between camel, pascal, snake, kebab and constant case."
+    },
+    {
+      "need": "Graphs, tries and consistent hashing",
+      "instead": ["graphology", "graphlib", "@dagrejs/graphlib", "hashring"],
+      "use": ["effect/Graph", "effect/Trie", "effect/HashRing"],
+      "fit": "native",
+      "pick": "Graph has traversal, shortest paths and Mermaid export; HashRing routes keys to weighted nodes."
+    },
+    {
+      "need": "Text diffs and JSON patches",
+      "instead": [
+        "diff",
+        "fast-myers-diff",
+        "fast-json-patch",
+        "rfc6902",
+        "jsonpointer",
+        "json-pointer"
+      ],
+      "use": ["effect/TextDiff", "effect/JsonPatch", "effect/JsonPointer"],
+      "fit": "native",
+      "pick": "TextDiff writes unified diffs; JsonPatch computes and applies add, remove and replace operations."
+    },
+    {
+      "need": "Readable output of values",
+      "instead": ["pretty-format", "fast-safe-stringify", "safe-stable-stringify"],
+      "use": ["effect/Formatter"],
+      "fit": "native",
+      "pick": "Formatter handles circular references and redacts secrets."
+    },
+    {
       "need": "Dates, durations and time zones",
       "instead": ["date-fns", "dayjs", "moment", "luxon", "ms"],
       "use": ["effect/DateTime", "effect/Duration"],
@@ -1133,11 +1420,45 @@
       "pick": "DateTime handles time zones; Duration parses and formats spans of time."
     },
     {
-      "need": "Exact decimals and versions",
-      "instead": ["decimal.js", "big.js", "bignumber.js", "semver"],
-      "use": ["effect/BigDecimal", "effect/SemVer"],
+      "need": "Exact decimals, fractions and versions",
+      "instead": ["decimal.js", "big.js", "bignumber.js", "semver", "fraction.js", "jsbi"],
+      "use": [
+        "effect/BigDecimal",
+        "effect/SemVer",
+        "effect/Rational",
+        "effect/BigInt",
+        "effect/SemVerRange"
+      ],
       "fit": "native",
-      "pick": "BigDecimal for money and exact arithmetic, SemVer for version ranges."
+      "pick": "BigDecimal for money and exact arithmetic, Rational for fractions, SemVer and SemVerRange for versions."
+    },
+    {
+      "need": "Byte sizes and human-readable durations",
+      "instead": [
+        "bytes",
+        "pretty-bytes",
+        "filesize",
+        "pretty-ms",
+        "humanize-duration",
+        "parse-duration"
+      ],
+      "use": ["effect/ByteSize", "effect/Duration"],
+      "fit": "native",
+      "pick": "ByteSize parses and formats decimal and binary units; Duration does the same for time."
+    },
+    {
+      "need": "Unique identifiers",
+      "instead": ["uuid", "nanoid", "ulid", "ulidx", "@paralleldrive/cuid2", "snowflake-id"],
+      "use": ["effect/crypto/SecureRandom", "effect/cluster/Snowflake"],
+      "fit": "native",
+      "pick": "SecureRandom makes UUID v4 and v7 and ULID; Snowflake makes ids sorted by time across machines."
+    },
+    {
+      "need": "Random numbers",
+      "instead": ["seedrandom", "random-js", "pure-rand"],
+      "use": ["effect/Random"],
+      "fit": "native",
+      "pick": "Random is a service, so a test can run it with a fixed seed."
     },
     {
       "need": "Quantities with units",
@@ -1173,7 +1494,7 @@
       "pick": "One Model gives the insert, update and JSON shapes of an entity."
     },
     {
-      "need": "YAML, TOML, XML, CSV and archives",
+      "need": "Data formats, encodings and archives",
       "instead": [
         "js-yaml",
         "yaml",
@@ -1184,7 +1505,23 @@
         "csv-parse",
         "fast-csv",
         "tar",
-        "jszip"
+        "jszip",
+        "json5",
+        "jsonc-parser",
+        "ini",
+        "ndjson",
+        "js-base64",
+        "base64-js",
+        "csv-parser",
+        "csv-stringify",
+        "d3-dsv",
+        "@fast-csv/parse",
+        "tar-stream",
+        "tar-fs",
+        "nanotar",
+        "modern-tar",
+        "adm-zip",
+        "yauzl"
       ],
       "use": [
         "effect/encoding/Yaml",
@@ -1192,7 +1529,14 @@
         "effect/encoding/Xml",
         "effect/encoding/Csv",
         "effect/encoding/Tar",
-        "effect/encoding/Zip"
+        "effect/encoding/Zip",
+        "effect/encoding/Json5",
+        "effect/encoding/Jsonc",
+        "effect/encoding/Ini",
+        "effect/encoding/Ndjson",
+        "effect/encoding/Base64",
+        "effect/encoding/Base64Url",
+        "effect/encoding/Hex"
       ],
       "fit": "native",
       "pick": "Each format decodes straight into a Schema."
@@ -1249,6 +1593,13 @@
       "pick": "LanguageModel calls are spans; export them with Otlp to an OTLP backend such as Langfuse."
     },
     {
+      "need": "Error tracking",
+      "instead": ["@sentry/node", "@bugsnag/js", "rollbar"],
+      "use": ["effect/ErrorReporter"],
+      "fit": "build",
+      "pick": "ErrorReporter hands every failure's Cause to a callback; send it to the tracker there."
+    },
+    {
       "need": "HTTP clients",
       "instead": ["axios", "ky", "got", "ofetch", "node-fetch", "undici", "superagent"],
       "use": ["effect/http/HttpClient", "effect/http/FetchHttpClient"],
@@ -1264,14 +1615,30 @@
     },
     {
       "need": "GraphQL clients",
-      "instead": ["graphql-request", "urql", "@apollo/client", "@graphql-codegen/cli"],
+      "instead": [
+        "graphql-request",
+        "urql",
+        "@apollo/client",
+        "@graphql-codegen/cli",
+        "@urql/core"
+      ],
       "use": ["effect/graphql/GraphQLClient", "@effect/graphql-generator"],
       "fit": "native",
       "pick": "Operations are typed by Schema, generated from .graphql files when needed."
     },
     {
       "need": "Web frameworks",
-      "instead": ["express", "hono", "fastify", "koa", "@hapi/hapi", "@nestjs/core", "elysia"],
+      "instead": [
+        "express",
+        "hono",
+        "fastify",
+        "koa",
+        "@hapi/hapi",
+        "@nestjs/core",
+        "elysia",
+        "@nestjs/common",
+        "@hono/node-server"
+      ],
       "use": [
         "effect/http-api/HttpApi",
         "effect/http-api/HttpApiBuilder",
@@ -1282,8 +1649,71 @@
       "pick": "HttpApi derives the server, the client and OpenAPI from one declaration; HttpRouter covers raw routes."
     },
     {
+      "need": "Uploads, cookies and query strings",
+      "instead": [
+        "multer",
+        "busboy",
+        "formidable",
+        "cookie",
+        "cookie-parser",
+        "qs",
+        "query-string",
+        "url-parse"
+      ],
+      "use": [
+        "effect/http/Multipart",
+        "effect/http/Cookies",
+        "effect/http/UrlParams",
+        "effect/http/Url"
+      ],
+      "fit": "native",
+      "pick": "Multipart streams uploads to scoped temporary files that a Schema decodes."
+    },
+    {
+      "need": "HTTP middleware and response helpers",
+      "instead": [
+        "cors",
+        "compression",
+        "helmet",
+        "mime",
+        "mime-types",
+        "etag",
+        "http-status-codes",
+        "http-errors",
+        "http-problem-details"
+      ],
+      "use": [
+        "effect/http/HttpMiddleware",
+        "effect/http/HttpStatus",
+        "effect/http/Mime",
+        "effect/http/Etag",
+        "effect/http/ProblemDetails",
+        "effect/http-api/HttpApiMiddleware"
+      ],
+      "fit": "native",
+      "pick": "HttpMiddleware has CORS, compression and rate limits; ProblemDetails writes RFC 9457 errors. Set security headers in a middleware of your own."
+    },
+    {
+      "need": "API documentation",
+      "instead": [
+        "swagger-ui-express",
+        "@scalar/express-api-reference",
+        "@fastify/swagger",
+        "@fastify/swagger-ui",
+        "@open-rpc/schema-utils-js"
+      ],
+      "use": [
+        "effect/http-api/OpenApi",
+        "effect/http-api/HttpApiScalar",
+        "effect/http-api/HttpApiSwagger",
+        "effect/rpc/OpenRpc"
+      ],
+      "fit": "native",
+      "pick": "The OpenAPI document comes from the HttpApi declaration; OpenRpc does the same for an RpcGroup."
+    },
+    {
       "need": "Typed RPC between client and server",
-      "instead": ["@trpc/server", "@orpc/server", "hono"],
+      "instead": ["@trpc/server", "@orpc/server", "hono", "@trpc/client", "@trpc/react-query"],
       "use": [
         "effect/rpc/Rpc",
         "effect/rpc/RpcServer",
@@ -1321,7 +1751,7 @@
     },
     {
       "need": "Full-stack frameworks and server components",
-      "instead": ["next", "nuxt", "@tanstack/react-start", "@remix-run/node"],
+      "instead": ["next", "nuxt", "@tanstack/react-start", "@remix-run/node", "@remix-run/react"],
       "use": ["effect-start"],
       "fit": "native",
       "pick": "effect-start puts routing and server code in one place; nothing in Effect replaces React Server Components."
@@ -1348,10 +1778,26 @@
         "effect/ui/View",
         "effect/ui/Router",
         "@effect/ui-native",
-        "foldkit"
+        "foldkit",
+        "effect/ui/html/Html",
+        "effect/ui/html/HtmlServer"
       ],
       "fit": "native",
       "pick": "Effect UI for a frontend written entirely in Effect; foldkit for the Elm Architecture."
+    },
+    {
+      "need": "Client-side routing",
+      "instead": ["wouter", "react-router-dom", "@tanstack/react-router", "vue-router"],
+      "use": ["effect/ui/Router", "effect/ui/Route", "effect/ui/html/BrowserRouter"],
+      "fit": "native",
+      "pick": "Only for an Effect UI frontend; react-router-effect keeps React Router."
+    },
+    {
+      "need": "Document head",
+      "instead": ["react-helmet-async", "unhead", "@unhead/vue"],
+      "use": ["effect/ui/Head"],
+      "fit": "native",
+      "pick": "Any component adds a title or meta tags from its Model."
     },
     {
       "need": "Client state",
@@ -1364,7 +1810,11 @@
         "mobx",
         "recoil",
         "nanostores",
-        "@preact/signals"
+        "@preact/signals",
+        "react-redux",
+        "mobx-react-lite",
+        "@nanostores/react",
+        "@preact/signals-react"
       ],
       "use": [
         "effect/reactivity/Atom",
@@ -1378,7 +1828,7 @@
     },
     {
       "need": "Server state and data fetching",
-      "instead": ["@tanstack/react-query", "swr"],
+      "instead": ["@tanstack/react-query", "swr", "react-query", "@tanstack/vue-query"],
       "use": [
         "effect/reactivity/AtomHttpApi",
         "effect/reactivity/AtomRpc",
@@ -1404,25 +1854,128 @@
     },
     {
       "need": "State machines",
-      "instead": ["xstate"],
+      "instead": ["xstate", "@xstate/react", "@xstate/store"],
       "use": ["effect-machine"],
       "fit": "native",
       "pick": "Transitions are checked at compile time."
     },
     {
-      "need": "Component libraries and styling",
+      "need": "Styled component libraries and CSS",
       "instead": [
         "@mui/material",
         "antd",
         "@chakra-ui/react",
         "@mantine/core",
+        "bootstrap",
+        "react-bootstrap",
         "styled-components",
         "@emotion/react",
-        "tailwindcss"
+        "tailwindcss",
+        "@pandacss/dev",
+        "@vanilla-extract/css",
+        "@stylexjs/stylex"
       ],
       "use": [],
       "fit": "none",
-      "pick": "Keep a component library and CSS; Effect has none."
+      "pick": "Keep CSS or a CSS tool; effect/ui/kit components carry no styles."
+    },
+    {
+      "need": "Headless components",
+      "instead": [
+        "radix-ui",
+        "@radix-ui/react-dialog",
+        "@headlessui/react",
+        "react-aria-components",
+        "@ark-ui/react",
+        "@base-ui-components/react",
+        "cmdk",
+        "vaul",
+        "@floating-ui/react",
+        "@floating-ui/dom",
+        "react-dropzone",
+        "input-otp"
+      ],
+      "use": [
+        "effect/ui/kit/Dialog",
+        "effect/ui/kit/AlertDialog",
+        "effect/ui/kit/Drawer",
+        "effect/ui/kit/Menu",
+        "effect/ui/kit/ContextMenu",
+        "effect/ui/kit/Select",
+        "effect/ui/kit/Combobox",
+        "effect/ui/kit/Autocomplete",
+        "effect/ui/kit/Popover",
+        "effect/ui/kit/Tooltip",
+        "effect/ui/kit/Tabs",
+        "effect/ui/kit/Accordion",
+        "effect/ui/kit/Positioning",
+        "effect/ui/kit/FileDrop",
+        "effect/ui/kit/OTPField"
+      ],
+      "fit": "native",
+      "pick": "Only for an Effect UI frontend; the kit has dozens more components such as Slider, Switch and NumberField."
+    },
+    {
+      "need": "Toasts",
+      "instead": ["sonner", "react-hot-toast", "react-toastify"],
+      "use": ["effect/ui/kit/Toast", "effect/ui/kit/Toaster"],
+      "fit": "native",
+      "pick": "Only for an Effect UI frontend."
+    },
+    {
+      "need": "Date and time pickers",
+      "instead": ["react-day-picker", "react-datepicker", "@internationalized/date"],
+      "use": [
+        "effect/ui/kit/Calendar",
+        "effect/ui/kit/RangeCalendar",
+        "effect/ui/kit/DatePicker",
+        "effect/ui/kit/DateField",
+        "effect/ui/kit/TimeField"
+      ],
+      "fit": "native",
+      "pick": "Only for an Effect UI frontend."
+    },
+    {
+      "need": "Virtual lists",
+      "instead": [
+        "@tanstack/react-virtual",
+        "@tanstack/virtual-core",
+        "react-window",
+        "react-virtuoso"
+      ],
+      "use": ["effect/ui/kit/VirtualList", "effect/ui/kit/VirtualGrid", "effect/ui/Virtualizer"],
+      "fit": "native",
+      "pick": "Virtualizer is the host-neutral arithmetic; VirtualList and VirtualGrid render with it."
+    },
+    {
+      "need": "Drag and drop sorting",
+      "instead": ["@dnd-kit/core", "@dnd-kit/sortable", "sortablejs", "@hello-pangea/dnd"],
+      "use": [
+        "effect/ui/kit/Sortable",
+        "effect/ui/kit/SortableList",
+        "effect/ui/kit/SortableGroup"
+      ],
+      "fit": "native",
+      "pick": "Only for an Effect UI frontend; sorting also works by keyboard."
+    },
+    {
+      "need": "Markdown",
+      "instead": [
+        "markdown-it",
+        "marked",
+        "remark",
+        "remark-parse",
+        "micromark",
+        "react-markdown",
+        "@mdx-js/mdx"
+      ],
+      "use": [
+        "effect/ui/html/MarkdownParser",
+        "effect/ui/html/Markdown",
+        "effect/ui/html/MarkdownVite"
+      ],
+      "fit": "native",
+      "pick": "CommonMark with GFM and islands that render your own views; keep remark when raw HTML or remark plugins are needed."
     },
     {
       "need": "SQL ORMs and query builders",
@@ -1433,7 +1986,8 @@
         "sequelize",
         "kysely",
         "knex",
-        "@mikro-orm/core"
+        "@mikro-orm/core",
+        "@prisma/client"
       ],
       "use": ["effect/sql/SqlClient", "effect/sql/SqlSchema", "effect/sql/SqlModel", "effect-qb"],
       "fit": "native",
@@ -1472,7 +2026,7 @@
     },
     {
       "need": "Cloudflare Workers, Durable Objects, D1 and R2",
-      "instead": ["@cloudflare/workers-types", "wrangler"],
+      "instead": ["@cloudflare/workers-types", "wrangler", "miniflare", "@cloudflare/vite-plugin"],
       "use": [
         "@effect/platform-cloudflare",
         "@effect/sql-d1",
@@ -1491,7 +2045,7 @@
     },
     {
       "need": "DynamoDB",
-      "instead": ["dynamoose", "electrodb", "@aws-sdk/lib-dynamodb"],
+      "instead": ["dynamoose", "electrodb", "@aws-sdk/lib-dynamodb", "dynamodb-toolbox"],
       "use": ["effect-dynamodb"],
       "fit": "native",
       "pick": "Schema-driven single-table design."
@@ -1565,6 +2119,18 @@
       "pick": "Streams are pull-based and interruptible; PubSub replaces event emitters."
     },
     {
+      "need": "Locks and resource pools",
+      "instead": ["async-mutex", "async-lock", "await-lock", "generic-pool", "tarn"],
+      "use": [
+        "effect/Semaphore",
+        "effect/PartitionedSemaphore",
+        "effect/TxReentrantLock",
+        "effect/Pool"
+      ],
+      "fit": "native",
+      "pick": "Pool releases every resource when its scope closes."
+    },
+    {
       "need": "Cron and schedules",
       "instead": ["node-cron", "cron", "croner", "bree"],
       "use": ["effect/Cron", "effect/Schedule", "effect/cluster/ClusterCron"],
@@ -1577,6 +2143,18 @@
       "use": ["effect/workers/Worker", "effect/workers/WorkerRunner"],
       "fit": "native",
       "pick": "Messages to workers are typed by Schema."
+    },
+    {
+      "need": "IP addresses and DNS",
+      "instead": ["ipaddr.js", "ip-address", "netmask", "cidr-tools"],
+      "use": [
+        "effect/net/IpNetwork",
+        "effect/net/IpInterface",
+        "effect/net/Host",
+        "effect/net/Dns"
+      ],
+      "fit": "native",
+      "pick": "Addresses and CIDR ranges are canonical values; Dns is a service that a test replaces."
     },
     {
       "need": "Job queues",
@@ -1714,6 +2292,40 @@
       "pick": "Tools and resources are typed by Schema."
     },
     {
+      "need": "Streaming chat interfaces",
+      "instead": [
+        "@ai-sdk/react",
+        "@copilotkit/react-core",
+        "@copilotkit/runtime",
+        "@tambo-ai/react",
+        "@ag-ui/client"
+      ],
+      "use": ["effect/ai/AgUi", "effect/ai/AgUiServer", "effect/ui/Component"],
+      "fit": "build",
+      "pick": "AgUiServer streams the agent as AG-UI events; render them with Effect UI or any AG-UI client."
+    },
+    {
+      "need": "Token counting",
+      "instead": ["tiktoken", "js-tiktoken", "gpt-tokenizer", "@anthropic-ai/tokenizer"],
+      "use": ["effect/ai/Tokenizer"],
+      "fit": "build",
+      "pick": "Tokenizer counts tokens and trims prompts to fit; a provider package or your own encoding implements it."
+    },
+    {
+      "need": "Speech-to-text",
+      "instead": ["@deepgram/sdk", "assemblyai"],
+      "use": ["effect/ai/TranscriptionModel"],
+      "fit": "build",
+      "pick": "One interface for recordings and live audio; implement it for the provider."
+    },
+    {
+      "need": "Classifying and scoring with a model",
+      "instead": ["@instructor-ai/instructor"],
+      "use": ["effect/ai/Decision", "effect/ai/DecisionModel"],
+      "fit": "native",
+      "pick": "Several named classifications, ratings or probabilities answered in one call and checked by Schema."
+    },
+    {
       "need": "Embeddings, vector search and RAG",
       "instead": [
         "@pinecone-database/pinecone",
@@ -1773,22 +2385,67 @@
       "pick": "Output is streamed and the process is killed on interruption."
     },
     {
-      "need": "Files, globs and watching",
-      "instead": ["fs-extra", "globby", "fast-glob", "del", "find-up", "ignore", "chokidar"],
-      "use": ["effect/FileSystem", "effect/Glob", "effect/IgnoreFile", "effect/Path"],
+      "need": "Files, globs, paths and watching",
+      "instead": [
+        "fs-extra",
+        "globby",
+        "fast-glob",
+        "del",
+        "find-up",
+        "ignore",
+        "chokidar",
+        "minimatch",
+        "picomatch",
+        "micromatch",
+        "env-paths",
+        "xdg-basedir"
+      ],
+      "use": [
+        "effect/FileSystem",
+        "effect/Glob",
+        "effect/IgnoreFile",
+        "effect/Path",
+        "effect/PathFilter",
+        "effect/persistence/UserDirectories"
+      ],
       "fit": "native",
-      "pick": "FileSystem also watches files."
+      "pick": "FileSystem also watches files; UserDirectories finds where to keep configuration and cache."
     },
     {
       "need": "Terminal UI and output",
-      "instead": ["ink", "blessed", "ora", "cli-progress", "boxen", "cli-table3"],
-      "use": ["effect/Terminal", "@effect/ui-opentui", "effect-boxes", "effective-progress"],
+      "instead": [
+        "ink",
+        "blessed",
+        "ora",
+        "cli-progress",
+        "boxen",
+        "cli-table3",
+        "supports-color",
+        "is-interactive"
+      ],
+      "use": [
+        "effect/Terminal",
+        "@effect/ui-opentui",
+        "effect-boxes",
+        "effective-progress",
+        "effect/cli/TerminalCapabilities"
+      ],
       "fit": "native",
       "pick": "OpenTUI for interactive screens, effect-boxes for layouts, effective-progress for bars."
     },
     {
       "need": "Test runners",
-      "instead": ["jest", "mocha", "jasmine", "ava", "tap"],
+      "instead": [
+        "jest",
+        "mocha",
+        "jasmine",
+        "ava",
+        "tap",
+        "uvu",
+        "ts-jest",
+        "@jest/globals",
+        "jasmine-core"
+      ],
       "use": ["@effect/vitest", "effect-bun-test", "effect-rstest"],
       "fit": "wrapper",
       "pick": "Effect helpers on Vitest, bun test or Rstest."
@@ -1800,7 +2457,8 @@
         "effect/testing/TestClock",
         "effect/testing/TestConsole",
         "effect/testing/TestSchema",
-        "effect/Layer"
+        "effect/Layer",
+        "effect/testing/TestTerminal"
       ],
       "fit": "native",
       "pick": "Provide a test Layer instead of mocking a module; TestClock moves time."
@@ -1808,9 +2466,9 @@
     {
       "need": "Property-based tests",
       "instead": ["fast-check"],
-      "use": ["@effect/vitest"],
+      "use": ["effect/Arbitrary", "@effect/vitest"],
       "fit": "wrapper",
-      "pick": "Properties run on fast-check with arbitraries derived from Schema."
+      "pick": "Arbitrary derives fast-check arbitraries from a Schema; @effect/vitest runs the properties."
     },
     {
       "need": "Browser tests",
@@ -1818,6 +2476,37 @@
       "use": ["effect-playwright"],
       "fit": "wrapper",
       "pick": "Playwright as Effect services."
+    },
+    {
+      "need": "Component tests",
+      "instead": [
+        "@testing-library/react",
+        "@testing-library/dom",
+        "@testing-library/user-event",
+        "@testing-library/vue"
+      ],
+      "use": [
+        "effect/ui/testing/Story",
+        "effect/ui/testing/Scene",
+        "effect/ui/html/testing/HtmlLocator",
+        "effect/ui/html/testing/HtmlPlay"
+      ],
+      "fit": "native",
+      "pick": "Only for an Effect UI frontend; elements are found by role and accessible name."
+    },
+    {
+      "need": "API tests",
+      "instead": ["supertest", "light-my-request"],
+      "use": ["effect/http-api/HttpApiTest", "effect/rpc/RpcTest"],
+      "fit": "native",
+      "pick": "Handlers are called in memory through the typed client."
+    },
+    {
+      "need": "Benchmarks",
+      "instead": ["tinybench", "benchmark", "mitata"],
+      "use": [],
+      "fit": "none",
+      "pick": "Use Vitest's bench."
     },
     {
       "need": "Gherkin specifications",
@@ -1828,7 +2517,16 @@
     },
     {
       "need": "Authentication and sessions",
-      "instead": ["better-auth", "next-auth", "@auth/core", "lucia", "passport", "@clerk/backend"],
+      "instead": [
+        "better-auth",
+        "next-auth",
+        "@auth/core",
+        "lucia",
+        "passport",
+        "@clerk/backend",
+        "passport-local",
+        "passport-jwt"
+      ],
       "use": [
         "effect/http-api/HttpApiSecurity",
         "effect/http-api/HttpApiMiddleware",
@@ -1860,19 +2558,43 @@
     },
     {
       "need": "Passwords and cryptography",
-      "instead": ["bcrypt", "bcryptjs", "argon2", "@node-rs/argon2", "crypto-js", "tweetnacl"],
+      "instead": [
+        "bcrypt",
+        "bcryptjs",
+        "argon2",
+        "@node-rs/argon2",
+        "crypto-js",
+        "tweetnacl",
+        "scrypt-js",
+        "@noble/hashes",
+        "@noble/ciphers",
+        "@noble/curves",
+        "node-forge"
+      ],
       "use": [
         "effect/crypto/Password",
         "effect/crypto/Digest",
         "effect/crypto/Aead",
-        "effect/crypto/Signature"
+        "effect/crypto/Signature",
+        "effect/crypto/Kdf",
+        "effect/crypto/Cipher",
+        "effect/crypto/KeyAgreement",
+        "effect/crypto/Mac"
       ],
       "fit": "native",
       "pick": "Password hashing and authenticated encryption without native modules."
     },
     {
       "need": "Infrastructure as code",
-      "instead": ["@pulumi/pulumi", "aws-cdk-lib", "cdktf", "sst", "serverless"],
+      "instead": [
+        "@pulumi/pulumi",
+        "aws-cdk-lib",
+        "cdktf",
+        "sst",
+        "serverless",
+        "aws-cdk",
+        "@pulumi/aws"
+      ],
       "use": ["alchemy"],
       "fit": "native",
       "pick": "Resources are Effect programs."
@@ -1910,14 +2632,24 @@
     },
     {
       "need": "Formatting and lint",
-      "instead": ["prettier", "eslint", "@biomejs/biome"],
+      "instead": [
+        "prettier",
+        "eslint",
+        "@biomejs/biome",
+        "dprint",
+        "xo",
+        "standard",
+        "tslint",
+        "@eslint/js",
+        "typescript-eslint"
+      ],
       "use": [],
       "fit": "none",
-      "pick": "Keep a formatter and a linter; @effect/tsgo adds Effect diagnostics to the type checker."
+      "pick": "Keep a formatter and a linter; @effect/tsgo adds Effect diagnostics to the type checker and @effect/dprint formats Effect code for dprint."
     },
     {
       "need": "Building and bundling",
-      "instead": ["vite", "esbuild", "webpack", "tsup"],
+      "instead": ["vite", "esbuild", "webpack", "tsup", "rollup", "rolldown", "nx", "turbo"],
       "use": [],
       "fit": "none",
       "pick": "Keep the build tool."
@@ -1930,25 +2662,62 @@
       "pick": "Keep a process manager; NodeRuntime.runMain handles signals and shutdown."
     },
     {
-      "need": "Email, payments, feature flags and i18n",
+      "need": "Email",
+      "instead": ["nodemailer", "resend", "@sendgrid/mail", "postmark"],
+      "use": [],
+      "fit": "none",
+      "pick": "Wrap the client in a service with Effect.tryPromise."
+    },
+    {
+      "need": "Payments",
       "instead": [
-        "nodemailer",
-        "resend",
         "stripe",
-        "@openfeature/server-sdk",
-        "launchdarkly-node-server-sdk",
-        "i18next"
+        "@paypal/paypal-server-sdk",
+        "braintree",
+        "@paddle/paddle-node-sdk",
+        "@lemonsqueezy/lemonsqueezy.js",
+        "square"
       ],
       "use": [],
       "fit": "none",
       "pick": "Wrap the client in a service with Effect.tryPromise."
     },
     {
-      "need": "Images, Markdown and templates",
-      "instead": ["sharp", "markdown-it", "remark", "marked", "handlebars", "ejs"],
+      "need": "Feature flags",
+      "instead": [
+        "@openfeature/server-sdk",
+        "launchdarkly-node-server-sdk",
+        "@launchdarkly/node-server-sdk",
+        "@growthbook/growthbook",
+        "unleash-client",
+        "flagsmith",
+        "flagsmith-nodejs",
+        "flags"
+      ],
       "use": [],
       "fit": "none",
-      "pick": "Keep the library and call it from an Effect."
+      "pick": "Wrap the client in a service with Effect.tryPromise."
+    },
+    {
+      "need": "Translations",
+      "instead": ["i18next", "@inlang/paraglide-js", "@formatjs/intl", "@lingui/core"],
+      "use": [],
+      "fit": "none",
+      "pick": "Keep the library; DateTime.formatIntl and Intl cover dates and numbers."
+    },
+    {
+      "need": "Compressing bytes",
+      "instead": ["pako", "fflate"],
+      "use": [],
+      "fit": "none",
+      "pick": "Use CompressionStream from the platform; effect/encoding/Zip covers ZIP archives and HttpMiddleware compresses responses."
+    },
+    {
+      "need": "Images and templates",
+      "instead": ["sharp", "jimp", "handlebars", "ejs", "mustache", "nunjucks", "pug"],
+      "use": [],
+      "fit": "none",
+      "pick": "Keep the library and call it from an Effect; effect/ui/html renders HTML on the server."
     }
   ]
 }
