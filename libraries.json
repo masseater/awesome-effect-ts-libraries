@@ -211,6 +211,24 @@
           "name": "effect-pdf",
           "summary": "Reads, creates and edits PDF documents and their forms.",
           "pick": "Use instead of pdf-lib or pdf-parse."
+        },
+        {
+          "kind": "package",
+          "name": "@aidenzepp/effect-xml",
+          "summary": "Decodes XML documents into Schema values and encodes them back, with namespaces, from one declaration per element.",
+          "pick": "Use when XML must map to typed values; effect/encoding/Xml alone streams events and elements."
+        },
+        {
+          "kind": "package",
+          "name": "effect-schemas",
+          "summary": "Schemas for common domain values: IP addresses and CIDR blocks, MAC addresses, BICs, crypto addresses, coordinates, postal codes and temperatures.",
+          "pick": "Use when one of these values must be validated and Schema has no built-in for it."
+        },
+        {
+          "kind": "package",
+          "name": "effect-libreoffice",
+          "summary": "Converts office documents, such as DOCX to PDF, with LibreOffice compiled to WebAssembly.",
+          "pick": "Use to convert documents between office formats and PDF."
         }
       ]
     },
@@ -316,6 +334,18 @@
           "name": "effect-orpc",
           "summary": "Runs oRPC procedures as Effects.",
           "pick": "Use only when an existing oRPC API has to stay; new APIs use HttpApi or Rpc."
+        },
+        {
+          "kind": "package",
+          "name": "@thomasfosterau/effect-jsonapi",
+          "summary": "JSON:API v1.1 on HttpApi: documents, payloads, query parameters, endpoints, errors and a typed client derived from one resource definition.",
+          "pick": "Use when an API must follow the JSON:API specification."
+        },
+        {
+          "kind": "package",
+          "name": "@orpc/effect",
+          "summary": "oRPC's own Effect integration: procedures and middleware written as Effects, clients whose calls return Effects and JSON Schema from Effect schemas.",
+          "pick": "Use only when an existing oRPC API has to stay and the oRPC team's integration is preferred to effect-orpc; new APIs use HttpApi or Rpc."
         }
       ]
     },
@@ -414,6 +444,30 @@
           "name": "effect-qb",
           "summary": "A typed query builder that renders per dialect and runs through SqlClient.",
           "pick": "Use when queries are built dynamically and tagged templates get hard to type."
+        },
+        {
+          "kind": "package",
+          "name": "pg-replicator",
+          "summary": "A PostgreSQL logical replication client that streams inserts, updates and deletes decoded from pgoutput.",
+          "pick": "Use for change data capture from PostgreSQL; @effect/sql-pg runs queries but does not read the write-ahead log."
+        },
+        {
+          "kind": "package",
+          "name": "effect-prisma-generator",
+          "summary": "A Prisma generator that wraps the Prisma Client in an Effect service with typed errors.",
+          "pick": "Use only when a project keeps Prisma; effect/sql replaces it otherwise."
+        },
+        {
+          "kind": "package",
+          "name": "prisma-effect-schema-generator",
+          "summary": "A Prisma generator that emits Effect Schemas and table descriptors for every model.",
+          "pick": "Use to validate rows against a schema.prisma that Prisma keeps owning."
+        },
+        {
+          "kind": "package",
+          "name": "prisma-effect-kysely",
+          "summary": "Generates Effect Schema codecs and Kysely table types from a Prisma 8 PostgreSQL contract.",
+          "pick": "Use when Prisma 8 owns the PostgreSQL schema and Kysely runs the queries."
         }
       ]
     },
@@ -600,6 +654,12 @@
           "name": "effect-nats",
           "summary": "A NATS client written in Effect.",
           "pick": "Use to publish to or subscribe from NATS."
+        },
+        {
+          "kind": "package",
+          "name": "@rivetkit/effect",
+          "summary": "Rivet Actors, their actions, state, events and workflows, written as Effects.",
+          "pick": "Use to run stateful actors on Rivet; effect/cluster shards entities on your own cluster."
         }
       ]
     },
@@ -750,6 +810,18 @@
           "name": "effect-claudecode",
           "summary": "Claude Code plugins written with Effect: hooks, skills, settings and MCP servers.",
           "pick": "Use to write a Claude Code plugin in Effect."
+        },
+        {
+          "kind": "package",
+          "name": "@tanstack/ai-effect",
+          "summary": "TanStack AI activities as Effects and Streams, with tools that run Effects and typed errors.",
+          "pick": "Use only when a project already depends on TanStack AI."
+        },
+        {
+          "kind": "package",
+          "name": "effect-durable-agent",
+          "summary": "An event-sourced, durable state and execution layer for agents, hosted on Cloudflare Durable Objects or celld.",
+          "pick": "Use to host an agent on Durable Objects or celld; @yielded/agent keeps durable threads in its own storage."
         }
       ]
     },
@@ -978,6 +1050,54 @@
           "name": "effect-tca",
           "summary": "Feature reducers with scoped effects, child composition, Effect Atom bindings and a TestStore that asserts every action and state change.",
           "pick": "Use when features are written as reducers and tests must assert each action they receive."
+        },
+        {
+          "kind": "package",
+          "name": "@satisfies-labs/effect-kinetic",
+          "summary": "Motion (motion.dev) animations for Effect UI elements, driven by the Model through mounts.",
+          "pick": "Use for enter, exit, gesture and scroll animations in Effect UI, which has no animation primitives."
+        },
+        {
+          "kind": "package",
+          "name": "effect-swiftui",
+          "summary": "Renders Effect UI components as native SwiftUI controls on macOS and iOS.",
+          "pick": "Use for a native Apple app; @effect/ui-native renders on React Native instead."
+        },
+        {
+          "kind": "package",
+          "name": "ilha",
+          "summary": "A small isomorphic UI library: JSX function components with atoms, rendered to HTML on the server and hydrated in the browser without a virtual DOM.",
+          "pick": "Use for JSX components with signal-style atoms hydrated into server-rendered pages, where Effect UI is not wanted."
+        },
+        {
+          "kind": "package",
+          "name": "effect-view",
+          "summary": "React function components written as Effects, with scopes that follow the React lifecycle.",
+          "pick": "Use in a React app whose components should yield services and Effects; @effect/atom-react only binds atoms."
+        },
+        {
+          "kind": "package",
+          "name": "conform-to-effect",
+          "summary": "Conform form helpers for Effect Schema: value coercion, error formatting and constraints.",
+          "pick": "Use when forms are built with Conform; effect/ui/Validation and @lucas-barake/effect-form replace it otherwise."
+        },
+        {
+          "kind": "package",
+          "name": "effect-motion",
+          "summary": "Frame-exact motion graphics written as Effect scenes, rendered to SVG, played in React or exported to video.",
+          "pick": "Use for animations and videos generated from code."
+        },
+        {
+          "kind": "package",
+          "name": "@xstate/effect",
+          "summary": "XState machines whose invoked logic, services, clocks and tracing come from Effect.",
+          "pick": "Use when the state machines are written with XState; effect-machine replaces XState otherwise."
+        },
+        {
+          "kind": "package",
+          "name": "@thomasfosterau/effect-forms",
+          "summary": "Framework-neutral form state and validation on Schema, with nested errors, posted-value retention and native input constraints.",
+          "pick": "Use for forms outside React and Effect UI, such as Svelte with effect-forms-svelte or server-rendered forms."
         }
       ]
     },
@@ -1014,6 +1134,12 @@
           "name": "effect-start",
           "summary": "A declarative full-stack app framework on Effect.",
           "pick": "Use to start a full-stack app with routing and server code in one place."
+        },
+        {
+          "kind": "package",
+          "name": "raf-effect-atom",
+          "summary": "Starts atoms in TanStack Router loaders and streams their results from the server into the browser with typed failures.",
+          "pick": "Use with TanStack Router and @effect/atom-react so routes start loading data before they render."
         }
       ]
     },
@@ -1030,9 +1156,10 @@
             "Flag",
             "Prompt",
             "Completions",
-            "TerminalCapabilities"
+            "TerminalCapabilities",
+            "CliOutput"
           ],
-          "summary": "Commands, arguments, flags, prompts, help, shell completions and detection of color and TTY support.",
+          "summary": "Commands, arguments, flags, prompts, help, shell completions, detection of color and TTY support, and measuring the terminal width of text.",
           "pick": "Use for every CLI instead of commander or yargs."
         },
         {
@@ -1081,6 +1208,12 @@
           "name": "effective-progress",
           "summary": "Nested progress bars for CLIs.",
           "pick": "Use to show progress of long tasks."
+        },
+        {
+          "kind": "package",
+          "name": "@sshkeda/task",
+          "summary": "A task runner for Bun: build, server and CI tasks that run in parallel, wait for the tasks they need and stop together.",
+          "pick": "Use instead of shell scripts for builds and CI on Bun."
         }
       ]
     },
@@ -1165,6 +1298,12 @@
           "name": "effect-bun-test",
           "summary": "Effect helpers for bun test.",
           "pick": "Use when the test runner is bun test."
+        },
+        {
+          "kind": "package",
+          "name": "@lucas-bur/effect-memfs",
+          "summary": "An in-memory FileSystem service on memfs that runs on every platform.",
+          "pick": "Use to test file system code without touching the disk; FileSystem.layerNoop only stubs the methods you give it."
         }
       ]
     },
@@ -1212,6 +1351,12 @@
           "name": "effect-wide-event",
           "summary": "One structured event per request.",
           "pick": "Use for wide-event logging."
+        },
+        {
+          "kind": "package",
+          "name": "livetrace",
+          "summary": "Streams the spans of an Effect workflow to React as they start and end.",
+          "pick": "Use to show a running workflow's progress to users; effect/devtools is for developers."
         }
       ]
     },
@@ -1287,6 +1432,24 @@
           "name": "effect-logto",
           "summary": "A Logto client for the Management, Account and Experience APIs.",
           "pick": "Use with Logto."
+        },
+        {
+          "kind": "package",
+          "name": "effect-oidc",
+          "summary": "OpenID Connect provider primitives: discovery and token endpoints, PKCE, token issuing, a code-flow client and HttpApi bearer middleware.",
+          "pick": "Use to run your own OpenID Connect provider; @yielded/oauth signs users in with another provider."
+        },
+        {
+          "kind": "package",
+          "name": "@nmnmcc/ability",
+          "summary": "Authorization policies over Schema-typed principals and resources, with conditions that are plain data.",
+          "pick": "Use when conditions must be stored as JSON or turned into database queries."
+        },
+        {
+          "kind": "package",
+          "name": "@monarcode/session-kit",
+          "summary": "A client session layer: saves, restores and refreshes the tokens a sign-in returns, syncs tabs and guards routes, with an Effect service.",
+          "pick": "Use in a React or Effect UI client whose own backend signs users in."
         }
       ]
     },
@@ -1335,6 +1498,12 @@
           "name": "@bunny.net/api-client-effect-v4",
           "summary": "Bunny.net's own Effect 4 client for its CDN, storage, DNS, Edge Scripting, Magic Containers and database APIs, generated from Bunny's OpenAPI descriptions on effect/http, with a typed error for each documented status.",
           "pick": "Use to call the Bunny.net API. Install one surface package, such as @bunny.net/api-client-effect-v4-core, when only one API is needed."
+        },
+        {
+          "kind": "package",
+          "name": "effect-pulumi",
+          "summary": "Pulumi resources and data sources as Effects with typed errors and structured deploy results.",
+          "pick": "Use only when infrastructure stays in Pulumi; alchemy writes it in Effect."
         }
       ]
     },
@@ -1365,6 +1534,24 @@
           "name": "@distilled.cloud/stripe",
           "summary": "The Stripe API as Effects, generated from Stripe's OpenAPI description.",
           "pick": "Use instead of the stripe package."
+        },
+        {
+          "kind": "package",
+          "name": "effect-prodigi",
+          "summary": "The Prodigi print-on-demand API.",
+          "pick": "Use to order prints through Prodigi."
+        },
+        {
+          "kind": "package",
+          "name": "@doeixd/effect-email",
+          "summary": "Transactional email with provider adapters, SMTP, retries, fallbacks, durable queues and suppression lists.",
+          "pick": "Use to send email from an Effect program, in place of nodemailer or a provider's SDK."
+        },
+        {
+          "kind": "package",
+          "name": "@ayronforge/haversack",
+          "summary": "Effect services for Resend, Stripe, PostHog, Clerk, WorkOS, rate limiting on Durable Objects and Brazilian document validation, with React bindings for PostHog feature flags.",
+          "pick": "Use when an app needs these SDKs as services with typed errors and test layers."
         }
       ]
     },
@@ -1484,6 +1671,12 @@
           "name": "stato-docs",
           "summary": "Static documentation sites from Markdown, written with Effect UI, whose reference pages are generated from the Schemas, HttpApi contracts and RPC groups a program defines.",
           "pick": "Use for a documentation site with guides next to the reference of an Effect API. Use @effect/docgen for the API documentation of a library."
+        },
+        {
+          "kind": "package",
+          "name": "effect-oxlint",
+          "summary": "Writes oxlint custom lint rules as Effects.",
+          "pick": "Use to write a project's own oxlint rules."
         }
       ]
     }
@@ -1509,7 +1702,7 @@
     },
     {
       "need": "Dependency injection",
-      "instead": ["inversify", "tsyringe", "typedi", "awilix"],
+      "instead": ["inversify", "tsyringe", "typedi", "awilix", "diod", "agentframework"],
       "use": ["effect/Context", "effect/Layer"],
       "fit": "native",
       "pick": "Effect carries the services it requires; Layer provides them.",
@@ -1521,7 +1714,8 @@
       "use": ["effect/Match"],
       "fit": "native",
       "pick": "Match is exhaustive over tagged unions and returns from every branch.",
-      "search": "pattern matching"
+      "search": "pattern matching",
+      "unrelated": ["path-expression-matcher"]
     },
     {
       "need": "Utility types",
@@ -1529,15 +1723,16 @@
       "use": ["effect/Types", "effect/Brand"],
       "fit": "native",
       "pick": "Types has the helpers Effect's own signatures need, such as Simplify, Mutable and the tagged-union helpers; Brand replaces the tagged and opaque types of type-fest and ts-essentials. Keep a type utility library for type-level programming beyond that.",
-      "search": "utility types typescript"
+      "search": "essential typescript types"
     },
     {
       "need": "Type-level programming",
-      "instead": ["hotscript"],
+      "instead": ["hotscript", "type-level-regexp", "jsonup"],
       "use": [],
       "fit": "none",
-      "pick": "Effect has no library of type-level functions; keep hotscript.",
-      "search": "type-level typescript"
+      "pick": "Effect has no library of type-level functions; keep the library.",
+      "search": "type-level typescript",
+      "unrelated": ["@langchain/protocol"]
     },
     {
       "need": "Branded types",
@@ -1553,7 +1748,8 @@
       "use": ["effect/Request", "effect/RequestResolver", "effect/sql/SqlResolver"],
       "fit": "native",
       "pick": "Requests made in the same step are batched and cached by the resolver.",
-      "search": "dataloader batching"
+      "search": "dataloader batching",
+      "unrelated": ["@opentelemetry/instrumentation-dataloader"]
     },
     {
       "need": "Deep equality",
@@ -1581,15 +1777,15 @@
     },
     {
       "need": "Validating environment variables",
-      "instead": ["envalid", "@t3-oss/env-core", "env-var"],
+      "instead": ["envalid", "@t3-oss/env-core", "env-var", "env-dot-prop", "@t3-oss/env-nextjs"],
       "use": ["effect/Config", "effect/Redacted"],
       "fit": "native",
       "pick": "Config reads and validates variables; Redacted keeps secrets out of logs.",
-      "search": "environment variables validation"
+      "search": "env vars validation typesafe"
     },
     {
       "need": "Loading .env files",
-      "instead": ["dotenv", "dotenv-expand", "@dotenvx/dotenvx"],
+      "instead": ["dotenv", "dotenv-expand", "@dotenvx/dotenvx", "@next/env"],
       "use": ["effect/ConfigProvider", "effect/Config"],
       "fit": "native",
       "pick": "ConfigProvider.fromDotEnv reads a .env file into the provider that Config reads from, without writing to process.env. Nothing in Effect decrypts dotenvx's encrypted files.",
@@ -1597,7 +1793,7 @@
     },
     {
       "need": "Layered configuration files",
-      "instead": ["convict", "config", "nconf", "rc"],
+      "instead": ["convict", "config", "nconf", "rc", "run-con", "@mrspartak/config"],
       "use": ["effect/ConfigProvider", "effect/Config"],
       "fit": "native",
       "pick": "Combine sources with ConfigProvider.orElse, read a directory of files with ConfigProvider.fromDir, and validate the result with Config.",
@@ -1613,20 +1809,22 @@
         "underscore",
         "radash",
         "es-toolkit",
-        "rambda"
+        "rambda",
+        "mout"
       ],
       "use": ["effect/Array", "effect/Record", "effect/Struct", "effect/Function", "effect/Chunk"],
       "fit": "native",
       "pick": "Every function is pipeable and keeps types precise.",
-      "search": "keywords:utility,functional"
+      "search": "keywords:utility,functional",
+      "unrelated": ["prelude-ls"]
     },
     {
       "need": "Operators over iterables",
-      "instead": ["ix"],
+      "instead": ["ix", "@harperfast/extended-iterable", "iter-ops", "itertools-ts"],
       "use": ["effect/Iterable", "effect/Stream"],
       "fit": "native",
       "pick": "Iterable maps, filters, groups and zips iterables lazily; Stream does the same for asynchronous sources.",
-      "search": "iterable operators"
+      "search": "keywords:iterable,lazy"
     },
     {
       "need": "Immutable collections",
@@ -1638,11 +1836,12 @@
     },
     {
       "need": "Mutable data structures",
-      "instead": ["collections", "mnemonist"],
+      "instead": ["collections", "mnemonist", "typescript-collections", "tstl", "ecol"],
       "use": ["effect/MutableHashMap", "effect/Trie"],
       "fit": "native",
       "pick": "MutableHashMap keys by Equal and Hash, and Trie looks keys up by prefix. Heaps, bloom filters and the other structures of mnemonist have no counterpart in Effect.",
-      "search": "data structures"
+      "search": "collections data structures",
+      "unrelated": ["@solana/codecs-data-structures", "@atcute/mst"]
     },
     {
       "need": "Type guards",
@@ -1650,7 +1849,8 @@
       "use": ["effect/Predicate"],
       "fit": "native",
       "pick": "Predicate has guards that compose with and, or and not.",
-      "search": "type guards is"
+      "search": "type guards is",
+      "unrelated": ["@radix-ui/react-focus-guards"]
     },
     {
       "need": "Escaping regular expressions",
@@ -1666,7 +1866,8 @@
       "use": ["effect/Bytes"],
       "fit": "native",
       "pick": "Bytes joins and compares Uint8Array values.",
-      "search": "uint8array"
+      "search": "uint8array",
+      "unrelated": ["strip-final-newline"]
     },
     {
       "need": "Immutable updates and optics",
@@ -1674,15 +1875,16 @@
       "use": ["effect/Optic", "effect/Struct"],
       "fit": "native",
       "pick": "An Optic focuses on a part of a value and returns an updated copy.",
-      "search": "immutable state update"
+      "search": "immutable updates"
     },
     {
       "need": "Reading and writing nested properties",
-      "instead": ["dot-prop", "object-path"],
+      "instead": ["dot-prop", "object-path", "wild-wild-path", "get-value", "unset-value"],
       "use": ["effect/Optic"],
       "fit": "native",
       "pick": "Chain key from Optic.id to reach a nested property, then get, replace or modify it with its type checked; there are no string paths.",
-      "search": "dot path object property"
+      "search": "keywords:object,path,get,set",
+      "unrelated": ["union-value"]
     },
     {
       "need": "Deep merging objects",
@@ -1703,7 +1905,10 @@
         "snake-case",
         "pascal-case",
         "lodash.kebabcase",
-        "lodash.snakecase"
+        "lodash.snakecase",
+        "change-case-all",
+        "nano-string-utils",
+        "string-ts"
       ],
       "use": ["effect/String"],
       "fit": "native",
@@ -1712,7 +1917,7 @@
     },
     {
       "need": "Graphs",
-      "instead": ["graphology", "graphlib", "@dagrejs/graphlib", "ngraph.graph"],
+      "instead": ["graphology", "graphlib", "@dagrejs/graphlib", "ngraph.graph", "file-graph"],
       "use": ["effect/Graph"],
       "fit": "native",
       "pick": "Graph has traversal, shortest paths and Mermaid export.",
@@ -1728,11 +1933,19 @@
     },
     {
       "need": "Text diffs",
-      "instead": ["diff", "fast-myers-diff", "diff-match-patch"],
+      "instead": [
+        "diff",
+        "fast-myers-diff",
+        "diff-match-patch",
+        "fast-diff",
+        "text-diff",
+        "difflib"
+      ],
       "use": ["effect/TextDiff"],
       "fit": "native",
       "pick": "TextDiff writes unified diffs.",
-      "search": "text diff"
+      "search": "text diff",
+      "unrelated": ["react-diff-viewer-continued"]
     },
     {
       "need": "JSON patches and object diffs",
@@ -1744,7 +1957,7 @@
     },
     {
       "need": "JSON Pointer",
-      "instead": ["jsonpointer", "json-pointer"],
+      "instead": ["jsonpointer", "json-pointer", "@jsonjoy.com/json-pointer"],
       "use": ["effect/JsonPointer", "effect/Optic"],
       "fit": "native",
       "pick": "JsonPointer escapes and parses pointers; reading and writing the value they point at goes through an Optic.",
@@ -1752,7 +1965,7 @@
     },
     {
       "need": "Readable output of values",
-      "instead": ["pretty-format"],
+      "instead": ["pretty-format", "jsome"],
       "use": ["effect/Formatter"],
       "fit": "native",
       "pick": "Formatter prints any value for logs and errors, circular references included.",
@@ -1768,7 +1981,12 @@
     },
     {
       "need": "JSON with sorted keys",
-      "instead": ["safe-stable-stringify", "fast-json-stable-stringify", "json-stable-stringify"],
+      "instead": [
+        "safe-stable-stringify",
+        "fast-json-stable-stringify",
+        "json-stable-stringify",
+        "json-stable-stringify-without-jsonify"
+      ],
       "use": ["effect/Equal", "effect/Hash"],
       "fit": "build",
       "pick": "Effect has no JSON with sorted keys. When the stable string only keys a cache or compares values, Equal and Hash do that by structure.",
@@ -1787,12 +2005,17 @@
         "spacetime",
         "@js-temporal/polyfill",
         "temporal-polyfill",
-        "@internationalized/date"
+        "@internationalized/date",
+        "tz-format",
+        "date-and-time",
+        "date-time",
+        "@js-joda/timezone"
       ],
       "use": ["effect/DateTime", "effect/Duration"],
       "fit": "native",
       "pick": "DateTime handles time zones; Duration is the span DateTime adds and subtracts.",
-      "search": "date time"
+      "search": "keywords:date,time,timezone",
+      "unrelated": ["timezone-mock", "time-zone"]
     },
     {
       "need": "Exact decimals and money",
@@ -1802,12 +2025,14 @@
         "bignumber.js",
         "decimal.js-light",
         "currency.js",
-        "dinero.js"
+        "dinero.js",
+        "cashify"
       ],
       "use": ["effect/BigDecimal"],
       "fit": "native",
       "pick": "BigDecimal for money and exact arithmetic; the currency of an amount is yours to keep next to it.",
-      "search": "decimal arbitrary precision"
+      "search": "decimal arbitrary precision",
+      "unrelated": ["node-int64"]
     },
     {
       "need": "Fractions",
@@ -1819,11 +2044,11 @@
     },
     {
       "need": "Big integers",
-      "instead": ["jsbi"],
+      "instead": ["jsbi", "big-integer", "long", "@xtuc/long", "jsbn"],
       "use": ["effect/BigInt"],
       "fit": "native",
       "pick": "BigInt adds the helpers the native bigint lacks.",
-      "search": "bigint"
+      "search": "big integer arithmetic"
     },
     {
       "need": "Semantic versions",
@@ -1839,7 +2064,8 @@
       "use": ["effect/ByteSize"],
       "fit": "native",
       "pick": "ByteSize parses and formats decimal and binary units.",
-      "search": "bytes size format"
+      "search": "format bytes human readable",
+      "unrelated": ["d3-format"]
     },
     {
       "need": "Human-readable durations",
@@ -1849,7 +2075,8 @@
         "humanize-duration",
         "parse-duration",
         "parse-ms",
-        "timestring"
+        "timestring",
+        "@lukeed/ms"
       ],
       "use": ["effect/Duration"],
       "fit": "native",
@@ -1866,12 +2093,15 @@
         "@paralleldrive/cuid2",
         "cuid",
         "short-uuid",
-        "uuidv7"
+        "uuidv7",
+        "short-unique-id",
+        "@lukeed/uuid"
       ],
       "use": ["effect/crypto/SecureRandom", "effect/encoding/Base64Url"],
       "fit": "native",
       "pick": "SecureRandom makes UUID v4 and v7 and ULID; for a short URL-safe id like nanoid's, encode its random bytes with Base64Url.",
-      "search": "uuid unique id"
+      "search": "uuid unique id",
+      "unrelated": ["rxjs-mergemap-array", "node-machine-id"]
     },
     {
       "need": "Snowflake identifiers",
@@ -1883,11 +2113,23 @@
     },
     {
       "need": "Random numbers",
-      "instead": ["seedrandom", "random-js", "pure-rand", "random", "mersenne-twister"],
+      "instead": [
+        "seedrandom",
+        "random-js",
+        "pure-rand",
+        "random",
+        "mersenne-twister",
+        "unique-random",
+        "random-float",
+        "random-int",
+        "random-seed",
+        "seed-random"
+      ],
       "use": ["effect/Random"],
       "fit": "native",
       "pick": "Random is a service, so a test can run it with a fixed seed.",
-      "search": "random seed prng"
+      "search": "random seed prng",
+      "unrelated": ["drizzle-seed", "react-native-get-random-values", "random-bytes"]
     },
     {
       "need": "Quantities with units",
@@ -1895,7 +2137,8 @@
       "use": ["effect-units"],
       "fit": "native",
       "pick": "Conversions are checked by the type system.",
-      "search": "units conversion"
+      "search": "units conversion",
+      "unrelated": ["@ethersproject/units", "postcss-convert-values"]
     },
     {
       "need": "Validating data and Standard Schema",
@@ -1917,16 +2160,21 @@
         "typescript-is",
         "computed-types",
         "ts-codec",
-        "json-decoder"
+        "json-decoder",
+        "property-validator",
+        "schema-inspector",
+        "@hapi/validate",
+        "@rc-component/async-validator",
+        "@lancercomet/suntori"
       ],
       "use": ["effect/Schema"],
       "fit": "native",
       "pick": "Schema decodes, encodes and validates, and exposes Standard Schema for libraries that accept it.",
-      "search": "schema validation"
+      "search": "object schema validation"
     },
     {
       "need": "JSON Schema",
-      "instead": ["zod-to-json-schema", "@sinclair/typebox", "typebox"],
+      "instead": ["zod-to-json-schema", "@sinclair/typebox", "typebox", "json-schema-typed"],
       "use": ["effect/Schema", "effect/JsonSchema"],
       "fit": "native",
       "pick": "Schema writes a JSON Schema document for any schema, and JsonSchema converts documents between drafts and OpenAPI.",
@@ -1934,7 +2182,7 @@
     },
     {
       "need": "Validating against a JSON Schema document",
-      "instead": ["ajv"],
+      "instead": ["ajv", "is-my-json-valid"],
       "use": ["effect/SchemaRepresentation"],
       "fit": "native",
       "pick": "SchemaRepresentation.fromJsonSchemaDocument turns a Draft 2020-12 document into a Schema to decode with. It rejects $dynamicRef, contains, active if/then/else, the unevaluated keywords and references outside #/$defs, so keep ajv for documents that use them.",
@@ -1946,7 +2194,8 @@
       "use": ["effect/SchemaRepresentation", "effect/Codegen"],
       "fit": "native",
       "pick": "fromJsonSchemaDocument and toRepresentation turn the document into a representation, and Codegen.Module.addSchemas writes the Schema and its type as TypeScript source to commit. Codegen is experimental.",
-      "search": "json schema to typescript types"
+      "search": "json schema to typescript types",
+      "unrelated": ["json-schema-typed", "@standard-schema/spec"]
     },
     {
       "need": "Data shapes for the database and the API",
@@ -1960,7 +2209,8 @@
       "use": ["effect/schema/Model", "effect/schema/VariantSchema"],
       "fit": "native",
       "pick": "One Model gives the insert, update and JSON shapes of an entity.",
-      "search": "zod generator prisma drizzle"
+      "search": "zod schemas from drizzle prisma",
+      "unrelated": ["@modelcontextprotocol/core"]
     },
     {
       "need": "YAML",
@@ -1980,7 +2230,7 @@
     },
     {
       "need": "XML",
-      "instead": ["fast-xml-parser", "xml2js", "xml-js", "xmlbuilder2"],
+      "instead": ["fast-xml-parser", "xml2js", "xml-js", "xmlbuilder2", "sax", "saxes"],
       "use": ["effect/encoding/Xml"],
       "fit": "native",
       "pick": "Xml reads and writes documents through a Schema.",
@@ -1995,7 +2245,8 @@
         "csv-parser",
         "csv-stringify",
         "d3-dsv",
-        "@fast-csv/parse"
+        "@fast-csv/parse",
+        "neat-csv"
       ],
       "use": ["effect/encoding/Csv"],
       "fit": "native",
@@ -2022,7 +2273,7 @@
     },
     {
       "need": "ZIP archives",
-      "instead": ["jszip", "adm-zip", "yauzl", "archiver", "unzipper"],
+      "instead": ["jszip", "adm-zip", "yauzl", "archiver", "unzipper", "yazl", "zip-stream"],
       "use": ["effect/encoding/Zip"],
       "fit": "native",
       "pick": "Zip reads and writes archives; archiver writes tar too.",
@@ -2038,7 +2289,7 @@
     },
     {
       "need": "JSON with comments",
-      "instead": ["jsonc-parser"],
+      "instead": ["jsonc-parser", "strip-json-comments"],
       "use": ["effect/encoding/Jsonc"],
       "fit": "native",
       "pick": "Jsonc decodes straight into a Schema.",
@@ -2054,7 +2305,7 @@
     },
     {
       "need": "Newline-delimited JSON",
-      "instead": ["ndjson"],
+      "instead": ["ndjson", "@discoveryjs/json-ext"],
       "use": ["effect/encoding/Ndjson"],
       "fit": "native",
       "pick": "Ndjson reads and writes one value per line as a Stream.",
@@ -2062,7 +2313,14 @@
     },
     {
       "need": "Base64 and hex",
-      "instead": ["js-base64", "base64-js"],
+      "instead": [
+        "js-base64",
+        "base64-js",
+        "base64-arraybuffer",
+        "@jsonjoy.com/base64",
+        "@stablelib/base64",
+        "@exodus/bytes"
+      ],
       "use": ["effect/encoding/Base64", "effect/encoding/Base64Url", "effect/encoding/Hex"],
       "fit": "native",
       "pick": "Base64, Base64Url and Hex encode and decode bytes and strings.",
@@ -2070,15 +2328,22 @@
     },
     {
       "need": "Serializing rich values as JSON",
-      "instead": ["superjson", "devalue"],
+      "instead": ["superjson", "devalue", "seroval", "serialize-javascript"],
       "use": ["effect/Schema"],
       "fit": "build",
       "pick": "Schema encodes dates, maps, sets and classes to JSON and back, from the schema rather than from type tags in the payload.",
-      "search": "serialize json date map set"
+      "search": "serialize json date map set",
+      "unrelated": ["internmap", "whatwg-url"]
     },
     {
       "need": "MessagePack and CBOR",
-      "instead": ["msgpackr", "@msgpack/msgpack", "cbor-x"],
+      "instead": [
+        "msgpackr",
+        "@msgpack/msgpack",
+        "cbor-x",
+        "@jsonjoy.com/json-pack",
+        "@levischuck/tiny-cbor"
+      ],
       "use": ["effect/encoding/SchemaBinary"],
       "fit": "build",
       "pick": "SchemaBinary is a compact binary codec of its own, not MessagePack or CBOR, so both ends must use it.",
@@ -2094,11 +2359,12 @@
       ],
       "fit": "native",
       "pick": "Messages are read and written with Schema.",
-      "search": "protobuf"
+      "search": "protobuf",
+      "unrelated": ["resolve-protobuf-schema"]
     },
     {
       "need": "Generating code from .proto files",
-      "instead": ["ts-proto"],
+      "instead": ["ts-proto", "@bufbuild/protoc-gen-es", "@bufbuild/protoplugin"],
       "use": [],
       "fit": "none",
       "pick": "Nothing in Effect generates TypeScript from .proto files; keep the generator and read and write the messages with effect/protobuf.",
@@ -2106,11 +2372,23 @@
     },
     {
       "need": "Parser generators",
-      "instead": ["chevrotain", "nearley", "peggy", "parsimmon", "arcsecond", "ohm-js", "antlr4"],
+      "instead": [
+        "chevrotain",
+        "nearley",
+        "peggy",
+        "parsimmon",
+        "arcsecond",
+        "ohm-js",
+        "antlr4",
+        "jison",
+        "pegjs",
+        "@lezer/generator",
+        "apg-js"
+      ],
       "use": ["@thomasfosterau/effect-parse", "effect-grammar"],
       "fit": "native",
       "pick": "effect-grammar when the format must also be printed.",
-      "search": "parser combinator generator"
+      "search": "parser generator"
     },
     {
       "need": "Logging",
@@ -2125,12 +2403,14 @@
         "log4js",
         "signale",
         "roarr",
-        "@logtape/logtape"
+        "@logtape/logtape",
+        "console-log-level",
+        "storyboard"
       ],
       "use": ["effect/Logger", "effect/LogLevel"],
       "fit": "native",
       "pick": "Logs carry the current span and annotations; swap the Logger to change the format or the destination.",
-      "search": "logger"
+      "search": "logging library"
     },
     {
       "need": "Tracing",
@@ -2142,7 +2422,8 @@
         "@opentelemetry/sdk-trace-node",
         "@opentelemetry/exporter-trace-otlp-http",
         "elastic-apm-node",
-        "@vercel/otel"
+        "@vercel/otel",
+        "@opentelemetry/sdk-trace"
       ],
       "use": ["effect/Tracer", "effect/observability/OtlpTracer", "effect/observability/Otlp"],
       "fit": "native",
@@ -2151,7 +2432,7 @@
     },
     {
       "need": "Metrics",
-      "instead": ["prom-client"],
+      "instead": ["prom-client", "swagger-stats", "@opentelemetry/exporter-prometheus"],
       "use": [
         "effect/Metric",
         "effect/observability/PrometheusMetrics",
@@ -2171,7 +2452,14 @@
     },
     {
       "need": "Exporting logs to OpenTelemetry",
-      "instead": ["@opentelemetry/sdk-logs", "pino-opentelemetry-transport"],
+      "instead": [
+        "@opentelemetry/sdk-logs",
+        "pino-opentelemetry-transport",
+        "@opentelemetry/api-logs",
+        "@opentelemetry/exporter-logs-otlp-proto",
+        "@opentelemetry/exporter-logs-otlp-http",
+        "@opentelemetry/exporter-logs-otlp-grpc"
+      ],
       "use": ["effect/observability/OtlpLogger"],
       "fit": "native",
       "pick": "OtlpLogger exports Effect's logs with the trace and span they were written in.",
@@ -2183,7 +2471,8 @@
       "use": ["@effect/opentelemetry"],
       "fit": "wrapper",
       "pick": "Only when instrumentations of the OpenTelemetry SDK must share spans with Effect: @effect/opentelemetry runs Effect's tracer, logs and metrics on the SDK.",
-      "search": "opentelemetry api"
+      "search": "opentelemetry api",
+      "unrelated": ["@opentelemetry/core"]
     },
     {
       "need": "Tracing LLM calls",
@@ -2192,12 +2481,16 @@
         "langsmith",
         "@arizeai/openinference-core",
         "@traceloop/node-server-sdk",
-        "braintrust"
+        "braintrust",
+        "@langfuse/tracing",
+        "@langfuse/otel",
+        "@langfuse/langchain"
       ],
       "use": ["effect/ai/LanguageModel", "effect/observability/OtlpTracer", "effect/ai/Telemetry"],
       "fit": "build",
       "pick": "LanguageModel calls are spans with OpenTelemetry GenAI attributes; export them with Otlp to an OTLP backend such as Langfuse.",
-      "search": "llm observability tracing"
+      "search": "llm observability tracing",
+      "unrelated": ["@langfuse/client", "nestjs-otel"]
     },
     {
       "need": "Error tracking",
@@ -2227,12 +2520,17 @@
         "wretch",
         "redaxios",
         "cross-fetch",
-        "isomorphic-fetch"
+        "isomorphic-fetch",
+        "purest",
+        "minipass-fetch",
+        "node-fetch-h2",
+        "@asouei/safe-fetch"
       ],
       "use": ["effect/http/HttpClient", "effect/http/FetchHttpClient"],
       "fit": "native",
       "pick": "Retries, timeouts, tracing and Schema decoding of responses come built in.",
-      "search": "http client fetch"
+      "search": "http client fetch",
+      "unrelated": ["@mswjs/interceptors"]
     },
     {
       "need": "OpenAPI clients",
@@ -2245,12 +2543,21 @@
         "swagger-typescript-api",
         "@openapitools/openapi-generator-cli",
         "@kubb/core",
-        "openapi-zod-client"
+        "openapi-zod-client",
+        "openapi-react-query",
+        "@qdrant/openapi-typescript-fetch"
       ],
       "use": ["effect/http-api/HttpApiClient", "@effect/openapi-generator"],
       "fit": "native",
       "pick": "HttpApiClient when the server is an HttpApi, the generator for anyone else's OpenAPI.",
-      "search": "openapi client typescript"
+      "search": "openapi client typescript",
+      "unrelated": [
+        "@scalar/openapi-parser",
+        "@scalar/openapi-types",
+        "@scalar/openapi-upgrader",
+        "@scalar/types",
+        "@scalar/openapi-validator"
+      ]
     },
     {
       "need": "GraphQL clients",
@@ -2264,7 +2571,10 @@
         "graphql-sse",
         "graphql-tag",
         "relay-runtime",
-        "gql.tada"
+        "gql.tada",
+        "gotql",
+        "@shopify/graphql-client",
+        "apollo-client"
       ],
       "use": [
         "effect/graphql/GraphQLClient",
@@ -2293,7 +2603,12 @@
         "itty-router",
         "@adonisjs/core",
         "routing-controllers",
-        "tsoa"
+        "tsoa",
+        "thinkjs",
+        "actionhero",
+        "micro",
+        "zents",
+        "loopback-next"
       ],
       "use": [
         "effect/http-api/HttpApi",
@@ -2303,11 +2618,11 @@
       ],
       "fit": "native",
       "pick": "HttpApi derives the server, the client and OpenAPI from one declaration; HttpRouter covers raw routes.",
-      "search": "web framework http server"
+      "search": "keywords:web,framework,http"
     },
     {
       "need": "Matching URL paths",
-      "instead": ["path-to-regexp"],
+      "instead": ["path-to-regexp", "url-pattern"],
       "use": ["effect/http/FindMyWay"],
       "fit": "native",
       "pick": "A FindMyWay router finds the route for a method and a path and reads its parameters, without an HttpServer.",
@@ -2351,7 +2666,7 @@
       "use": ["effect/http/UrlParams", "effect/http/Url"],
       "fit": "native",
       "pick": "UrlParams reads and writes query strings; Url changes parts of a URL.",
-      "search": "query string url parse"
+      "search": "keywords:querystring,url"
     },
     {
       "need": "CORS",
@@ -2383,7 +2698,8 @@
       "use": ["effect/http/HttpMiddleware"],
       "fit": "build",
       "pick": "Effect sets no security headers for you; add them in a middleware made with HttpMiddleware.make.",
-      "search": "security headers middleware"
+      "search": "security headers middleware",
+      "unrelated": ["trough"]
     },
     {
       "need": "MIME types",
@@ -2419,7 +2735,7 @@
     },
     {
       "need": "Serving static files",
-      "instead": ["serve-static", "sirv", "@fastify/static"],
+      "instead": ["serve-static", "sirv", "@fastify/static", "send"],
       "use": ["effect/http/HttpStaticServer"],
       "fit": "native",
       "pick": "HttpStaticServer serves a directory.",
@@ -2438,7 +2754,7 @@
       "use": ["effect/http-api/OpenApi"],
       "fit": "native",
       "pick": "The OpenAPI document comes from the HttpApi declaration.",
-      "search": "openapi swagger generator"
+      "search": "keywords:openapi,swagger,generate"
     },
     {
       "need": "API reference pages",
@@ -2446,12 +2762,18 @@
         "swagger-ui-express",
         "@scalar/express-api-reference",
         "@fastify/swagger-ui",
-        "redoc"
+        "redoc",
+        "@scalar/api-reference",
+        "@scalar/api-reference-react",
+        "@scalar/nextjs-api-reference",
+        "@scalar/fastify-api-reference",
+        "@scalar/hono-api-reference"
       ],
       "use": ["effect/http-api/HttpApiScalar", "effect/http-api/HttpApiSwagger"],
       "fit": "native",
       "pick": "HttpApiScalar and HttpApiSwagger serve a reference page for an HttpApi.",
-      "search": "openapi api reference ui"
+      "search": "openapi api reference ui",
+      "unrelated": ["@scalar/openapi-types", "@scalar/openapi-upgrader", "openapi-sampler"]
     },
     {
       "need": "OpenRPC documents",
@@ -2463,7 +2785,18 @@
     },
     {
       "need": "Typed RPC between client and server",
-      "instead": ["@trpc/server", "@orpc/server", "@trpc/client", "@trpc/react-query", "telefunc"],
+      "instead": [
+        "@trpc/server",
+        "@orpc/server",
+        "@trpc/client",
+        "@trpc/react-query",
+        "telefunc",
+        "@orpc/client",
+        "@orpc/contract",
+        "procedurem",
+        "tgrid",
+        "remult"
+      ],
       "use": [
         "effect/rpc/Rpc",
         "effect/rpc/RpcServer",
@@ -2510,12 +2843,14 @@
         "@graphql-tools/schema",
         "nexus",
         "graphql-ws",
-        "graphql-sse"
+        "graphql-sse",
+        "typegql"
       ],
       "use": [],
       "fit": "none",
       "pick": "effect has a GraphQL client but no server, and graphql-ws and graphql-sse also serve subscriptions. Serve an HttpApi or Rpc instead, or keep the server and run Effects from its resolvers with a ManagedRuntime.",
-      "search": "graphql server"
+      "search": "graphql server",
+      "unrelated": ["graphql-shield"]
     },
     {
       "need": "WebSockets",
@@ -2525,7 +2860,12 @@
         "socket.io-client",
         "isomorphic-ws",
         "partysocket",
-        "reconnecting-websocket"
+        "reconnecting-websocket",
+        "primus",
+        "websocket",
+        "faye-websocket",
+        "@fastify/websocket",
+        "isows"
       ],
       "use": ["effect/socket/Socket", "effect/socket/SocketServer", "effect/rpc/RpcServer"],
       "fit": "native",
@@ -2534,7 +2874,14 @@
     },
     {
       "need": "Server-sent events",
-      "instead": ["better-sse", "eventsource", "eventsource-parser"],
+      "instead": [
+        "better-sse",
+        "eventsource",
+        "eventsource-parser",
+        "@fastify/sse",
+        "react-native-sse",
+        "@launchdarkly/eventsource"
+      ],
       "use": ["effect/encoding/Sse", "effect/rpc/RpcServer"],
       "fit": "native",
       "pick": "Sse encodes and decodes event streams; Rpc streams responses over HTTP.",
@@ -2550,12 +2897,14 @@
         "@remix-run/react",
         "astro",
         "@solidjs/start",
-        "waku"
+        "waku",
+        "@vitejs/plugin-rsc"
       ],
       "use": ["effect-start"],
       "fit": "native",
       "pick": "effect-start puts routing and server code in one place; nothing in Effect replaces React Server Components.",
-      "search": "react framework ssr"
+      "search": "react framework ssr",
+      "unrelated": ["@supabase/ssr", "@marsidev/react-turnstile"]
     },
     {
       "need": "HTML templates",
@@ -2594,7 +2943,11 @@
         "@angular/core",
         "alpinejs",
         "htmx.org",
-        "@builder.io/qwik"
+        "@builder.io/qwik",
+        "marko",
+        "@intermesh/goui",
+        "bobril",
+        "elm-ts"
       ],
       "use": [
         "effect/ui/Component",
@@ -2606,7 +2959,7 @@
       ],
       "fit": "native",
       "pick": "Effect UI for a frontend written entirely in Effect; foldkit for the Elm Architecture.",
-      "search": "ui framework"
+      "search": "keywords:ui,framework,reactive"
     },
     {
       "need": "Native mobile apps",
@@ -2614,7 +2967,7 @@
       "use": ["@effect/ui-native"],
       "fit": "wrapper",
       "pick": "Renders Effect UI on React Native's Fabric without React; react-native stays as the runtime.",
-      "search": "react native"
+      "search": "react native framework mobile apps"
     },
     {
       "need": "Client-side routing",
@@ -2624,12 +2977,14 @@
         "@tanstack/react-router",
         "vue-router",
         "@solidjs/router",
-        "navigo"
+        "navigo",
+        "react-router-dom-v5-compat"
       ],
       "use": ["effect/ui/Router", "effect/ui/Route", "effect/ui/html/BrowserRouter"],
       "fit": "native",
       "pick": "Only for an Effect UI frontend; react-router-effect keeps React Router.",
-      "search": "router"
+      "search": "keywords:router,history",
+      "unrelated": ["redux-first-history"]
     },
     {
       "need": "Document head",
@@ -2637,7 +2992,7 @@
       "use": ["effect/ui/Head"],
       "fit": "native",
       "pick": "Any component adds a title or meta tags from its Model.",
-      "search": "document head meta"
+      "search": "document head manager"
     },
     {
       "need": "Client state",
@@ -2660,7 +3015,10 @@
         "effector",
         "@legendapp/state",
         "@tanstack/store",
-        "@xstate/store"
+        "@xstate/store",
+        "little-state-machine",
+        "stunk",
+        "statek"
       ],
       "use": [
         "effect/reactivity/Atom",
@@ -2671,7 +3029,8 @@
       ],
       "fit": "native",
       "pick": "Atoms run Effects; bind them with the package for the framework.",
-      "search": "state management"
+      "search": "state management",
+      "unrelated": ["@hapi/statehood", "@scalar/sidebar"]
     },
     {
       "need": "Server state and data fetching",
@@ -2681,7 +3040,8 @@
         "react-query",
         "@tanstack/vue-query",
         "@tanstack/solid-query",
-        "@tanstack/svelte-query"
+        "@tanstack/svelte-query",
+        "swrv"
       ],
       "use": [
         "effect/reactivity/AtomHttpApi",
@@ -2691,7 +3051,8 @@
       ],
       "fit": "native",
       "pick": "Atoms call HttpApi and Rpc and expose loading and failure as AsyncResult.",
-      "search": "data fetching query cache"
+      "search": "data fetching query cache",
+      "unrelated": ["file-entry-cache", "flat-cache", "lru.min"]
     },
     {
       "need": "Persisting query results",
@@ -2703,7 +3064,8 @@
       "use": ["effect/ui/QueryPersistence"],
       "fit": "native",
       "pick": "QueryPersistence keeps the last results of Effect UI queries for reloads and offline use.",
-      "search": "query persist client"
+      "search": "query persist client",
+      "unrelated": ["@microsoft/microsoft-graph-client"]
     },
     {
       "need": "Keeping TanStack Query",
@@ -2724,20 +3086,34 @@
         "vee-validate",
         "@conform-to/react",
         "felte",
-        "@modular-forms/solid"
+        "@modular-forms/solid",
+        "@hookform/resolvers",
+        "@hookform/error-message",
+        "@rc-component/form"
       ],
       "use": ["effect/ui/Validation", "@lucas-barake/effect-form"],
       "fit": "native",
       "pick": "Validation in Effect UI, effect-form in React.",
-      "search": "form validation react"
+      "search": "form validation react",
+      "unrelated": ["@jsonforms/react"]
     },
     {
       "need": "State machines",
-      "instead": ["xstate", "@xstate/react", "robot3", "javascript-state-machine"],
+      "instead": [
+        "xstate",
+        "@xstate/react",
+        "robot3",
+        "javascript-state-machine",
+        "@xstate/fsm",
+        "fsm-iterator",
+        "machina",
+        "@zag-js/core"
+      ],
       "use": ["effect-machine"],
       "fit": "native",
       "pick": "Transitions are checked at compile time.",
-      "search": "state machine"
+      "search": "finite state machine statecharts",
+      "unrelated": ["dfa"]
     },
     {
       "need": "Styled component libraries",
@@ -2754,12 +3130,17 @@
         "primereact",
         "vuetify",
         "element-plus",
-        "@heroui/react"
+        "@heroui/react",
+        "flowbite",
+        "flowbite-react",
+        "react-uwp",
+        "react-feedback-surveys"
       ],
       "use": [],
       "fit": "none",
       "pick": "effect/ui/kit components carry no styles; style them yourself or keep the library with its framework.",
-      "search": "react component library"
+      "search": "react component library",
+      "unrelated": ["@hugeicons/react"]
     },
     {
       "need": "CSS-in-JS",
@@ -2769,16 +3150,22 @@
         "@pandacss/dev",
         "@vanilla-extract/css",
         "@stylexjs/stylex",
-        "@linaria/core"
+        "@linaria/core",
+        "goober",
+        "nano-css",
+        "@emotion/css",
+        "@stitches/core",
+        "@stitches/react"
       ],
       "use": [],
       "fit": "none",
       "pick": "Effect does not style components; keep a CSS-in-JS library or plain CSS.",
-      "search": "css-in-js"
+      "search": "css-in-js",
+      "unrelated": ["css-in-js-utils", "postcss-js", "rtl-css-js"]
     },
     {
       "need": "Utility-first CSS",
-      "instead": ["tailwindcss", "unocss"],
+      "instead": ["tailwindcss", "unocss", "@tailwindcss/vite", "@tailwindcss/postcss"],
       "use": [],
       "fit": "none",
       "pick": "Effect does not generate CSS; keep the utility framework.",
@@ -2786,7 +3173,7 @@
     },
     {
       "need": "CSS preprocessors",
-      "instead": ["sass", "less"],
+      "instead": ["sass", "less", "stylis"],
       "use": [],
       "fit": "none",
       "pick": "Effect does not compile stylesheets; keep the preprocessor.",
@@ -2794,7 +3181,7 @@
     },
     {
       "need": "Transforming CSS",
-      "instead": ["postcss"],
+      "instead": ["postcss", "stylecow", "strip-css-comments"],
       "use": [],
       "fit": "none",
       "pick": "Effect does not transform stylesheets; keep PostCSS in the build.",
@@ -2811,7 +3198,10 @@
         "@zag-js/react",
         "reka-ui",
         "bits-ui",
-        "@kobalte/core"
+        "@kobalte/core",
+        "@zag-js/checkbox",
+        "@zag-js/combobox",
+        "@zag-js/collapsible"
       ],
       "use": [
         "effect/ui/kit/Dialog",
@@ -2897,7 +3287,8 @@
       "use": ["effect/ui/kit/FileDrop"],
       "fit": "native",
       "pick": "Only for an Effect UI frontend.",
-      "search": "drag drop file upload"
+      "search": "drag drop file upload",
+      "unrelated": ["d3-drag"]
     },
     {
       "need": "One-time code inputs",
@@ -2909,7 +3300,15 @@
     },
     {
       "need": "Keyboard shortcuts",
-      "instead": ["react-hotkeys-hook", "hotkeys-js", "tinykeys", "mousetrap"],
+      "instead": [
+        "react-hotkeys-hook",
+        "hotkeys-js",
+        "tinykeys",
+        "mousetrap",
+        "@tanstack/hotkeys",
+        "@tanstack/react-hotkeys",
+        "@portabletext/keyboard-shortcuts"
+      ],
       "use": ["effect/ui/html/HtmlKeyboard"],
       "fit": "native",
       "pick": "Only for an Effect UI frontend: HtmlKeyboard turns a table of shortcuts into a key handler.",
@@ -2929,7 +3328,8 @@
       "use": ["effect/ui/kit/Toast", "effect/ui/kit/Toaster"],
       "fit": "native",
       "pick": "Only for an Effect UI frontend.",
-      "search": "toast notifications"
+      "search": "toast notifications",
+      "unrelated": ["@trycourier/courier-ui-toast"]
     },
     {
       "need": "Date and time pickers",
@@ -2939,7 +3339,11 @@
         "flatpickr",
         "@mui/x-date-pickers",
         "pikaday",
-        "react-calendar"
+        "react-calendar",
+        "react-date-picker",
+        "@zag-js/date-picker",
+        "rc-picker",
+        "@rc-component/picker"
       ],
       "use": [
         "effect/ui/kit/Calendar",
@@ -2960,12 +3364,15 @@
         "react-window",
         "react-virtuoso",
         "react-virtualized",
-        "vue-virtual-scroller"
+        "vue-virtual-scroller",
+        "rc-virtual-list",
+        "@rc-component/virtual-list"
       ],
       "use": ["effect/ui/kit/VirtualList", "effect/ui/kit/VirtualGrid", "effect/ui/Virtualizer"],
       "fit": "native",
       "pick": "Virtualizer is the host-neutral arithmetic; VirtualList and VirtualGrid render with it.",
-      "search": "virtual list virtualized"
+      "search": "virtual list virtualized",
+      "unrelated": ["react-virtualized-auto-sizer", "webpack-virtual-modules"]
     },
     {
       "need": "Drag and drop sorting",
@@ -3010,7 +3417,8 @@
       ],
       "fit": "native",
       "pick": "CommonMark with GFM, parsed at run time or compiled at build time; keep remark when raw HTML or remark plugins are needed.",
-      "search": "markdown parser"
+      "search": "markdown parser",
+      "unrelated": ["@lezer/markdown", "@tiptap/markdown"]
     },
     {
       "need": "Components inside Markdown",
@@ -3018,7 +3426,7 @@
       "use": ["effect/ui/html/Markdown", "effect/ui/html/MarkdownVite"],
       "fit": "native",
       "pick": "Island directives render your own views inside a document, where MDX uses JSX; MarkdownVite compiles .md imports at build time.",
-      "search": "mdx"
+      "search": "mdx compiler"
     },
     {
       "need": "SQL ORMs and query builders",
@@ -3034,7 +3442,16 @@
         "objection",
         "slonik",
         "@pgtyped/runtime",
-        "orchid-orm"
+        "orchid-orm",
+        "bookshelf",
+        "openrecord",
+        "mikro-orm",
+        "database-js",
+        "waterline",
+        "@twinlogix/typetta",
+        "nano-queries",
+        "remult",
+        "safe-typeorm"
       ],
       "use": ["effect/sql/SqlClient", "effect/sql/SqlSchema", "effect/sql/SqlModel", "effect-qb"],
       "fit": "native",
@@ -3054,7 +3471,8 @@
       "use": ["effect/sql/Migrator", "effect/sql/MigratorFileSystem"],
       "fit": "native",
       "pick": "Migrations are Effects run in order.",
-      "search": "database migrations"
+      "search": "database migrations",
+      "unrelated": ["@convex-dev/migrations"]
     },
     {
       "need": "PostgreSQL drivers",
@@ -3139,7 +3557,8 @@
       "use": ["alchemy"],
       "fit": "native",
       "pick": "alchemy declares a Worker and its bindings as Effects, deploys them and runs the same stack in local development.",
-      "search": "wrangler cloudflare"
+      "search": "wrangler cloudflare",
+      "unrelated": ["@cloudflare/kv-asset-handler"]
     },
     {
       "need": "Bun APIs",
@@ -3147,15 +3566,23 @@
       "use": ["@effect/platform-bun", "@effect/sql-sqlite-bun"],
       "fit": "native",
       "pick": "Bun's file system, server and SQLite sit behind the same FileSystem, HttpServer and SqlClient services as on Node.js.",
-      "search": "bun"
+      "search": "bun",
+      "unrelated": ["is-bun-module"]
     },
     {
       "need": "DynamoDB models",
-      "instead": ["dynamoose", "electrodb", "@aws-sdk/lib-dynamodb", "dynamodb-toolbox"],
+      "instead": [
+        "dynamoose",
+        "electrodb",
+        "@aws-sdk/lib-dynamodb",
+        "dynamodb-toolbox",
+        "ddb-table"
+      ],
       "use": ["effect-dynamodb"],
       "fit": "native",
       "pick": "Schema-driven single-table design in place of the modeling libraries; effect-dynamodb calls DynamoDB through the AWS SDK client.",
-      "search": "dynamodb"
+      "search": "dynamodb",
+      "unrelated": ["connect-dynamodb", "@aws-sdk/util-dynamodb"]
     },
     {
       "need": "Firebase client SDK",
@@ -3163,7 +3590,7 @@
       "use": ["effect-firebase", "@effect-firebase/client"],
       "fit": "wrapper",
       "pick": "Firestore only: effect-firebase types documents and queries with Schema, and @effect-firebase/client runs it on the Firebase client SDK.",
-      "search": "firebase"
+      "search": "keywords:firebase"
     },
     {
       "need": "Firebase Admin SDK",
@@ -3175,7 +3602,7 @@
     },
     {
       "need": "Firebase Authentication",
-      "instead": ["firebase"],
+      "instead": ["firebase", "@firebase/auth"],
       "use": ["effect/jose/Jwt", "effect/jose/Jwks", "effect/http/HttpClient"],
       "fit": "build",
       "pick": "Nothing in Effect wraps Firebase Authentication: verify its ID tokens with Jwt against Google's securetoken Jwks, and call the Identity Toolkit REST API through HttpClient.",
@@ -3219,31 +3646,42 @@
       "use": [],
       "fit": "none",
       "pick": "Call them through HttpClient or wrap the client in a service with Effect.tryPromise.",
-      "search": "search engine client"
+      "search": "elasticsearch meilisearch typesense client"
     },
     {
       "need": "In-memory caches",
-      "instead": ["lru-cache", "node-cache", "quick-lru", "@isaacs/ttlcache"],
+      "instead": [
+        "lru-cache",
+        "node-cache",
+        "quick-lru",
+        "@isaacs/ttlcache",
+        "weak-lru-cache",
+        "@alloc/quick-lru",
+        "flru"
+      ],
       "use": ["effect/Cache", "effect/ScopedCache"],
       "fit": "native",
       "pick": "Cache looks values up by key with a capacity and a time to live, and computes each missing key once; ScopedCache also releases what a value holds.",
-      "search": "lru cache"
+      "search": "lru cache",
+      "unrelated": ["@opentelemetry/instrumentation-lru-memoizer"]
     },
     {
       "need": "Key-value stores and shared caches",
-      "instead": ["keyv", "cacheable", "cache-manager", "unstorage"],
+      "instead": ["keyv", "cacheable", "cache-manager", "unstorage", "flat-cache", "blastore"],
       "use": ["effect/persistence/KeyValueStore", "effect/persistence/PersistedCache"],
       "fit": "native",
       "pick": "KeyValueStore stores Schema-typed values in any backend, and PersistedCache keeps a cache there for every process.",
-      "search": "key value cache storage"
+      "search": "keyv storage adapter",
+      "unrelated": ["cacheable-request"]
     },
     {
       "need": "Redis clients",
-      "instead": ["redis"],
+      "instead": ["redis", "@redis/client"],
       "use": ["effect/persistence/Redis", "@effect/platform-node"],
       "fit": "wrapper",
       "pick": "On Node.js, NodeRedis in @effect/platform-node provides the Redis service over the redis package, and the persistence modules send their commands through it.",
-      "search": "redis client"
+      "search": "redis client",
+      "unrelated": ["@opentelemetry/instrumentation-ioredis"]
     },
     {
       "need": "ioredis and Upstash Redis",
@@ -3251,7 +3689,8 @@
       "use": ["effect/persistence/Redis"],
       "fit": "build",
       "pick": "Redis.make builds the Redis service from a client's send, subscribe and connect; nothing in Effect ships one for ioredis or Upstash.",
-      "search": "ioredis upstash redis"
+      "search": "ioredis upstash redis",
+      "unrelated": ["cluster-key-slot"]
     },
     {
       "need": "Retries",
@@ -3261,7 +3700,8 @@
         "cockatiel",
         "retry",
         "exponential-backoff",
-        "promise-retry"
+        "promise-retry",
+        "performance-decorators"
       ],
       "use": ["effect/Schedule"],
       "fit": "native",
@@ -3283,7 +3723,9 @@
         "bottleneck",
         "limiter",
         "express-rate-limit",
-        "@upstash/ratelimit"
+        "@upstash/ratelimit",
+        "valvelet",
+        "@fastify/rate-limit"
       ],
       "use": ["effect/Semaphore", "effect/persistence/RateLimiter"],
       "fit": "native",
@@ -3304,7 +3746,8 @@
       "use": ["effect/Effect"],
       "fit": "native",
       "pick": "Effect.sleep waits without a timer to clear and stops when interrupted.",
-      "search": "promise delay sleep"
+      "search": "promise delay sleep",
+      "unrelated": ["@cacheable/utils", "atomic-sleep"]
     },
     {
       "need": "Promise utility libraries",
@@ -3316,7 +3759,7 @@
     },
     {
       "need": "Deferred values",
-      "instead": ["p-defer"],
+      "instead": ["p-defer", "@open-draft/deferred-promise"],
       "use": ["effect/Deferred", "effect/Latch"],
       "fit": "native",
       "pick": "Deferred is completed once from outside; Latch opens and closes a gate that fibers wait on.",
@@ -3324,11 +3767,12 @@
     },
     {
       "need": "Waiting for events",
-      "instead": ["p-event"],
+      "instead": ["p-event", "@tootallnate/once"],
       "use": ["effect/Effect", "effect/Stream"],
       "fit": "native",
       "pick": "Effect.callback waits for one event, and Stream.fromEventListener turns every event into a Stream.",
-      "search": "promise event"
+      "search": "promisify an event",
+      "unrelated": ["@google-cloud/promisify"]
     },
     {
       "need": "Debouncing and throttling",
@@ -3337,7 +3781,8 @@
         "lodash.throttle",
         "throttle-debounce",
         "debounce",
-        "p-throttle"
+        "p-throttle",
+        "performance-decorators"
       ],
       "use": ["effect/Stream"],
       "fit": "native",
@@ -3346,7 +3791,17 @@
     },
     {
       "need": "Memoizing",
-      "instead": ["mem", "p-memoize", "memoizee"],
+      "instead": [
+        "mem",
+        "p-memoize",
+        "memoizee",
+        "onetime",
+        "promise-memoize",
+        "lru-memoizer",
+        "memoize",
+        "lodash.memoize",
+        "performance-decorators"
+      ],
       "use": ["effect/Effect", "effect/Cache"],
       "fit": "native",
       "pick": "Effect.cached memoizes one effect, and Cache memoizes by key with a capacity and a time to live.",
@@ -3354,23 +3809,49 @@
     },
     {
       "need": "Concurrency limits and task queues",
-      "instead": ["p-limit", "p-queue", "p-map", "p-all", "p-settle", "async"],
+      "instead": [
+        "p-limit",
+        "p-queue",
+        "p-map",
+        "p-all",
+        "p-settle",
+        "async",
+        "better-queue",
+        "promise-call-limit",
+        "tiny-async-pool",
+        "plimit-lit",
+        "async-limiter",
+        "queue",
+        "run-parallel",
+        "asynckit"
+      ],
       "use": ["effect/Effect", "effect/Semaphore", "effect/Queue", "effect/FiberSet"],
       "fit": "native",
       "pick": "Effect.forEach and Effect.all take a concurrency limit; Semaphore limits across callers, and Queue with FiberSet runs a queue of tasks.",
-      "search": "promise concurrency limit queue"
+      "search": "promise concurrency limit queue",
+      "unrelated": ["thingies"]
     },
     {
       "need": "Reactive streams",
-      "instead": ["rxjs", "xstream", "most", "baconjs", "kefir", "highland"],
+      "instead": [
+        "rxjs",
+        "xstream",
+        "most",
+        "baconjs",
+        "kefir",
+        "highland",
+        "observable-to-promise",
+        "rx",
+        "rxjs-compat"
+      ],
       "use": ["effect/Stream"],
       "fit": "native",
       "pick": "Streams are pull-based and interruptible.",
-      "search": "reactive observable stream"
+      "search": "reactive extensions observables library"
     },
     {
       "need": "Event emitters",
-      "instead": ["eventemitter3", "mitt", "emittery"],
+      "instead": ["eventemitter3", "mitt", "emittery", "events", "ee-ts", "sub-events"],
       "use": ["effect/PubSub", "effect/Stream"],
       "fit": "native",
       "pick": "PubSub replaces event emitters, and each subscriber reads it as a Stream.",
@@ -3378,7 +3859,18 @@
     },
     {
       "need": "Transforming Node.js streams",
-      "instead": ["through2"],
+      "instead": [
+        "through2",
+        "first-chunk-stream",
+        "pad-stream",
+        "multistream",
+        "readable-stream",
+        "duplexify",
+        "peek-stream",
+        "through2-concurrent",
+        "from2",
+        "pumpify"
+      ],
       "use": ["effect/Stream"],
       "fit": "native",
       "pick": "A Stream with its operators replaces a Transform stream.",
@@ -3386,7 +3878,7 @@
     },
     {
       "need": "Locks and semaphores",
-      "instead": ["async-mutex", "async-lock", "await-lock", "async-sema"],
+      "instead": ["async-mutex", "async-lock", "await-lock", "async-sema", "@livekit/mutex"],
       "use": ["effect/Semaphore", "effect/PartitionedSemaphore", "effect/TxReentrantLock"],
       "fit": "native",
       "pick": "Semaphore with one permit is a mutex; PartitionedSemaphore locks per key; TxReentrantLock is a read-write lock.",
@@ -3398,7 +3890,8 @@
       "use": ["effect/Pool"],
       "fit": "native",
       "pick": "Pool releases every resource when its scope closes.",
-      "search": "resource pool"
+      "search": "resource pool",
+      "unrelated": ["@opentelemetry/instrumentation-generic-pool"]
     },
     {
       "need": "Running jobs on a schedule",
@@ -3426,7 +3919,18 @@
     },
     {
       "need": "IP addresses and DNS",
-      "instead": ["ipaddr.js", "ip-address", "netmask", "cidr-tools", "ip", "is-ip"],
+      "instead": [
+        "ipaddr.js",
+        "ip-address",
+        "netmask",
+        "cidr-tools",
+        "ip",
+        "is-ip",
+        "cidr-regex",
+        "is-cidr",
+        "ip-cidr",
+        "ip-range-check"
+      ],
       "use": [
         "effect/net/IpNetwork",
         "effect/net/IpInterface",
@@ -3435,11 +3939,22 @@
       ],
       "fit": "native",
       "pick": "Addresses and CIDR ranges are canonical values; Dns is a service that a test replaces.",
-      "search": "ip address cidr"
+      "search": "ip address cidr",
+      "unrelated": ["@fastify/proxy-addr"]
     },
     {
       "need": "Job queues",
-      "instead": ["bullmq", "bull", "bee-queue", "agenda", "graphile-worker"],
+      "instead": [
+        "bullmq",
+        "bull",
+        "bee-queue",
+        "agenda",
+        "graphile-worker",
+        "idoit",
+        "node-resque",
+        "@nestjs/bullmq",
+        "@nestjs/bull"
+      ],
       "use": ["effect/persistence/PersistedQueue", "effect/cluster/Entity", "effect-mq"],
       "fit": "native",
       "pick": "PersistedQueue or cluster entities; effect-mq for a PostgreSQL queue without a cluster.",
@@ -3447,7 +3962,7 @@
     },
     {
       "need": "Repeating jobs across workers",
-      "instead": ["bullmq", "bull", "agenda", "graphile-worker"],
+      "instead": ["bullmq", "bull", "agenda", "graphile-worker", "@nestjs/bullmq", "@nestjs/bull"],
       "use": ["effect/cluster/ClusterCron"],
       "fit": "native",
       "pick": "ClusterCron runs a job on a cron schedule once in the whole cluster, however many runners there are.",
@@ -3455,19 +3970,31 @@
     },
     {
       "need": "Kafka clients",
-      "instead": ["kafkajs", "@confluentinc/kafka-javascript", "node-rdkafka"],
+      "instead": [
+        "kafkajs",
+        "@confluentinc/kafka-javascript",
+        "node-rdkafka",
+        "@platformatic/kafka",
+        "kafka-node"
+      ],
       "use": ["@effect-kafka/core", "@effect-kafka/native"],
       "fit": "native",
       "pick": "@effect-kafka/native speaks the Kafka protocol over TCP and TLS, without KafkaJS or librdkafka; producers and consumers are scoped services with typed errors.",
-      "search": "kafka"
+      "search": "kafka",
+      "unrelated": [
+        "@platformatic/kafka-opentelemetry",
+        "@testcontainers/kafka",
+        "@aws-sdk/client-kafka"
+      ]
     },
     {
       "need": "NATS clients",
-      "instead": ["nats", "@nats-io/transport-node"],
+      "instead": ["nats", "@nats-io/transport-node", "@nats-io/nats-core"],
       "use": ["effect-nats"],
       "fit": "native",
       "pick": "effect-nats speaks the NATS protocol itself, without the nats package.",
-      "search": "nats"
+      "search": "nats",
+      "unrelated": ["@nats-io/nkeys"]
     },
     {
       "need": "RabbitMQ, SQS and other brokers",
@@ -3477,12 +4004,18 @@
         "@aws-sdk/client-sqs",
         "sqs-consumer",
         "mqtt",
-        "@google-cloud/pubsub"
+        "@google-cloud/pubsub",
+        "redis-smq",
+        "rsmq",
+        "rascal",
+        "@golevelup/nestjs-rabbitmq",
+        "@diy0r/nestjs-rabbitmq"
       ],
       "use": [],
       "fit": "none",
       "pick": "Wrap the client in a scoped service with Effect.tryPromise and feed messages into a Queue or Stream.",
-      "search": "amqp rabbitmq sqs"
+      "search": "amqp rabbitmq sqs",
+      "unrelated": ["@opentelemetry/instrumentation-amqplib"]
     },
     {
       "need": "Durable execution",
@@ -3494,7 +4027,9 @@
         "@restatedev/restate-sdk",
         "@temporalio/client",
         "@dbos-inc/dbos-sdk",
-        "@upstash/workflow"
+        "@upstash/workflow",
+        "@aws/durable-execution-sdk-js",
+        "@convex-dev/workflow"
       ],
       "use": [
         "effect/workflow/Workflow",
@@ -3583,7 +4118,7 @@
     },
     {
       "need": "Realtime shared state",
-      "instead": ["@liveblocks/client", "partyserver"],
+      "instead": ["@liveblocks/client", "partyserver", "deepstream.io-client-js"],
       "use": ["@yielded/sync"],
       "fit": "native",
       "pick": "Clients share state that a server owns, change it with typed actions and receive live updates.",
@@ -3591,7 +4126,7 @@
     },
     {
       "need": "Broadcasting messages to connected clients",
-      "instead": ["pusher-js", "ably", "@supabase/realtime-js"],
+      "instead": ["pusher-js", "ably", "@supabase/realtime-js", "faye"],
       "use": ["effect/PubSub", "effect/socket/SocketServer", "effect/encoding/Sse"],
       "fit": "native",
       "pick": "There is no hosted service: the server fans messages out with PubSub and delivers them to each client over a WebSocket with SocketServer or as server-sent events with Sse.",
@@ -3622,7 +4157,10 @@
         "@openrouter/ai-sdk-provider",
         "@ai-sdk/openai",
         "@ai-sdk/anthropic",
-        "@aws-sdk/client-bedrock-runtime"
+        "@aws-sdk/client-bedrock-runtime",
+        "@earendil-works/pi-ai",
+        "@juspay/neurolink",
+        "duckduckgo-ai-chat"
       ],
       "use": [
         "effect/ai/LanguageModel",
@@ -3636,15 +4174,16 @@
       ],
       "fit": "native",
       "pick": "One interface for every provider, with a package per provider; Schema types structured output and tool parameters.",
-      "search": "llm sdk ai"
+      "search": "keywords:llm,sdk"
     },
     {
       "need": "OpenAI-compatible providers",
-      "instead": ["@mistralai/mistralai", "groq-sdk", "ollama"],
+      "instead": ["@mistralai/mistralai", "groq-sdk", "ollama", "@ai-sdk/openai-compatible"],
       "use": ["effect/ai/LanguageModel", "@effect/ai-openai-compat"],
       "fit": "native",
       "pick": "Mistral, Groq and Ollama serve the OpenAI chat API, so @effect/ai-openai-compat reaches them with a base URL.",
-      "search": "openai compatible llm client"
+      "search": "openai compatible llm client",
+      "unrelated": ["@opentelemetry/instrumentation-openai"]
     },
     {
       "need": "Gemini SDKs",
@@ -3695,19 +4234,29 @@
     },
     {
       "need": "Hosted agent sandboxes",
-      "instead": ["e2b", "@vercel/sandbox", "@daytonaio/sdk"],
+      "instead": ["e2b", "@vercel/sandbox", "@daytonaio/sdk", "@e2b/code-interpreter"],
       "use": [],
       "fit": "none",
       "pick": "Nothing in Effect wraps E2B, Vercel Sandbox or Daytona; @yielded/sandbox runs agent workspaces on Cloudflare's sandbox instead.",
-      "search": "code sandbox agent"
+      "search": "sandbox sdk code execution",
+      "unrelated": ["railway"]
     },
     {
       "need": "MCP servers and clients",
-      "instead": ["@modelcontextprotocol/sdk", "fastmcp", "mcp-framework", "@mastra/mcp"],
+      "instead": [
+        "@modelcontextprotocol/sdk",
+        "fastmcp",
+        "mcp-framework",
+        "@mastra/mcp",
+        "@ai-sdk/mcp",
+        "@langchain/mcp-adapters",
+        "@rekog/mcp-nest"
+      ],
       "use": ["effect/ai/McpServer", "effect/ai/McpClient"],
       "fit": "native",
       "pick": "Tools and resources are typed by Schema.",
-      "search": "model context protocol mcp"
+      "search": "model context protocol mcp",
+      "unrelated": ["@better-auth/mcp", "@posthog/mcp"]
     },
     {
       "need": "Streaming chat interfaces",
@@ -3719,12 +4268,22 @@
         "@ag-ui/client",
         "@assistant-ui/react",
         "@ai-sdk/vue",
-        "@ai-sdk/svelte"
+        "@ai-sdk/svelte",
+        "@assistant-ui/react-ai-sdk",
+        "@assistant-ui/ai-sdk",
+        "@chat-adapter/web",
+        "@openuidev/react-headless"
       ],
       "use": ["effect/ai/AgUi", "effect/ai/AgUiServer", "effect/ui/Component"],
       "fit": "build",
       "pick": "AgUiServer streams the agent as AG-UI events; render them with Effect UI or any AG-UI client.",
-      "search": "ai chat ui react"
+      "search": "ai chat ui react",
+      "unrelated": [
+        "stream-chat-react",
+        "stream-chat-react-native-core",
+        "@lobehub/ui",
+        "@syncfusion/ej2-interactive-chat"
+      ]
     },
     {
       "need": "Token counting",
@@ -3733,12 +4292,13 @@
         "js-tiktoken",
         "gpt-tokenizer",
         "@anthropic-ai/tokenizer",
-        "@dqbd/tiktoken"
+        "@dqbd/tiktoken",
+        "tokenx"
       ],
       "use": ["effect/ai/Tokenizer"],
       "fit": "build",
       "pick": "Tokenizer counts tokens and trims prompts to fit; a provider package or your own encoding implements it.",
-      "search": "tokenizer tokens llm"
+      "search": "keywords:tiktoken"
     },
     {
       "need": "Speech-to-text",
@@ -3754,7 +4314,7 @@
       "use": ["effect/ai/Decision", "effect/ai/DecisionModel"],
       "fit": "native",
       "pick": "Several named classifications, ratings or probabilities answered in one call and checked by Schema.",
-      "search": "structured llm output"
+      "search": "keywords:llm,classification"
     },
     {
       "need": "Vector databases",
@@ -3765,7 +4325,8 @@
         "weaviate-client",
         "@zilliz/milvus2-sdk-node",
         "pgvector",
-        "@lancedb/lancedb"
+        "@lancedb/lancedb",
+        "@aws-sdk/client-s3vectors"
       ],
       "use": ["effect/sql/SqlClient", "@effect/sql-pg"],
       "fit": "build",
@@ -3774,7 +4335,7 @@
     },
     {
       "need": "Embeddings and RAG",
-      "instead": ["llamaindex"],
+      "instead": ["llamaindex", "@convex-dev/rag"],
       "use": ["effect/ai/EmbeddingModel", "effect/sql/SqlClient", "@effect/sql-pg"],
       "fit": "build",
       "pick": "Embed with EmbeddingModel and search with pgvector through SqlClient; the retrieval steps are yours to write.",
@@ -3782,7 +4343,7 @@
     },
     {
       "need": "LLM evals",
-      "instead": ["evalite", "promptfoo", "autoevals", "vitest-evals"],
+      "instead": ["evalite", "promptfoo", "autoevals", "vitest-evals", "@mastra/evals"],
       "use": [],
       "fit": "none",
       "pick": "Write evals as @effect/vitest tests or keep an eval tool.",
@@ -3800,7 +4361,9 @@
         "node-telegram-bot-api",
         "@slack/web-api",
         "@discordjs/core",
-        "whatsapp-web.js"
+        "whatsapp-web.js",
+        "@chat-adapter/slack",
+        "@chat-adapter/telegram"
       ],
       "use": [
         "effect/chat/Chat",
@@ -3830,7 +4393,8 @@
         "minimist",
         "arg",
         "mri",
-        "cmd-ts"
+        "cmd-ts",
+        "type-flag"
       ],
       "use": ["effect/cli/Command", "effect/cli/Flag", "effect/cli/Argument"],
       "fit": "native",
@@ -3855,11 +4419,19 @@
     },
     {
       "need": "Subprocesses",
-      "instead": ["execa", "cross-spawn", "zx", "tinyexec", "nano-spawn"],
+      "instead": [
+        "execa",
+        "cross-spawn",
+        "zx",
+        "tinyexec",
+        "nano-spawn",
+        "teen_process",
+        "exec-sh"
+      ],
       "use": ["effect/process/ChildProcess"],
       "fit": "native",
       "pick": "Output is streamed and the process is killed on interruption.",
-      "search": "child process exec spawn"
+      "search": "keywords:child_process,spawn,exec"
     },
     {
       "need": "Quoting and splitting command lines",
@@ -3867,19 +4439,34 @@
       "use": ["effect/process/CommandLine"],
       "fit": "native",
       "pick": "CommandLine splits and quotes command lines for POSIX shells, PowerShell and Windows programs.",
-      "search": "shell quote parse arguments"
+      "search": "shell quote parse arguments",
+      "unrelated": ["parse-entities"]
     },
     {
       "need": "File system helpers",
-      "instead": ["fs-extra", "del", "rimraf", "mkdirp", "make-dir", "tmp", "tempy", "shelljs"],
+      "instead": [
+        "fs-extra",
+        "del",
+        "rimraf",
+        "mkdirp",
+        "make-dir",
+        "tmp",
+        "tempy",
+        "shelljs",
+        "fs-jetpack",
+        "write-json-file",
+        "move-file",
+        "cpy",
+        "mkdirp-classic"
+      ],
       "use": ["effect/FileSystem", "effect/Path"],
       "fit": "native",
       "pick": "FileSystem copies, removes recursively, makes directories and scoped temporary files; Path joins and resolves paths.",
-      "search": "fs file system utilities"
+      "search": "rimraf mkdirp fs-extra"
     },
     {
       "need": "Finding a file in parent directories",
-      "instead": ["find-up"],
+      "instead": ["find-up", "package-directory"],
       "use": ["effect/FileSystem", "effect/Path"],
       "fit": "build",
       "pick": "Effect has no find-up: walk up with Path.dirname and test each directory with FileSystem.exists.",
@@ -3887,15 +4474,16 @@
     },
     {
       "need": "Finding files by glob",
-      "instead": ["globby", "fast-glob", "glob", "tinyglobby"],
+      "instead": ["globby", "fast-glob", "glob", "tinyglobby", "filehound"],
       "use": ["effect/FileSystem", "effect/PathFilter"],
       "fit": "native",
       "pick": "FileSystem.glob finds the paths a pattern or a PathFilter keeps.",
-      "search": "glob files"
+      "search": "glob files",
+      "unrelated": ["glob-parent", "is-glob"]
     },
     {
       "need": "Matching paths against globs",
-      "instead": ["minimatch", "picomatch", "micromatch"],
+      "instead": ["minimatch", "picomatch", "micromatch", "matcher"],
       "use": ["effect/Glob", "effect/PathFilter"],
       "fit": "native",
       "pick": "Glob matches paths without the file system; PathFilter combines inclusion and exclusion rules.",
@@ -3923,7 +4511,8 @@
       "use": ["effect/persistence/UserDirectories"],
       "fit": "native",
       "pick": "UserDirectories finds where to keep configuration and cache.",
-      "search": "config directories xdg paths"
+      "search": "config directories xdg paths",
+      "unrelated": ["open", "locate-path"]
     },
     {
       "need": "Storing an app's settings on disk",
@@ -3931,19 +4520,19 @@
       "use": ["effect/persistence/KeyValueStore", "effect/persistence/UserDirectories"],
       "fit": "native",
       "pick": "UserDirectories finds the configuration directory and KeyValueStore keeps Schema-typed values in it.",
-      "search": "config store settings"
+      "search": "keywords:config,store,settings"
     },
     {
       "need": "Terminal UI frameworks",
-      "instead": ["ink", "blessed"],
+      "instead": ["ink", "blessed", "@alchemy.run/sigil", "ink-spinner", "ink-text-input"],
       "use": ["effect/Terminal", "@effect/ui-opentui"],
       "fit": "native",
       "pick": "OpenTUI renders Effect UI for interactive screens; Terminal reads keys and the size of the terminal for a screen of your own.",
-      "search": "terminal ui react cli"
+      "search": "ink react cli"
     },
     {
       "need": "Progress bars and spinners",
-      "instead": ["cli-progress", "ora", "nanospinner", "listr2"],
+      "instead": ["cli-progress", "ora", "nanospinner", "listr2", "progress", "yocto-spinner"],
       "use": ["effective-progress"],
       "fit": "native",
       "pick": "effective-progress draws nested bars and spinners while Effect's logs keep printing.",
@@ -3955,15 +4544,16 @@
       "use": [],
       "fit": "none",
       "pick": "Nothing in Effect rewrites lines already printed; keep log-update, or let effective-progress redraw its bars.",
-      "search": "log update terminal"
+      "search": "log update terminal",
+      "unrelated": ["is-unicode-supported"]
     },
     {
       "need": "Boxes and tables",
-      "instead": ["boxen", "cli-table3"],
+      "instead": ["boxen", "cli-table3", "cli-columns", "cliui"],
       "use": ["effect-boxes"],
       "fit": "native",
       "pick": "effect-boxes lays text out in boxes, grids and columns.",
-      "search": "cli table box"
+      "search": "keywords:cli,table"
     },
     {
       "need": "Detecting what a terminal supports",
@@ -3971,11 +4561,12 @@
       "use": ["effect/cli/TerminalCapabilities"],
       "fit": "native",
       "pick": "TerminalCapabilities says whether to color, animate or prompt.",
-      "search": "terminal color support detection"
+      "search": "terminal color support detection",
+      "unrelated": ["jiti", "@img/colour"]
     },
     {
       "need": "Coloring terminal text",
-      "instead": ["chalk", "picocolors", "kleur", "colorette"],
+      "instead": ["chalk", "picocolors", "kleur", "colorette", "gradient-string", "ansi-styles"],
       "use": [],
       "fit": "none",
       "pick": "Keep a color library; ask TerminalCapabilities whether to color.",
@@ -4008,7 +4599,9 @@
         "uvu",
         "ts-jest",
         "@jest/globals",
-        "jasmine-core"
+        "jasmine-core",
+        "intern",
+        "karma"
       ],
       "use": [],
       "fit": "none",
@@ -4029,19 +4622,21 @@
       "use": ["effect/testing/TestClock"],
       "fit": "native",
       "pick": "TestClock.setTime sets the time that DateTime.now and Clock read.",
-      "search": "mock date tests"
+      "search": "keywords:date,mock",
+      "unrelated": ["timezone-mock"]
     },
     {
       "need": "Mocks and stubs",
-      "instead": ["sinon", "testdouble"],
+      "instead": ["sinon", "testdouble", "stubs", "mockt", "typemoq"],
       "use": ["effect/Layer", "effect/testing/TestConsole", "effect/testing/TestTerminal"],
       "fit": "native",
       "pick": "Provide a test Layer instead of mocking a module; TestConsole and TestTerminal record what a program prints.",
-      "search": "mocks stubs spies"
+      "search": "mocks stubs spies",
+      "unrelated": ["fake-xml-http-request"]
     },
     {
       "need": "Mocking HTTP",
-      "instead": ["nock", "msw", "fetch-mock"],
+      "instead": ["nock", "msw", "fetch-mock", "@mswjs/interceptors"],
       "use": ["effect/Layer", "effect/http/HttpClient"],
       "fit": "native",
       "pick": "Provide an HttpClient made with HttpClient.make that answers from the test.",
@@ -4049,7 +4644,7 @@
     },
     {
       "need": "Test data",
-      "instead": ["@faker-js/faker", "fishery"],
+      "instead": ["@faker-js/faker", "fishery", "interface-forge"],
       "use": ["effect/Arbitrary", "effect/testing/TestSchema"],
       "fit": "native",
       "pick": "Arbitrary generates values from a Schema, and TestSchema checks how a schema decodes and encodes them.",
@@ -4073,19 +4668,29 @@
     },
     {
       "need": "Puppeteer and Cypress",
-      "instead": ["puppeteer", "cypress"],
+      "instead": ["puppeteer", "cypress", "navit", "puppeteer-core"],
       "use": [],
       "fit": "none",
       "pick": "Nothing in Effect wraps them; effect-playwright wraps Playwright.",
-      "search": "puppeteer cypress"
+      "search": "puppeteer cypress",
+      "unrelated": ["@puppeteer/browsers"]
     },
     {
       "need": "WebDriver tests",
-      "instead": ["selenium-webdriver", "webdriverio", "testcafe", "nightwatch"],
+      "instead": [
+        "selenium-webdriver",
+        "webdriverio",
+        "testcafe",
+        "nightwatch",
+        "codeceptjs",
+        "wd",
+        "webdriver"
+      ],
       "use": [],
       "fit": "none",
       "pick": "Drive browsers with effect-playwright instead, or wrap the client in a service.",
-      "search": "webdriver selenium"
+      "search": "webdriver selenium",
+      "unrelated": ["firefox-profile", "webdriver-manager", "@percy/selenium-webdriver"]
     },
     {
       "need": "Component tests",
@@ -4104,7 +4709,8 @@
       ],
       "fit": "native",
       "pick": "Only for an Effect UI frontend; elements are found by role and accessible name.",
-      "search": "testing library"
+      "search": "testing library",
+      "unrelated": ["is"]
     },
     {
       "need": "Component stories",
@@ -4112,7 +4718,8 @@
       "use": ["effect/ui/testing/Story", "effect/ui/testing/Scene"],
       "fit": "native",
       "pick": "Only for an Effect UI frontend; stories and scenes are tests that drive a component with messages or through its view.",
-      "search": "storybook"
+      "search": "storybook",
+      "unrelated": ["@storybook/icons"]
     },
     {
       "need": "API tests",
@@ -4120,7 +4727,7 @@
       "use": ["effect/http-api/HttpApiTest", "effect/rpc/RpcTest"],
       "fit": "native",
       "pick": "Handlers are called in memory through the typed client.",
-      "search": "http assertions api testing"
+      "search": "keywords:supertest"
     },
     {
       "need": "Benchmarks",
@@ -4128,15 +4735,30 @@
       "use": [],
       "fit": "none",
       "pick": "Use Vitest's bench.",
-      "search": "benchmark"
+      "search": "benchmark",
+      "unrelated": ["@js-sdsl/ordered-map", "js-sdsl"]
     },
     {
       "need": "Gherkin specifications",
-      "instead": ["@cucumber/cucumber", "jest-cucumber", "playwright-bdd"],
+      "instead": [
+        "@cucumber/cucumber",
+        "jest-cucumber",
+        "playwright-bdd",
+        "quickpickle",
+        "@amiceli/vitest-cucumber",
+        "@badeball/cypress-cucumber-preprocessor"
+      ],
       "use": ["effect-bdd"],
       "fit": "native",
       "pick": "Steps are Effects.",
-      "search": "cucumber gherkin bdd"
+      "search": "cucumber gherkin bdd",
+      "unrelated": [
+        "@cucumber/gherkin",
+        "@cucumber/gherkin-utils",
+        "@cucumber/gherkin-streams",
+        "gherkin-lint",
+        "@opentelemetry/instrumentation-cucumber"
+      ]
     },
     {
       "need": "Sign-in",
@@ -4174,12 +4796,23 @@
         "simple-oauth2",
         "grant",
         "passport-oauth2",
-        "@logto/node"
+        "@logto/node",
+        "oauth4webapi",
+        "oidc-client-ts",
+        "@logto/js",
+        "@logto/client",
+        "@octokit/oauth-methods",
+        "@octokit/oauth-authorization-url",
+        "@octokit/auth-oauth-app",
+        "@octokit/auth-oauth-user",
+        "@azure/msal-node",
+        "@azure/msal-browser"
       ],
       "use": ["@yielded/oauth"],
       "fit": "native",
       "pick": "@yielded/oauth runs the OAuth and OpenID Connect flows in Effect.",
-      "search": "oauth openid connect"
+      "search": "oauth openid connect",
+      "unrelated": ["oidc-provider", "@modelcontextprotocol/core"]
     },
     {
       "need": "Passkeys",
@@ -4211,7 +4844,7 @@
       "use": ["gatehouse-effect", "@qadi/core"],
       "fit": "native",
       "pick": "@qadi/core when decisions must be explained.",
-      "search": "authorization permissions acl"
+      "search": "keywords:rbac,abac"
     },
     {
       "need": "Authorization services",
@@ -4223,7 +4856,7 @@
     },
     {
       "need": "JWT and JOSE",
-      "instead": ["jose", "jsonwebtoken", "jwt-decode", "jsrsasign", "node-jose"],
+      "instead": ["jose", "jsonwebtoken", "jwt-decode", "jsrsasign", "node-jose", "jose-simple"],
       "use": [
         "effect/jose/Jwt",
         "effect/jose/Jws",
@@ -4237,7 +4870,7 @@
     },
     {
       "need": "Password hashing",
-      "instead": ["bcrypt", "bcryptjs", "argon2", "@node-rs/argon2", "scrypt-js"],
+      "instead": ["bcrypt", "bcryptjs", "argon2", "@node-rs/argon2", "scrypt-js", "upash"],
       "use": ["effect/crypto/Password", "effect/crypto/Kdf"],
       "fit": "native",
       "pick": "Password hashes and verifies passwords without native modules; Kdf derives keys.",
@@ -4253,7 +4886,12 @@
         "@noble/curves",
         "node-forge",
         "libsodium-wrappers",
-        "@noble/ed25519"
+        "@noble/ed25519",
+        "hasha",
+        "crypto-hash",
+        "elliptic",
+        "expo-crypto",
+        "@deliberative/crypto"
       ],
       "use": [
         "effect/crypto/Digest",
@@ -4276,7 +4914,8 @@
       "use": ["effect/crypto/SecureRandom", "effect/encoding/Base64Url"],
       "fit": "native",
       "pick": "SecureRandom gives random bytes; encode them with Base64Url or Hex.",
-      "search": "crypto random string"
+      "search": "crypto random string",
+      "unrelated": ["@aws-crypto/supports-web-crypto"]
     },
     {
       "need": "Infrastructure as code",
@@ -4301,12 +4940,15 @@
         "@aws-sdk/client-s3",
         "aws-sdk",
         "@aws-sdk/client-lambda",
-        "@aws-sdk/client-dynamodb"
+        "@aws-sdk/client-dynamodb",
+        "@aws-sdk/client-sso",
+        "@aws-sdk/client-sts"
       ],
       "use": ["@distilled.cloud/aws"],
       "fit": "native",
       "pick": "Every AWS service is an Effect client with typed errors, generated from AWS's Smithy models, without the AWS SDK.",
-      "search": "aws sdk"
+      "search": "aws sdk client",
+      "unrelated": ["@opentelemetry/instrumentation-aws-sdk"]
     },
     {
       "need": "Cloudflare API",
@@ -4322,7 +4964,8 @@
       "use": ["@neon/effect"],
       "fit": "wrapper",
       "pick": "Neon's own bindings: calls of @neon/sdk return Effects and paginated lists return Streams.",
-      "search": "neon"
+      "search": "neon",
+      "unrelated": ["@neon-rs/load"]
     },
     {
       "need": "Neon's older API client",
@@ -4330,11 +4973,12 @@
       "use": [],
       "fit": "none",
       "pick": "Nothing in Effect wraps @neondatabase/api-client; Neon publishes @neon/sdk to replace it, and @neon/effect wraps that.",
-      "search": "neondatabase"
+      "search": "neondatabase",
+      "unrelated": ["@neondatabase/serverless"]
     },
     {
       "need": "Vercel Functions helpers",
-      "instead": ["@vercel/functions"],
+      "instead": ["@vercel/functions", "@vercel/oidc"],
       "use": ["effect-vercel"],
       "fit": "wrapper",
       "pick": "effect-vercel binds waitUntil and the runtime cache of @vercel/functions; call its other helpers directly.",
@@ -4346,7 +4990,8 @@
       "use": [],
       "fit": "none",
       "pick": "Nothing in Effect wraps the Vercel REST API; call it through HttpClient or wrap @vercel/sdk in a service.",
-      "search": "vercel api sdk"
+      "search": "vercel rest api",
+      "unrelated": ["@discordjs/rest"]
     },
     {
       "need": "Netlify Functions helpers",
@@ -4366,7 +5011,13 @@
     },
     {
       "need": "GitHub API",
-      "instead": ["@octokit/rest", "octokit", "@octokit/core", "@octokit/graphql"],
+      "instead": [
+        "@octokit/rest",
+        "octokit",
+        "@octokit/core",
+        "@octokit/graphql",
+        "@octokit/plugin-rest-endpoint-methods"
+      ],
       "use": ["@timmo001/effect-gh"],
       "fit": "native",
       "pick": "effect-gh calls GitHub's REST and GraphQL APIs with typed errors, retries and uploads, without Octokit.",
@@ -4382,7 +5033,7 @@
     },
     {
       "need": "Documentation generators",
-      "instead": ["typedoc", "jsdoc"],
+      "instead": ["typedoc", "jsdoc", "docco", "documentation"],
       "use": ["@effect/docgen"],
       "fit": "native",
       "pick": "Checks the examples in JSDoc as well.",
@@ -4390,7 +5041,7 @@
     },
     {
       "need": "Documentation sites",
-      "instead": ["vitepress", "@docusaurus/core", "@astrojs/starlight"],
+      "instead": ["vitepress", "@docusaurus/core", "@astrojs/starlight", "docsify", "docusaurus"],
       "use": ["stato-docs"],
       "fit": "native",
       "pick": "Stato builds a static site from Markdown with Vite and adds reference pages generated from Schema, HttpApi and RPC definitions, rebuilt on every build. It has no theme or plugin ecosystem like these generators.",
@@ -4402,7 +5053,8 @@
       "use": [],
       "fit": "none",
       "pick": "Keep API Extractor; @effect/docgen writes documentation, not API reports or .d.ts rollups.",
-      "search": "api extractor declaration rollup"
+      "search": "api-extractor",
+      "unrelated": ["@microsoft/api-extractor-model"]
     },
     {
       "need": "Formatting",
@@ -4412,7 +5064,9 @@
         "dprint",
         "prettier-plugin-tailwindcss",
         "prettier-plugin-organize-imports",
-        "@prettier/plugin-xml"
+        "@prettier/plugin-xml",
+        "dprint-node",
+        "typescript-standard"
       ],
       "use": [],
       "fit": "none",
@@ -4432,12 +5086,14 @@
         "oxlint",
         "eslint-config-prettier",
         "eslint-config-airbnb",
-        "eslint-config-next"
+        "eslint-config-next",
+        "typescript-standard"
       ],
       "use": [],
       "fit": "none",
       "pick": "Keep a linter; @effect/tsgo adds Effect diagnostics to the type checker.",
-      "search": "linter"
+      "search": "javascript typescript linter",
+      "unrelated": ["@aws-sdk/core"]
     },
     {
       "need": "Building and bundling",
@@ -4453,12 +5109,16 @@
         "@babel/core",
         "@rspack/core",
         "unbuild",
-        "tsdown"
+        "tsdown",
+        "gulp",
+        "broccoli",
+        "fuse-box",
+        "@rollup/wasm-node"
       ],
       "use": [],
       "fit": "none",
       "pick": "Keep the build tool.",
-      "search": "bundler build tool"
+      "search": "module bundler"
     },
     {
       "need": "Monorepo task runners",
@@ -4470,7 +5130,7 @@
     },
     {
       "need": "Process managers",
-      "instead": ["pm2", "forever"],
+      "instead": ["pm2", "forever", "node-linux", "node-mac"],
       "use": [],
       "fit": "none",
       "pick": "Keep a process manager; NodeRuntime.runMain handles signals and shutdown.",
@@ -4482,7 +5142,8 @@
       "use": [],
       "fit": "none",
       "pick": "Nothing in Effect restarts a process when its files change; keep nodemon or run node --watch.",
-      "search": "restart on file changes"
+      "search": "restart node application when files change",
+      "unrelated": ["@flmngr/flmngr-react"]
     },
     {
       "need": "Running scripts in parallel",
@@ -4500,7 +5161,8 @@
         "@sendgrid/mail",
         "postmark",
         "mailgun.js",
-        "@aws-sdk/client-ses"
+        "@aws-sdk/client-ses",
+        "emailjs"
       ],
       "use": [],
       "fit": "none",
@@ -4509,7 +5171,7 @@
     },
     {
       "need": "Email templates",
-      "instead": ["@react-email/components"],
+      "instead": ["@react-email/components", "email-templates", "mjml", "@react-email/render"],
       "use": [],
       "fit": "none",
       "pick": "Keep React Email for templates; effect/http/Template builds plain HTML from template literals.",
@@ -4553,12 +5215,16 @@
         "flagsmith-nodejs",
         "flags",
         "posthog-node",
-        "@vercel/flags"
+        "@vercel/flags",
+        "launchdarkly-js-client-sdk",
+        "@launchdarkly/js-client-sdk",
+        "launchdarkly-react-client-sdk",
+        "@openfeature/react-sdk"
       ],
       "use": [],
       "fit": "none",
       "pick": "Wrap the client in a service with Effect.tryPromise.",
-      "search": "feature flags"
+      "search": "feature flag toggle client sdk"
     },
     {
       "need": "Translations",
@@ -4570,7 +5236,8 @@
         "react-i18next",
         "vue-i18n",
         "next-intl",
-        "typesafe-i18n"
+        "typesafe-i18n",
+        "babelfish"
       ],
       "use": [],
       "fit": "none",
@@ -4587,7 +5254,7 @@
     },
     {
       "need": "Image processing",
-      "instead": ["sharp", "jimp"],
+      "instead": ["sharp", "jimp", "imagemin", "lwip", "pica", "@silvia-odwyer/photon-node"],
       "use": [],
       "fit": "none",
       "pick": "Wrap the library in a service with Effect.tryPromise.",
@@ -4599,7 +5266,8 @@
       "use": [],
       "fit": "none",
       "pick": "Wrap the library in a service with Effect.tryPromise; for templates see HTML templates.",
-      "search": "canvas server image rendering"
+      "search": "canvas node",
+      "unrelated": ["stackblur-canvas"]
     },
     {
       "need": "PDF documents",
@@ -4619,7 +5287,7 @@
     },
     {
       "need": "Spreadsheets",
-      "instead": ["exceljs", "xlsx"],
+      "instead": ["exceljs", "xlsx", "xlsx-populate"],
       "use": [],
       "fit": "none",
       "pick": "Wrap the library in a service; effect/encoding reads CSV when a spreadsheet can be exported as CSV.",
@@ -4627,7 +5295,7 @@
     },
     {
       "need": "Parsing HTML",
-      "instead": ["cheerio", "parse5", "htmlparser2"],
+      "instead": ["cheerio", "parse5", "htmlparser2", "x-ray", "parse5-parser-stream"],
       "use": [],
       "fit": "none",
       "pick": "Wrap the library in a service.",
@@ -4640,6 +5308,854 @@
       "fit": "none",
       "pick": "Nothing in Effect implements the DOM; keep it where code or tests need one.",
       "search": "dom implementation"
+    },
+    {
+      "need": "Converting between streams and values",
+      "instead": ["get-stream", "into-stream", "stream-to-array", "fast-stream-to-buffer"],
+      "use": ["effect/Stream", "@effect/platform-node"],
+      "fit": "native",
+      "pick": "Stream.fromIterable and fromAsyncIterable make a stream from values, and runCollect or mkString read one back; NodeStream in @effect/platform-node reads a Node.js stream into a string or bytes and turns a Stream into a Readable.",
+      "search": "keywords:stream,buffer,concat",
+      "unrelated": ["nofilter"]
+    },
+    {
+      "need": "SSH connections",
+      "instead": ["ssh2", "adit", "node-ssh"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no SSH client; keep ssh2 and open its connection as a scoped resource.",
+      "search": "ssh client"
+    },
+    {
+      "need": "Accessibility checks",
+      "instead": ["axe-core", "pa11y"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not audit pages for accessibility; keep axe-core and run it in the browser that effect-playwright drives.",
+      "search": "accessibility testing"
+    },
+    {
+      "need": "Clamping numbers",
+      "instead": ["math-clamp", "clamp"],
+      "use": ["effect/Number"],
+      "fit": "native",
+      "pick": "Number.clamp keeps a number between a minimum and a maximum.",
+      "search": "keywords:clamp,math"
+    },
+    {
+      "need": "Checking internet connectivity",
+      "instead": ["is-online", "is-reachable"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no connectivity check; keep the library, or time out an HttpClient request to a host you trust.",
+      "search": "keywords:internet,online"
+    },
+    {
+      "need": "Memory leak tests",
+      "instead": ["leakage", "memlab"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not measure heap growth; keep the library.",
+      "search": "keywords:memory-leak test",
+      "unrelated": ["use-is-mounted-ref"]
+    },
+    {
+      "need": "Exposing a local server to the internet",
+      "instead": ["localtunnel"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not open public tunnels; keep the library.",
+      "search": "expose localhost to the world"
+    },
+    {
+      "need": "Checking npm package names",
+      "instead": ["npm-name"],
+      "use": ["effect/http/HttpClient"],
+      "fit": "build",
+      "pick": "Ask the npm registry for the name with HttpClient; a 404 means it is free. npm-name also applies npm's rule against names that differ only in punctuation.",
+      "search": "keywords:npm,name,available"
+    },
+    {
+      "need": "In-memory PostgreSQL for tests",
+      "instead": ["pg-mem"],
+      "use": ["effect/sql/SqlClient", "@effect/sql-pglite"],
+      "fit": "native",
+      "pick": "@effect/sql-pglite runs a real PostgreSQL compiled to WebAssembly inside the process, so tests run SqlClient against it without a server and without an emulation of PostgreSQL.",
+      "search": "keywords:postgres,memory"
+    },
+    {
+      "need": "Readable error output",
+      "instead": ["pretty-error", "stacktracey"],
+      "use": ["effect/Cause"],
+      "fit": "native",
+      "pick": "Cause.pretty renders every error of a failure with its nested causes and the spans it passed through; it does not color the output or hide frames.",
+      "search": "keywords:pretty,error",
+      "unrelated": ["bunyan-debug-stream"]
+    },
+    {
+      "need": "Desktop automation",
+      "instead": ["robotjs"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not move the mouse or press keys; keep the library.",
+      "search": "robotjs desktop automation",
+      "unrelated": ["appium", "@playwright/mcp", "agent-device"]
+    },
+    {
+      "need": "Steganography",
+      "instead": ["stegcloak", "@vercel/stega"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not hide data inside text; keep the library.",
+      "search": "steganography"
+    },
+    {
+      "need": "Display width of text",
+      "instead": ["string-length", "string-width", "widest-line", "fast-string-width"],
+      "use": ["effect/cli/CliOutput"],
+      "fit": "native",
+      "pick": "CliOutput.displayWidth counts the terminal cells of a string, wide characters and emoji as two and ANSI styling as none; take the maximum over the lines for the widest one.",
+      "search": "keywords:string,width,ansi"
+    },
+    {
+      "need": "Terminal hyperlinks",
+      "instead": ["terminal-link", "hyperlinker", "termi-link", "ink-link"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not write terminal hyperlinks; keep the library.",
+      "search": "keywords:terminal,link",
+      "unrelated": ["supports-hyperlinks"]
+    },
+    {
+      "need": "Injecting network faults through a proxy",
+      "instead": ["toxy"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not proxy traffic to break it; keep the proxy, or fail requests in tests with a test HttpClient layer.",
+      "search": "keywords:proxy,chaos"
+    },
+    {
+      "need": "Expanding short URLs",
+      "instead": ["url-unshort"],
+      "use": ["effect/http/HttpClient"],
+      "fit": "build",
+      "pick": "Turn off automatic redirects and follow each Location header with HttpClient until a host answers without one; url-unshort also knows which hosts shorten links and reads the ones that redirect inside HTML.",
+      "search": "keywords:unshorten"
+    },
+    {
+      "need": "Desktop wallpaper",
+      "instead": ["wallpaper"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not change the desktop; keep the library.",
+      "search": "desktop wallpaper"
+    },
+    {
+      "need": "BitTorrent",
+      "instead": ["webtorrent", "peerflix"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no BitTorrent client; keep the library.",
+      "search": "torrent client"
+    },
+    {
+      "need": "Linear algebra",
+      "instead": ["algebra"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no vectors or matrices; keep a linear algebra library.",
+      "search": "keywords:linear-algebra"
+    },
+    {
+      "need": "Link previews from oEmbed and Open Graph",
+      "instead": ["embedza"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not read oEmbed or Open Graph; keep the library, or fetch the page with HttpClient and parse its meta tags.",
+      "search": "keywords:oembed"
+    },
+    {
+      "need": "Editing video",
+      "instead": ["editly"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not edit video; keep the library, or run ffmpeg through effect/process/ChildProcess.",
+      "search": "keywords:video,editing"
+    },
+    {
+      "need": "Interactive command shells",
+      "instead": ["cliffy"],
+      "use": ["effect/Terminal", "effect/cli/Command"],
+      "fit": "build",
+      "pick": "Read each line with Terminal.readLine and run it through Command.runWith, which parses the words as it parses command-line arguments; splitting the line into words is yours.",
+      "search": "keywords:repl,cli",
+      "unrelated": ["readline-sync", "pretty-repl"]
+    },
+    {
+      "need": "Parsing JavaScript",
+      "instead": ["acorn", "acorn-loose"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no JavaScript parser; keep the library.",
+      "search": "ecmascript parser"
+    },
+    {
+      "need": "Admin panels",
+      "instead": ["adminjs"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect generates no admin interface; keep the library.",
+      "search": "keywords:admin-panel"
+    },
+    {
+      "need": "Bitcoin",
+      "instead": ["bitcoinjs-lib", "bitcore-lib"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no Bitcoin addresses, scripts or transactions; keep the library.",
+      "search": "bitcoin library"
+    },
+    {
+      "need": "Neural networks",
+      "instead": ["brain.js", "@tensorflow/tfjs", "ruv-fann", "ruv-fann-wasm"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect trains and runs no models; keep the library, or call a hosted model with effect/ai.",
+      "search": "neural networks javascript"
+    },
+    {
+      "need": "ASCII art text",
+      "instead": ["cfonts", "figlet"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect draws no large letters; keep the library.",
+      "search": "figlet",
+      "unrelated": ["yargonaut", "@jercle/yargonaut"]
+    },
+    {
+      "need": "Moving the terminal cursor",
+      "instead": ["ansi-escapes", "cli-cursor"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no public module of cursor and screen escape codes; keep the library.",
+      "search": "keywords:ansi,escapes,cursor"
+    },
+    {
+      "need": "Indenting text",
+      "instead": ["indent-string", "strip-indent", "redent", "min-indent", "detect-indent"],
+      "use": [],
+      "fit": "none",
+      "pick": "String.stripMargin only strips up to a | margin; keep the library to indent, dedent or detect indentation.",
+      "search": "indent string",
+      "unrelated": ["json-parse-even-better-errors"]
+    },
+    {
+      "need": "Moving files to the trash",
+      "instead": ["trash", "empty-trash"],
+      "use": [],
+      "fit": "none",
+      "pick": "FileSystem deletes for good and has no trash; keep the library.",
+      "search": "trash",
+      "unrelated": ["xdg-trashdir"]
+    },
+    {
+      "need": "Finding a free port",
+      "instead": ["get-port", "get-port-please"],
+      "use": ["effect/http/HttpServer", "@effect/platform-node"],
+      "fit": "build",
+      "pick": "Listen on port 0 with NodeHttpServer and read the port it got from HttpServer.address; keep the library to hand a port to another process.",
+      "search": "available tcp port"
+    },
+    {
+      "need": "MAC addresses",
+      "instead": ["getmac"],
+      "use": [],
+      "fit": "none",
+      "pick": "IpInterface holds IP addresses only; keep the library or read os.networkInterfaces.",
+      "search": "mac address",
+      "unrelated": ["expo-network"]
+    },
+    {
+      "need": "HTTP proxies",
+      "instead": [
+        "global-agent",
+        "http-proxy-agent",
+        "https-proxy-agent",
+        "proxy-agent",
+        "pac-proxy-agent",
+        "socks-proxy-agent"
+      ],
+      "use": ["@effect/platform-node"],
+      "fit": "build",
+      "pick": "Provide NodeHttpClient's Dispatcher with undici's ProxyAgent or EnvHttpProxyAgent, which reads HTTP_PROXY; PAC files and SOCKS still need the library.",
+      "search": "http proxy agent",
+      "unrelated": ["agent-base"]
+    },
+    {
+      "need": "HTML entities",
+      "instead": ["he", "html-entities", "entities", "ent", "unescape"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect decodes no HTML entities; keep the library. effect/http/Template escapes the values it interpolates.",
+      "search": "html entities"
+    },
+    {
+      "need": "Capturing console output in tests",
+      "instead": ["hook-std"],
+      "use": ["effect/testing/TestConsole", "effect/Stdio"],
+      "fit": "native",
+      "pick": "TestConsole records what Console prints, and Stdio.layerTest gives a test its own stdout and stderr sinks; output written straight to process.stdout is not caught.",
+      "search": "keywords:stdout,capture"
+    },
+    {
+      "need": "Reading image dimensions",
+      "instead": [
+        "image-size",
+        "buffer-image-size",
+        "image-size-next",
+        "@fumari/image-size",
+        "image-dimensions",
+        "probe-image-size"
+      ],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect reads no image headers; keep the library.",
+      "search": "image size dimensions",
+      "unrelated": ["react-cool-dimensions", "@solid-primitives/resize-observer"]
+    },
+    {
+      "need": "Finding the public IP address",
+      "instead": ["public-ip", "ipify"],
+      "use": ["effect/http/HttpClient"],
+      "fit": "build",
+      "pick": "GET an echo service such as api.ipify.org with HttpClient, with retries and a timeout.",
+      "search": "public ip address"
+    },
+    {
+      "need": "Checking whether a website is up",
+      "instead": ["is-up"],
+      "use": ["effect/http/HttpClient"],
+      "fit": "build",
+      "pick": "Send a request with HttpClient under a timeout and read the status, instead of asking a third-party checker.",
+      "search": "keywords:isup"
+    },
+    {
+      "need": "Git repositories",
+      "instead": ["js-git", "nodegit", "isomorphic-git", "simple-git"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no Git implementation; keep the library, or run git with ChildProcess.",
+      "search": "keywords:git,isomorphic"
+    },
+    {
+      "need": "Finding links in text",
+      "instead": ["linkify-it"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect recognises no links in prose; keep the library.",
+      "search": "linkify"
+    },
+    {
+      "need": "Reading JSON files",
+      "instead": ["load-json-file"],
+      "use": ["effect/FileSystem", "effect/Schema"],
+      "fit": "native",
+      "pick": "FileSystem.readFileString reads the file and Schema.fromJsonString parses and decodes it into a typed value.",
+      "search": "read json file",
+      "unrelated": ["read-pkg"]
+    },
+    {
+      "need": "Unicode symbols for the terminal",
+      "instead": ["log-symbols", "figures"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no symbol set with fallbacks; keep the library.",
+      "search": "unicode symbols terminal fallback",
+      "unrelated": ["emoji-regex"]
+    },
+    {
+      "need": "Math expressions and matrices",
+      "instead": ["mathjs", "expr-eval", "expr-eval-fork"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect evaluates no math expressions and has no matrices; keep the library. BigDecimal and Rational cover exact arithmetic.",
+      "search": "math expression parser"
+    },
+    {
+      "need": "Video containers",
+      "instead": ["node-video-lib", "mux.js"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect parses no MP4 or FLV and muxes no HLS; keep the library.",
+      "search": "keywords:mp4,hls"
+    },
+    {
+      "need": "I2C and other hardware buses",
+      "instead": ["spi-device", "onoff", "i2c-bus", "pigpio"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not talk to hardware buses; keep the library.",
+      "search": "i2c"
+    },
+    {
+      "need": "System locale",
+      "instead": ["os-locale"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not read the system locale; keep the library or read Intl.DateTimeFormat().resolvedOptions().locale.",
+      "search": "system locale",
+      "unrelated": ["@isaacs/string-locale-compare", "@internationalized/number"]
+    },
+    {
+      "need": "Text sparklines",
+      "instead": ["sparkly", "sparkline"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect draws no sparklines; keep the library.",
+      "search": "sparkline",
+      "unrelated": ["@univerjs-pro/sheets-sparkline", "@univerjs-pro/sheets-sparkline-ui"]
+    },
+    {
+      "need": "Parsing stack traces",
+      "instead": [
+        "stackman",
+        "stacktrace-parser",
+        "error-stack-parser",
+        "stack-trace",
+        "error-stack-parser-es",
+        "callsites"
+      ],
+      "use": [],
+      "fit": "none",
+      "pick": "Cause prints failures with their spans but parses no stack frames; keep the library.",
+      "search": "stack trace parser",
+      "unrelated": ["capture-stack-trace", "@zkochan/js-yaml"]
+    },
+    {
+      "need": "Terminal size",
+      "instead": ["terminal-size", "window-size"],
+      "use": ["effect/Terminal", "@effect/platform-node"],
+      "fit": "native",
+      "pick": "Terminal.columns and Terminal.rows read the size, and a test replaces the Terminal service.",
+      "search": "terminal size",
+      "unrelated": ["yocto-spinner", "cli-spinners"]
+    },
+    {
+      "need": "Rounding numbers",
+      "instead": ["round-to", "round-precision"],
+      "use": ["effect/Number"],
+      "fit": "native",
+      "pick": "Number.round rounds to a given number of decimal places.",
+      "search": "keywords:round,decimal",
+      "unrelated": ["js-big-decimal", "precision"]
+    },
+    {
+      "need": "Parsing yes/no strings",
+      "instead": ["yn"],
+      "use": ["effect/Config"],
+      "fit": "native",
+      "pick": "Config.boolean accepts true, false, yes, no, on, off, 1 and 0 from any ConfigProvider.",
+      "search": "keywords:yes,no"
+    },
+    {
+      "need": "Website screenshots",
+      "instead": ["pageres"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect takes no screenshots; keep the library, or take them with Playwright through effect-playwright.",
+      "search": "website screenshot"
+    },
+    {
+      "need": "Finding what keeps a process running",
+      "instead": ["why-is-node-running"],
+      "use": ["effect/FiberDiagnostics"],
+      "fit": "native",
+      "pick": "FiberDiagnostics.snapshot lists the live fibers and what each waits on; handles opened outside Effect stay invisible to it.",
+      "search": "why is node running",
+      "unrelated": ["pathe"]
+    },
+    {
+      "need": "Running as root",
+      "instead": ["sudo-block", "root-check", "downgrade-root", "is-root", "is-elevated"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not check or drop root privileges; keep the library.",
+      "search": "keywords:sudo,root"
+    },
+    {
+      "need": "MQTT brokers",
+      "instead": ["aedes"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no MQTT broker; keep Aedes and wrap it in a scoped service.",
+      "search": "mqtt broker"
+    },
+    {
+      "need": "FTP clients",
+      "instead": ["basic-ftp"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no FTP client; wrap basic-ftp in a scoped service with Effect.tryPromise.",
+      "search": "ftp client"
+    },
+    {
+      "need": "Minifying CSS",
+      "instead": ["clean-css", "csso"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not minify stylesheets; keep the minifier in the build.",
+      "search": "css minifier"
+    },
+    {
+      "need": "Truncating text to terminal width",
+      "instead": ["cli-truncate"],
+      "use": [],
+      "fit": "none",
+      "pick": "CliOutput.displayWidth measures the terminal width of text, but Effect has nothing that cuts text to a width; keep the library.",
+      "search": "cli truncate"
+    },
+    {
+      "need": "System clipboard",
+      "instead": ["clipboardy"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no clipboard access; keep the library.",
+      "search": "clipboard copy paste"
+    },
+    {
+      "need": "Calling .NET code",
+      "instead": ["edge-js"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect cannot load .NET code; keep Edge.js.",
+      "search": "edge .net clr",
+      "unrelated": ["react-native-is-edge-to-edge", "@edge-runtime/primitives", "@edge-runtime/vm"]
+    },
+    {
+      "need": "Safe file names",
+      "instead": ["filenamify", "sanitize-filename"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not sanitize file names; keep the library.",
+      "search": "safe filename"
+    },
+    {
+      "need": "Reading standard input",
+      "instead": ["get-stdin"],
+      "use": ["effect/Stdio", "effect/Stream"],
+      "fit": "native",
+      "pick": "Stdio.stdin is a Stream of bytes; Stream.decodeText and Stream.mkString read it as one string.",
+      "search": "get stdin",
+      "unrelated": ["rw", "stdin-discarder"]
+    },
+    {
+      "need": "Phone numbers",
+      "instead": ["google-libphonenumber"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not parse or format phone numbers; keep the library and check its result in a Schema filter.",
+      "search": "phone number"
+    },
+    {
+      "need": "IPFS",
+      "instead": ["helia", "ipfs-unixfs-importer", "ipfs-unixfs", "ipfs-unixfs-exporter"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no IPFS node; keep Helia.",
+      "search": "ipfs"
+    },
+    {
+      "need": "Robotics and hardware boards",
+      "instead": ["johnny-five"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not drive boards; keep Johnny-Five.",
+      "search": "robotics"
+    },
+    {
+      "need": "Detecting file types from bytes",
+      "instead": ["image-type", "file-type", "istextorbinary"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not read magic numbers; keep the library.",
+      "search": "file type detection"
+    },
+    {
+      "need": "String distance",
+      "instead": ["leven", "fast-levenshtein"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no edit distance; keep the library.",
+      "search": "levenshtein"
+    },
+    {
+      "need": "Load testing",
+      "instead": ["loadtest", "artillery", "@gatling.io/core"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not generate load; keep the tool.",
+      "search": "load testing"
+    },
+    {
+      "need": "JSON file databases",
+      "instead": ["lowdb", "nedb"],
+      "use": ["effect/FileSystem", "effect/Schema", "effect/SynchronizedRef"],
+      "fit": "build",
+      "pick": "Hold the data in a SynchronizedRef and write it back with FileSystem through Schema.fromJsonString; nothing queries it for you.",
+      "search": "json file database",
+      "unrelated": ["mime-db"]
+    },
+    {
+      "need": "Seeding MongoDB",
+      "instead": ["mongo-seeding"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no MongoDB seeder; keep the library.",
+      "search": "keywords:mongodb,seed"
+    },
+    {
+      "need": "Natural language processing",
+      "instead": ["natural"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no tokenizers, stemmers or classifiers for text; keep the library, or ask a model through LanguageModel.",
+      "search": "natural language processing"
+    },
+    {
+      "need": "TCP sockets",
+      "instead": ["netcat"],
+      "use": ["effect/socket/Socket", "effect/socket/SocketServer", "@effect/platform-node"],
+      "fit": "native",
+      "pick": "NodeSocket.makeNet connects a Socket and NodeSocketServer.make listens; both read and write through scoped Effects.",
+      "search": "tcp client"
+    },
+    {
+      "need": "Windows services",
+      "instead": ["node-windows"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not install Windows services; keep the library.",
+      "search": "windows service"
+    },
+    {
+      "need": "Normalizing URLs",
+      "instead": ["normalize-url", "humanize-url"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not normalize URLs; keep the library.",
+      "search": "normalize url",
+      "unrelated": ["micromark-util-normalize-identifier", "normalize-path"]
+    },
+    {
+      "need": "Opening files and URLs in the default app",
+      "instead": ["open"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no opener; keep the library.",
+      "search": "open url browser default app"
+    },
+    {
+      "need": "Parsing JSON with helpful errors",
+      "instead": ["parse-json"],
+      "use": ["effect/Schema"],
+      "fit": "native",
+      "pick": "Schema.fromJsonString parses and decodes in one step and reports where the value is wrong; it prints no code frame of the text.",
+      "search": "parse json error"
+    },
+    {
+      "need": "Promisifying callbacks",
+      "instead": ["pify"],
+      "use": ["effect/Effect"],
+      "fit": "native",
+      "pick": "Effect.callback turns a callback-style call into an Effect, with an AbortSignal for interruption.",
+      "search": "promisify callback"
+    },
+    {
+      "need": "Assertions",
+      "instead": [
+        "power-assert",
+        "chai",
+        "expect-webdriverio",
+        "typed-assert",
+        "bare-assert",
+        "match-json",
+        "chai-dom"
+      ],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no assertion library; keep one, or the assertions of the test runner.",
+      "search": "assertion library"
+    },
+    {
+      "need": "Calling C libraries",
+      "instead": ["ref", "koffi"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no foreign function interface; keep the library.",
+      "search": "foreign function interface"
+    },
+    {
+      "need": "Slugs",
+      "instead": ["speakingurl", "slugify"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not transliterate text; keep the library.",
+      "search": "slugify"
+    },
+    {
+      "need": "Removing a byte order mark",
+      "instead": ["strip-bom"],
+      "use": ["effect/String"],
+      "fit": "native",
+      "pick": "String.startsWith and String.slice drop a leading \\uFEFF; TextDecoder drops it from bytes by default.",
+      "search": "byte order mark"
+    },
+    {
+      "need": "Splicing strings",
+      "instead": ["splice-string", "ranges-apply"],
+      "use": ["effect/String"],
+      "fit": "native",
+      "pick": "String.slice and String.concat remove or replace part of a string.",
+      "search": "keywords:splice,string",
+      "unrelated": ["ranges-push", "chunk-text"]
+    },
+    {
+      "need": "Images in the terminal",
+      "instead": ["terminal-image"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not render images; keep the library.",
+      "search": "terminal image"
+    },
+    {
+      "need": "Homoglyphs",
+      "instead": ["unhomoglyph"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no homoglyph table; keep the library.",
+      "search": "homoglyph"
+    },
+    {
+      "need": "JSON-RPC with Content-Length framing",
+      "instead": ["vscode-jsonrpc"],
+      "use": [],
+      "fit": "none",
+      "pick": "RpcSerialization frames JSON-RPC messages as JSON or NDJSON, not with the Content-Length headers of the Language Server Protocol, so keep vscode-jsonrpc for language servers and their clients.",
+      "search": "json-rpc language server protocol"
+    },
+    {
+      "need": "GitHub App authentication",
+      "instead": ["@octokit/auth-app", "universal-github-app-jwt"],
+      "use": ["effect/jose/Jwt", "effect/http/HttpClient", "@timmo001/effect-gh"],
+      "fit": "build",
+      "pick": "Sign the app's RS256 JWT with Jwt, trade it for an installation token through HttpClient, and give that token to effect-gh, which takes a token but does not mint one.",
+      "search": "github app authentication",
+      "unrelated": ["@octokit/auth-oauth-device"]
+    },
+    {
+      "need": "Detecting Unicode support in a terminal",
+      "instead": ["is-unicode-supported", "has-unicode"],
+      "use": [],
+      "fit": "none",
+      "pick": "TerminalCapabilities says whether to color, animate or prompt but not whether the terminal prints Unicode; keep is-unicode-supported.",
+      "search": "terminal supports unicode",
+      "unrelated": ["supports-hyperlinks"]
+    },
+    {
+      "need": "Converting object keys to another case",
+      "instead": ["camelcase-keys", "decamelize-keys", "snakecase-keys", "xcase"],
+      "use": ["effect/Record", "effect/String"],
+      "fit": "build",
+      "pick": "Record.mapKeys with a String case function such as snakeToCamel renames the keys of one object; nested objects and arrays need a recursive walk.",
+      "search": "keywords:camelcase,keys"
+    },
+    {
+      "need": "Sorted maps",
+      "instead": ["sorted-btree", "@js-sdsl/ordered-map"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no sorted map or B-tree; keep the library.",
+      "search": "sorted map"
+    },
+    {
+      "need": "JSON that keeps circular references",
+      "instead": ["flatted", "circular-json-es6"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no JSON encoding that restores circular references, and Formatter.formatJson drops them; keep flatted when the parsed value must get its cycles back.",
+      "search": "circular json"
+    },
+    {
+      "need": "Detecting prompt injection",
+      "instead": ["@andersmyrmel/vard"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no prompt-injection detector; keep the library and run it on user input before it reaches LanguageModel.",
+      "search": "prompt injection"
+    },
+    {
+      "need": "Colors",
+      "instead": ["color-core", "pigment-ts", "@ctrl/tinycolor", "color2k"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no color type or color-space conversion; keep the library.",
+      "search": "color manipulation"
+    },
+    {
+      "need": "Game engines",
+      "instead": ["excalibur"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no game loop, renderer or physics; keep the engine.",
+      "search": "game engine"
+    },
+    {
+      "need": "Charts",
+      "instead": ["plottable", "nvd3", "@antv/g2plot", "victory-native"],
+      "use": [],
+      "fit": "none",
+      "pick": "effect/ui has no chart components; keep the charting library.",
+      "search": "charting library"
+    },
+    {
+      "need": "Scanning files for malware",
+      "instead": ["pompelmi"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no virus scanner; keep the ClamAV client.",
+      "search": "clamav"
+    },
+    {
+      "need": "Truncating text",
+      "instead": ["text-smart-trimmer", "truncate", "nano-string-utils"],
+      "use": [],
+      "fit": "none",
+      "pick": "effect/String has no word-aware truncation; keep the library.",
+      "search": "truncate text"
+    },
+    {
+      "need": "Input masks",
+      "instead": ["simple-mask-money", "imask", "react-imask", "maska", "inputmask-core"],
+      "use": [],
+      "fit": "none",
+      "pick": "effect/ui has no input masks; keep the library.",
+      "search": "input mask"
+    },
+    {
+      "need": "DOM manipulation",
+      "instead": ["indom", "d3-selection", "dom7", "@material/dom"],
+      "use": [],
+      "fit": "none",
+      "pick": "effect/ui renders only the views it owns; keep the library to change DOM that something else renders.",
+      "search": "dom manipulation"
+    },
+    {
+      "need": "Filter query languages",
+      "instead": ["filterql"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no query language for filtering data; keep the library.",
+      "search": "keywords:query-language,filter"
     }
   ],
   "capabilities": [
@@ -4790,5 +6306,260 @@
       "summary": "A Durable Streams protocol server written once in Effect 4 and hosted on Node.js or Cloudflare Durable Objects by swapping Layers."
     }
   ],
-  "declined": {}
+  "declined": {
+    "0x": "A command-line profiler that draws flame graphs, not a library a program calls.",
+    "@assistant-ui/store": "A dependency of assistant-ui's runtime that programs never call themselves; they use @assistant-ui/react.",
+    "@assistant-ui/tap": "A dependency of assistant-ui's runtime that programs never call themselves; they use @assistant-ui/react.",
+    "@aws-sdk/core": "An internal package of the AWS SDK for JavaScript that programs never call themselves.",
+    "@aws-sdk/dynamodb-codec": "An internal package of the AWS SDK for JavaScript that programs never call themselves.",
+    "@aws-sdk/endpoint-cache": "An internal package of the AWS SDK for JavaScript that programs never call themselves.",
+    "@aws-sdk/middleware-eventstream": "An internal package of the AWS SDK for JavaScript that programs never call themselves.",
+    "@aws-sdk/middleware-logger": "An internal package of the AWS SDK for JavaScript that programs never call themselves.",
+    "@aws-sdk/middleware-recursion-detection": "An internal package of the AWS SDK for JavaScript that programs never call themselves.",
+    "@aws-sdk/middleware-sdk-sqs": "A dependency of @aws-sdk/client-sqs that programs never call themselves.",
+    "@aws-sdk/nested-clients": "An internal package of the AWS SDK for JavaScript that programs never call themselves.",
+    "@aws-sdk/signature-v4-multi-region": "An internal package of the AWS SDK for JavaScript that programs never call themselves.",
+    "@aws-sdk/types": "A type declarations package shared by the AWS SDK clients.",
+    "@aws-sdk/xml-builder": "An internal package of the AWS SDK for JavaScript that programs never call themselves.",
+    "@azure/core-sse": "A dependency of the Azure SDK for JavaScript that programs never call themselves.",
+    "@azure/msal-common": "A dependency of @azure/msal-node and @azure/msal-browser that programs never call themselves.",
+    "@babel/plugin-syntax-bigint": "A Babel plugin that the compiler loads, not code a program calls.",
+    "@babel/plugin-syntax-logical-assignment-operators": "A Babel plugin that the compiler loads, not code a program calls.",
+    "@babel/plugin-transform-logical-assignment-operators": "A Babel plugin that the compiler loads, not code a program calls.",
+    "@babel/plugin-transform-regenerator": "A Babel plugin that the compiler loads, not code a program calls.",
+    "@bugsnag/cuid": "A copy of cuid that Bugsnag's packages call; programs call cuid itself.",
+    "@clerk/shared": "Internal utilities of the Clerk SDKs that programs never call themselves.",
+    "@cloudflare/unenv-preset": "A dependency of wrangler and the Cloudflare Vite plugin that programs never call themselves.",
+    "@cloudflare/workers-utils": "An internal package of Cloudflare's workers-sdk that its README says is not for external use.",
+    "@corvu/utils": "A dependency of the corvu UI primitives that programs never call themselves.",
+    "@crustjs/effect": "Repeats what effect/cli already does for commands, flags and arguments.",
+    "@deepseek-ai/dsh-jobs": "A part of the DeepSeek Harness that only that harness calls.",
+    "@deepseek-ai/dsh-jobs-local": "A part of the DeepSeek Harness that only that harness calls.",
+    "@doeixd/discern": "Targets only an Effect 4 pre-release: it imports effect/unstable modules, which no stable release exports.",
+    "@emotion/babel-plugin": "A Babel plugin that the compiler loads, not code a program calls.",
+    "@emotion/memoize": "An internal utility of Emotion that programs never call themselves.",
+    "@expo/bunyan": "A fork of bunyan that the Expo command-line tools depend on, which programs never call themselves.",
+    "@fgaudo/effect-tea": "Repeats foldkit, the Elm Architecture on Effect that the list already has.",
+    "@firebase/auth-interop-types": "A type declarations package used inside the Firebase SDK.",
+    "@formatjs/fast-memoize": "A dependency of the FormatJS packages that programs never call themselves.",
+    "@gatling.io/cli": "A command-line application, not a library.",
+    "@gatling.io/jvm-types": "A type declarations package.",
+    "@hookform/devtools": "A development panel that shows react-hook-form state while building, not code a program calls.",
+    "@hypen-space/gloop-effect": "Targets Effect 3, not Effect 4.",
+    "@ioredis/commands": "A dependency of ioredis listing Redis command names that programs never call themselves.",
+    "@isaacs/cliui": "A fork of cliui that jackspeak calls; programs call cliui itself.",
+    "@jest/fake-timers": "A dependency of Jest that programs never call themselves; they call jest.useFakeTimers.",
+    "@jonbeckman/cf-container-orchestrator": "Targets Effect 3, not Effect 4.",
+    "@keyv/serialize": "A dependency of keyv that programs never call themselves.",
+    "@kitlangton/rune": "Targets only an Effect 4 pre-release: it imports effect/unstable modules, which no stable release exports.",
+    "@koromix/koffi-darwin-arm64": "A platform binary of koffi.",
+    "@koromix/koffi-linux-arm64": "A platform binary of koffi.",
+    "@koromix/koffi-linux-x64": "A platform binary of koffi.",
+    "@koromix/koffi-win32-arm64": "A platform binary of koffi.",
+    "@koromix/koffi-win32-x64": "A platform binary of koffi.",
+    "@langfuse/core": "A dependency of the Langfuse packages that programs never call themselves.",
+    "@launchdarkly/js-client-sdk-common": "A dependency of the LaunchDarkly SDKs that programs never call themselves.",
+    "@launchdarkly/js-sdk-common": "A dependency of the LaunchDarkly SDKs that programs never call themselves.",
+    "@launchdarkly/js-server-sdk-common": "A dependency of the LaunchDarkly SDKs that programs never call themselves.",
+    "@mistlog/typetype": "A language and compiler that generates type declarations, not code a program calls.",
+    "@mixmark-io/domino": "A fork of domino that turndown depends on, which programs never call themselves.",
+    "@mpsuesser/oxlint-plugin-effect": "Deprecated on npm.",
+    "@netlify/serverless-functions-api": "The runtime that Netlify bundles into deployed functions, which programs never call themselves.",
+    "@nodenv/nodenv": "A command-line application that manages Node.js versions, not a library.",
+    "@nunofyobiz/effect-extras": "Repeats what effect/Array, effect/Option, effect/Record and effect/Struct already do.",
+    "@octokit/auth-token": "A dependency of @octokit/core that programs never call themselves.",
+    "@octokit/endpoint": "A dependency of @octokit/request that programs never call themselves.",
+    "@octokit/types": "A type declarations package.",
+    "@oozcitak/dom": "A dependency of xmlbuilder2 that programs never call themselves.",
+    "@openfeature/core": "A dependency of the OpenFeature SDKs that programs never call themselves.",
+    "@opentelemetry/otlp-transformer": "A dependency of the OpenTelemetry OTLP exporters that programs never call themselves.",
+    "@opentelemetry/redis-common": "An internal package of the OpenTelemetry Redis instrumentations that programs never call themselves.",
+    "@orpc/shared": "A dependency of the oRPC packages that programs never call themselves.",
+    "@orpc/standard-server": "A dependency of the oRPC packages that programs never call themselves.",
+    "@orpc/standard-server-aws-lambda": "A dependency of the oRPC packages that programs never call themselves.",
+    "@orpc/standard-server-fastify": "A dependency of the oRPC packages that programs never call themselves.",
+    "@orpc/standard-server-fetch": "A dependency of the oRPC packages that programs never call themselves.",
+    "@orpc/standard-server-node": "A dependency of the oRPC packages that programs never call themselves.",
+    "@orpc/standard-server-peer": "A dependency of the oRPC packages that programs never call themselves.",
+    "@prisma/orm-family-sql": "A dependency of Prisma that programs never call themselves.",
+    "@protobuf-ts/protoc": "A command-line installer of the protoc compiler, not a library.",
+    "@protobufjs/base64": "A dependency of protobufjs that programs never call themselves.",
+    "@protobufjs/eventemitter": "A dependency of protobufjs that programs never call themselves.",
+    "@react-native/virtualized-lists": "A dependency of react-native that programs reach through react-native rather than call themselves.",
+    "@restatedev/restate-sdk-core": "A dependency of the Restate SDK packages that programs never call themselves.",
+    "@rocicorp/zero-sqlite3": "A dependency of @rocicorp/zero that programs never call themselves.",
+    "@smithy/util-base64": "A dependency of the AWS SDK for JavaScript that programs never call themselves.",
+    "@smithy/util-utf8": "A dependency of the AWS SDK for JavaScript that programs never call themselves.",
+    "@solana/nominal-types": "A dependency of @solana/kit that programs never call themselves.",
+    "@sproott/effect-atom-svelte": "Repeats effect-atom-svelte, which already binds atoms to Svelte 5.",
+    "@sshkeda/check": "A command-line application, not a library.",
+    "@storybook/test-runner": "A command-line application, not a library.",
+    "@supabase/auth-js": "A dependency of @supabase/supabase-js that programs call through it rather than themselves.",
+    "@supabase/functions-js": "A dependency of @supabase/supabase-js that programs call through it rather than themselves.",
+    "@supabase/storage-js": "A dependency of @supabase/supabase-js that programs call through it rather than themselves.",
+    "@tailwindcss/cli": "A command-line application, not a library.",
+    "@tailwindcss/node": "A dependency of the Tailwind CSS packages that programs never call themselves.",
+    "@tanstack/openai-base": "A dependency of the TanStack AI provider adapters that programs never call themselves.",
+    "@tanstack/react-start-client": "A dependency of TanStack Start that programs never call themselves.",
+    "@tanstack/react-start-server": "A dependency of TanStack Start that programs never call themselves.",
+    "@tanstack/start-client-core": "A dependency of TanStack Start that programs never call themselves.",
+    "@tanstack/start-plugin-core": "A dependency of TanStack Start that programs never call themselves.",
+    "@tanstack/start-server-core": "A dependency of TanStack Start that programs never call themselves.",
+    "@tanstack/start-storage-context": "A dependency of TanStack Start that programs never call themselves.",
+    "@teambit/bit": "A command-line application, not a library.",
+    "@ts-jison/lexer": "A run-time dependency of parsers that @ts-jison/parser-generator writes, which programs never call themselves.",
+    "@typescript-eslint/type-utils": "Helpers for writing typescript-eslint rules, which only ESLint plugins call.",
+    "@vitest/runner": "A dependency of Vitest that programs never call themselves.",
+    "abstruse": "A continuous integration server application, not a library.",
+    "ai-task-runner-effect": "Targets Effect 3, not Effect 4.",
+    "alm": "A desktop IDE application, not a library.",
+    "apostrophe": "A content management system application, not a library a program calls.",
+    "art-of-node": "A Node.js tutorial, not a library.",
+    "atmo": "A command-line application for prototyping servers, not a library.",
+    "atom-typescript": "A package for the Atom editor, not code a program calls.",
+    "auto-install": "A command-line application, not a library.",
+    "bitcore": "A Bitcoin node service bundle that is run, not a library a program calls.",
+    "browser-run": "A command-line tool that pipes a bundle into a browser to run tests, not code a program calls.",
+    "builtin-status-codes": "A dependency of stream-http that programs never call themselves.",
+    "carbon-now-cli": "A command-line application, not a library.",
+    "cash-cli": "A command-line application, not a library.",
+    "casl": "Deprecated on npm.",
+    "cat-ascii-faces": "A novelty that returns ASCII-art cat faces, which no program needs replaced.",
+    "cat-names": "A fixed list of names, data rather than code a program replaces.",
+    "claude-code-effect": "Targets Effect 3, not Effect 4.",
+    "clipboard-cli": "A command-line application, not a library.",
+    "coc.nvim": "A Vim and Neovim plugin, not code a program calls.",
+    "cool-ascii-faces": "A novelty that returns ASCII-art faces, which no program needs replaced.",
+    "cost-of-modules": "A command-line application, not a library.",
+    "cows": "A novelty collection of ASCII art that no program depends on for a job.",
+    "cross-env": "A command-line tool for package.json scripts, not code a program calls.",
+    "cross-platform-node-guide": "A guide published as a package, not code.",
+    "crosshatch": "Targets only an Effect 4 pre-release: it imports effect/unstable modules, which no stable release exports.",
+    "ctrace": "A command-line application, not a library.",
+    "david": "A command-line application, not a library.",
+    "diff2html-cli": "A command-line application, not a library.",
+    "discharge": "Deprecated on npm.",
+    "docpad": "A static site generator application, not a library a program calls.",
+    "dog-names": "A fixed list of names, data rather than code a program replaces.",
+    "effect-cdp": "Targets only an Effect 4 pre-release: it imports effect/unstable modules, which no stable release exports.",
+    "effect-domain": "Targets only an Effect 4 pre-release: it imports effect/unstable modules, which no stable release exports.",
+    "effect-genserver": "Targets only an Effect 4 pre-release: it imports effect/unstable modules, which no stable release exports.",
+    "effect-graphql": "Targets only an Effect 4 pre-release: it imports effect/unstable modules, which no stable release exports.",
+    "effect-lsc": "Targets only an Effect 4 pre-release: it imports effect/unstable modules, which no stable release exports.",
+    "effect-platform-cloudflare": "Repeats @effect/platform-cloudflare, which already serves an HttpRouter from a Worker.",
+    "effect-schema-geojson": "Targets Effect 3, not Effect 4.",
+    "effect-tanstack-start": "Targets Effect 3, not Effect 4.",
+    "effect-ts-react-stable-hooks": "Targets Effect 3, not Effect 4.",
+    "effect-view-server": "Targets only an Effect 4 pre-release: it imports effect/unstable modules, which no stable release exports.",
+    "effectful-cloudflare": "Repeats @effect/platform-cloudflare and effect-cf, which already wrap the Cloudflare Workers bindings.",
+    "eftar": "Repeats what effect/encoding/Tar already does.",
+    "embla-carousel-reactive-utils": "A dependency of Embla Carousel that programs never call themselves.",
+    "envsec": "A command-line application, not a library.",
+    "eslint-import-resolver-typescript": "An ESLint plugin.",
+    "eslint-plugin-testing-library": "An ESLint plugin, not code a program calls.",
+    "feathers": "Deprecated on npm.",
+    "fkill-cli": "A command-line application, not a library.",
+    "foldkit-plus": "A bundle that re-exports the foldkit-* packages and adds setup commands, with no API of its own.",
+    "forkyard": "An application that runs development stacks, not a library.",
+    "fs-write-stream-atomic": "Deprecated on npm.",
+    "generator-nm": "Deprecated on npm.",
+    "getmytypes": "A command-line application, not a library.",
+    "gh-home": "A command-line application, not a library.",
+    "ghost": "A publishing platform application, not a library.",
+    "graphweaver": "A command-line application, not a library.",
+    "grunt-browserify": "A Grunt plugin that the task runner loads, not code a program calls.",
+    "grunt-contrib-uglify": "A Grunt plugin that the task runner loads, not code a program calls.",
+    "grunt-ts": "A Grunt plugin that the task runner loads, not code a program calls.",
+    "gtop": "A command-line application, not a library.",
+    "hapi": "Deprecated on npm.",
+    "hexo": "A blog generator run from its command line, not a library a program calls.",
+    "http-server": "A command-line application, not a library.",
+    "husky": "A Git hooks installer run as a development tool, not code a program calls.",
+    "jscpd": "A command-line application, not a library.",
+    "json-strictify": "Deprecated on npm.",
+    "jsonstream": "Deprecated on npm.",
+    "keystone": "Deprecated on npm.",
+    "kintone-effect-schema": "Targets Effect 3, not Effect 4.",
+    "ky-universal": "Deprecated on npm.",
+    "lad": "A command-line application that generates projects, not a library.",
+    "launchdarkly-js-sdk-common": "A dependency of the LaunchDarkly SDKs that programs never call themselves.",
+    "levelup": "Deprecated on npm.",
+    "license-checker": "A command-line tool that audits dependency licenses, not code a program calls.",
+    "live-server": "A command-line application, not a library.",
+    "llnode": "An lldb debugger plugin, not a library.",
+    "mastra": "A command-line application, not a library.",
+    "materio-mui-react-nextjs-admin-template-free": "An application template, not a library.",
+    "microts": "A command-line application, not a library.",
+    "mobicon-cli": "A command-line application, not a library.",
+    "mobisplash-cli": "A command-line application, not a library.",
+    "module-best-practices": "A guide published as a package, not code.",
+    "mokia": "A command-line application, not a library.",
+    "multimath": "A dependency of pica that programs never call themselves.",
+    "mutant-cafe": "A command-line application, not a library.",
+    "n": "A command-line application that manages Node.js versions, not a library.",
+    "n8n": "A self-hosted application, not a library.",
+    "nave": "A command-line Node.js version manager, not a library.",
+    "nd.ts": "A command-line application, not a library.",
+    "nerds": "A novelty trivia data set that no program depends on for a job.",
+    "nestia": "A command-line application, not a library.",
+    "nocodb": "A self-hosted application, not a library.",
+    "node-pre-gyp": "Deprecated on npm.",
+    "nodebestpractices": "A guide to Node.js practices, not a library.",
+    "normit": "A command-line application, not a library.",
+    "np": "A command-line application for publishing to npm, not a library.",
+    "npm-home": "A command-line application, not a library.",
+    "nuxt.js": "A placeholder package with no code.",
+    "nve": "A command-line application, not a library.",
+    "nyc": "A command-line test coverage tool, not code a program calls.",
+    "oclif": "A command-line application that scaffolds and packs CLIs, not a library.",
+    "patch-package": "A command-line tool that patches installed dependencies, not code a program calls.",
+    "peercast": "A command-line application, not a library.",
+    "peerwiki": "A command-line application, not a library.",
+    "pg-cloudflare": "A dependency of pg that programs never call themselves.",
+    "pg-protocol": "A dependency of pg that programs never call themselves.",
+    "pkg": "A command-line application that packages a project into an executable, not a library.",
+    "prelude.ts": "Deprecated on npm.",
+    "prisma-markdown": "A Prisma generator that the Prisma CLI loads, not code a program calls.",
+    "proggy": "A dependency of the npm command-line tool that programs never call themselves.",
+    "pulumi": "A command-line application, not a library.",
+    "qjobs": "A dependency of Karma that programs never call themselves.",
+    "react-server-example-tsx": "An application template, not a library.",
+    "rev-dep": "A command-line application, not a library.",
+    "sandbox": "A command-line application, not a library.",
+    "schemats": "A command-line application, not a library.",
+    "sheetjs": "A placeholder package with no code.",
+    "smoke": "A command-line application, not a library.",
+    "socketcluster": "A command-line tool that scaffolds SocketCluster apps, not a library.",
+    "speed-test": "A command-line application, not a library.",
+    "sqlx-ts": "A command-line application, not a library.",
+    "statsd": "A metrics server daemon that is run, not a library a program calls.",
+    "strapi": "Deprecated on npm.",
+    "superb": "A novelty that returns random flattering adjectives, which no program needs replaced.",
+    "superheroes": "A fixed list of names, data rather than code a program replaces.",
+    "supervillains": "A novelty list of names that no program depends on for a job.",
+    "sveltekit-effect": "Repeats svelte-effect-runtime, which already runs Effects in SvelteKit.",
+    "sveltekit-effect-runtime": "Repeats svelte-effect-runtime, which already runs Effects in SvelteKit.",
+    "svg-term-cli": "A command-line application, not a library.",
+    "tambo": "A command-line application, not a library.",
+    "taskbook": "A command-line application, not a library.",
+    "tea-effect": "Repeats foldkit, the Elm Architecture on Effect that the list already has.",
+    "testen": "A command-line application, not a library.",
+    "tmpin": "A command-line application, not a library.",
+    "trevor": "A command-line application, not a library.",
+    "ts-node": "A runner that executes TypeScript source, not code a program calls.",
+    "turf": "Deprecated on npm.",
+    "typed-install": "A command-line application, not a library.",
+    "typescript": "The TypeScript compiler, which every TypeScript program is built with.",
+    "typescript-express-starter": "A project generator, a command-line application, not a library.",
+    "typescript-starter": "A project generator, a command-line application, not a library.",
+    "typesync": "A command-line application, not a library.",
+    "vega-dataflow": "A dependency of Vega that programs never call themselves.",
+    "vite-plugin-effect": "Targets only an Effect 4 pre-release: it imports effect/unstable modules, which no stable release exports.",
+    "vtop": "A command-line application, not a library.",
+    "webcat": "A command-line application, not a library.",
+    "websocket-driver": "A dependency of faye-websocket that programs never call themselves.",
+    "websocket-extensions": "A dependency of websocket-driver that programs never call themselves.",
+    "you-dont-know-node": "Slides of a talk published on npm, not a library.",
+    "zwitterion": "A development server, a command-line application, not a library."
+  }
 }
