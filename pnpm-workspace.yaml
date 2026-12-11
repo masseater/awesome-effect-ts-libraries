@@ -17,6 +17,7 @@ catalog:
   "@r_masseater/msch": 0.167.2
   "@r_masseater/node-repo": 0.8.0
   "@types/node": 26.6.11
+  mdast-util-from-markdown: 2.1.0
   vite: npm:@voidzero-dev/vite-plus-core@8.4.0
   oxlint-tsgolint: 7.0.2009
 catalogs:

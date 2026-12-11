@@ -28,6 +28,7 @@ const catalog: Catalog = {
       use: ["effect/http/HttpClient"],
       fit: "native",
       pick: "Use it.",
+      search: "http client",
     },
   ],
   capabilities: [
@@ -39,6 +40,7 @@ const catalog: Catalog = {
     },
   ],
   showcase: [],
+  declined: {},
 };
 
 describe("catalogProblems", () => {
@@ -50,7 +52,14 @@ describe("catalogProblems", () => {
     const broken: Catalog = {
       ...catalog,
       replacements: [
-        { need: "Clients", instead: ["got"], use: ["effect/http/Missing"], fit: "none", pick: "" },
+        {
+          need: "Clients",
+          instead: ["got"],
+          use: ["effect/http/Missing"],
+          fit: "none",
+          pick: "",
+          search: "http client",
+        },
       ],
     };
 
@@ -98,6 +107,7 @@ describe("catalogProblems on capabilities and order", () => {
           use: ["@effect/vitest", "effect/http/HttpClient"],
           fit: "wrapper",
           pick: "",
+          search: "http client",
         },
       ],
     };
@@ -120,6 +130,30 @@ describe("catalogProblems on replacement names", () => {
 
     expect(catalogProblems(broken)).toStrictEqual([
       'more than one replacement is called "HTTP clients"',
+    ]);
+  });
+});
+
+describe("catalogProblems on npm searches and declined libraries", () => {
+  it("reports a replacement without a search and a declined library that the list names", () => {
+    const broken: Catalog = {
+      ...catalog,
+      replacements: [
+        {
+          need: "HTTP clients",
+          instead: ["axios"],
+          use: ["effect/http/HttpClient"],
+          fit: "native",
+          pick: "Use it.",
+          search: " ",
+        },
+      ],
+      declined: { axios: "Not a library." },
+    };
+
+    expect(catalogProblems(broken)).toStrictEqual([
+      "axios is declined but the list names it",
+      '"HTTP clients" must give the npm search for its need',
     ]);
   });
 });

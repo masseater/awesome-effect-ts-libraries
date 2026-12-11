@@ -126,6 +126,7 @@ export const dependenciesIn =
       onSome: (found) => found.dependencies,
     });
 
+/** @stability unstable */
 export const fetchPackages = Effect.fn("fetchPackages")(function* fetching(
   names: readonly string[],
   concurrency: number,

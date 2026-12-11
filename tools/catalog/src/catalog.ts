@@ -4,6 +4,7 @@ import {
   Match,
   Option,
   Order,
+  Record,
   Schema,
   String as Str,
   pipe,
@@ -55,6 +56,8 @@ export const ReplacementSchema = Schema.Struct({
   use: Schema.Array(Schema.String),
   fit: Schema.Literals(["native", "wrapper", "build", "none"]),
   pick: Schema.String,
+  search: Schema.String,
+  unrelated: Schema.Array(Schema.String).pipe(Schema.optional),
 });
 
 export type Replacement = typeof ReplacementSchema.Type;
@@ -84,6 +87,7 @@ export const CatalogSchema = Schema.Struct({
   replacements: Schema.Array(ReplacementSchema),
   capabilities: Schema.Array(CapabilitySchema),
   showcase: Schema.Array(ShowcaseSchema),
+  declined: Schema.Record(Schema.String, Schema.String),
 });
 
 export type Catalog = typeof CatalogSchema.Type;
@@ -260,8 +264,33 @@ const capabilityProblems = (catalog: Catalog, capability: Capability): readonly 
   ...partlyProblems(catalog, capability),
 ];
 
+const declinedProblems = (catalog: Catalog): readonly string[] =>
+  pipe(
+    publishedNames(catalog),
+    Arr.filter((name) => Record.has(catalog.declined, name)),
+    Arr.map((name) => `${name} is declined but the list names it`),
+  );
+
+const searchProblems = (catalog: Catalog): readonly string[] =>
+  pipe(
+    catalog.replacements,
+    Arr.flatMap((replacement) => [
+      ...Match.value(Str.isEmpty(Str.trim(replacement.search))).pipe(
+        Match.when(true, () => [`"${replacement.need}" must give the npm search for its need`]),
+        Match.orElse((): readonly string[] => []),
+      ),
+      ...pipe(
+        replacement.unrelated ?? [],
+        Arr.filter((name) => Arr.contains(replacement.instead, name)),
+        Arr.map((name) => `"${replacement.need}" names ${name} both in instead and in unrelated`),
+      ),
+    ]),
+  );
+
 export const catalogProblems = (catalog: Catalog): readonly string[] => [
   ...duplicateNeedProblems(catalog),
+  ...declinedProblems(catalog),
+  ...searchProblems(catalog),
   ...pipe(
     catalog.categories,
     Arr.flatMap((category) =>

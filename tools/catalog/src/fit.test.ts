@@ -24,10 +24,11 @@ const dependenciesOf = (name: string): readonly string[] =>
 const catalogOf = (replacement: Partial<Replacement>): Catalog => ({
   categories: [],
   replacements: [
-    { need: "Drivers", instead: [], use: [], fit: "native", pick: "", ...replacement },
+    { need: "Drivers", instead: [], use: [], fit: "native", pick: "", search: "", ...replacement },
   ],
   capabilities: [],
   showcase: [],
+  declined: {},
 });
 
 const messages = (replacement: Partial<Replacement>): readonly string[] =>

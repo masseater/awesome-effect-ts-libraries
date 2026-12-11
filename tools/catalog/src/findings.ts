@@ -57,6 +57,11 @@ const deprecation = (name: string, found: PublishedPackage): readonly Finding[] 
     onSome: (reason) => [error(name, `${found.latest} is deprecated: ${reason}`)],
   });
 
+export const supportsEffect4 =
+  (effectVersions: readonly string[]) =>
+  (range: string): boolean =>
+    Option.exists(judge(range, effectVersions), (verdict) => verdict.effect4);
+
 export const toolFindings = (check: ToolCheck): readonly Finding[] =>
   Option.match(check.published, {
     onNone: () => [error(check.name, "is not on npm")],

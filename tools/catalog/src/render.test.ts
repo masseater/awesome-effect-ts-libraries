@@ -54,14 +54,23 @@ const catalog: Catalog = {
       use: ["effect/http/HttpClient", "@effect/platform-node"],
       fit: "native",
       pick: "Use HttpClient.",
+      search: "",
     },
-    { need: "Payments", instead: ["stripe"], use: [], fit: "none", pick: "Keep it." },
+    {
+      need: "Payments",
+      instead: ["stripe"],
+      use: [],
+      fit: "none",
+      pick: "Keep it.",
+      search: "payments",
+    },
     {
       need: "Fetch",
       instead: ["axios"],
       use: ["effect/http/HttpClient"],
       fit: "native",
       pick: "Use HttpClient.",
+      search: "",
     },
   ],
   capabilities: [
@@ -79,6 +88,7 @@ const catalog: Catalog = {
     },
   ],
   showcase: [{ name: "Yielded", url: "https://yielded.dev", summary: "Libraries." }],
+  declined: {},
 };
 
 describe("anchorOf", () => {
