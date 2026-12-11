@@ -1,0 +1,17 @@
+{
+  "name": "awesome-effect-ts-libraries",
+  "owner": {
+    "name": "masseater",
+    "url": "https://github.com/masseater"
+  },
+  "metadata": {
+    "description": "Effect 4 modules and the packages that work with them, sorted by use case, checked against npm and refreshed by Claude every week."
+  },
+  "plugins": [
+    {
+      "name": "effect-libraries",
+      "source": "./plugins/effect-libraries",
+      "description": "Tells Claude which Effect 4 module or package to use for a task, from the list in masseater/awesome-effect-ts-libraries."
+    }
+  ]
+}
