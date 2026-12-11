@@ -184,19 +184,40 @@ const usedProblems = (
   ...orderProblems(need, pipe(use, Arr.map(rankOfRef))),
 ];
 
-const replacedNames = (catalog: Catalog): ReadonlySet<string> =>
-  new Set(
-    pipe(
-      catalog.replacements,
-      Arr.flatMap((replacement) => replacement.instead),
+const replacementNeeds = (catalog: Catalog): readonly string[] =>
+  pipe(
+    catalog.replacements,
+    Arr.map((replacement) => replacement.need),
+  );
+
+export const partlyLibraries = (catalog: Catalog, capability: Capability): readonly string[] =>
+  pipe(
+    capability.partly,
+    Arr.flatMap((need) =>
+      pipe(
+        catalog.replacements,
+        Arr.filter((replacement) => replacement.need === need),
+        Arr.flatMap((replacement) => replacement.instead),
+      ),
     ),
+    Arr.dedupe,
   );
 
 const partlyProblems = (catalog: Catalog, capability: Capability): readonly string[] =>
   pipe(
     capability.partly,
-    Arr.filter((name) => !replacedNames(catalog).has(name)),
-    Arr.map((name) => `"${capability.need}" names ${name}, which no replacement lists`),
+    Arr.filter((need) => !pipe(replacementNeeds(catalog), Arr.contains(need))),
+    Arr.map((need) => `"${capability.need}" names ${need}, which no replacement is called`),
+  );
+
+const duplicateNeedProblems = (catalog: Catalog): readonly string[] =>
+  pipe(
+    replacementNeeds(catalog),
+    Arr.filter((need, index) =>
+      pipe(replacementNeeds(catalog), Arr.take(index), Arr.contains(need)),
+    ),
+    Arr.dedupe,
+    Arr.map((need) => `more than one replacement is called "${need}"`),
   );
 
 const capabilityProblems = (catalog: Catalog, capability: Capability): readonly string[] => [
@@ -209,6 +230,7 @@ const capabilityProblems = (catalog: Catalog, capability: Capability): readonly 
 ];
 
 export const catalogProblems = (catalog: Catalog): readonly string[] => [
+  ...duplicateNeedProblems(catalog),
   ...pipe(
     catalog.categories,
     Arr.flatMap((category) =>

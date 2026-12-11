@@ -1,7 +1,7 @@
 import { Array as Arr, Match, Option, Order, String as Str, pipe } from "effect";
 
 import type { Capability, Catalog, Category, Entry, Replacement, Showcase } from "./catalog.ts";
-import { findEntry, moduleDir } from "./catalog.ts";
+import { findEntry, moduleDir, partlyLibraries } from "./catalog.ts";
 
 /** @hime5 catalog.render.source-root */
 const SOURCE_ROOT = "https://github.com/Effect-TS/effect/blob/main/packages/effect/src/";
@@ -298,7 +298,7 @@ const capabilityCells =
   (catalog: Catalog) =>
   (capability: Capability): readonly string[] => [
     capability.need,
-    pipe(capability.partly, Arr.map(npmLink), Arr.join(", ")),
+    pipe(partlyLibraries(catalog, capability), Arr.map(npmLink), Arr.join(", ")),
     pipe(capability.use, Arr.map(linkOfUse(catalog)), Arr.join(", ")),
     capability.pick,
   ];
@@ -315,15 +315,18 @@ export const renderCapabilitiesDoc = (catalog: Catalog): string => {
   ]);
 };
 
-const capabilityLine = (capability: Capability): string =>
-  Arr.match(capability.partly, {
-    onEmpty: () => `- ${capability.need}: use ${codes(capability.use)}. ${capability.pick}`,
-    onNonEmpty: (partly) =>
-      `- ${capability.need}: use ${codes(capability.use)}. Part of it is done by ${codes(partly)}. ${capability.pick}`,
-  });
+const capabilityLine =
+  (catalog: Catalog) =>
+  (capability: Capability): string =>
+    Arr.match(partlyLibraries(catalog, capability), {
+      onEmpty: () => `- ${capability.need}: use ${codes(capability.use)}. ${capability.pick}`,
+      onNonEmpty: (partly) =>
+        `- ${capability.need}: use ${codes(capability.use)}. Part of it is done by ${codes(partly)}. ${capability.pick}`,
+    });
 
-export const renderCapabilitiesReference = (catalog: Catalog): string =>
-  lines([
+export const renderCapabilitiesReference = (catalog: Catalog): string => {
+  const capabilityLines = pipe(catalog.capabilities, Arr.map(capabilityLine(catalog)));
+  return lines([
     "---",
     "description: Read when deciding whether Effect is worth it for part of a program, or when looking for what Effect adds beyond replacing a library.",
     "---",
@@ -332,9 +335,10 @@ export const renderCapabilitiesReference = (catalog: Catalog): string =>
     "",
     CAPABILITIES_NEED,
     "",
-    ...pipe(catalog.capabilities, Arr.map(capabilityLine)),
+    ...capabilityLines,
     "",
   ]);
+};
 
 const showcaseLine = (showcase: Showcase): string =>
   `- [${showcase.name}](${showcase.url}) - ${showcase.summary}`;

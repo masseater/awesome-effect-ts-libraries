@@ -1445,24 +1445,27 @@
   ],
   "replacements": [
     {
-      "need": "Typed errors, results and dependency injection",
+      "need": "Typed errors and results",
       "instead": [
         "fp-ts",
         "neverthrow",
         "ts-results",
         "purify-ts",
-        "inversify",
-        "tsyringe",
-        "typedi",
-        "awilix",
         "true-myth",
         "@swan-io/boxed",
         "oxide.ts",
         "option-t"
       ],
-      "use": ["effect/Effect", "effect/Result", "effect/Option", "effect/Context", "effect/Layer"],
+      "use": ["effect/Effect", "effect/Result", "effect/Option"],
       "fit": "native",
-      "pick": "Effect carries typed errors and required services; Layer provides the services."
+      "pick": "Effect carries typed errors; Result and Option replace result and option types."
+    },
+    {
+      "need": "Dependency injection",
+      "instead": ["inversify", "tsyringe", "typedi", "awilix"],
+      "use": ["effect/Context", "effect/Layer"],
+      "fit": "native",
+      "pick": "Effect carries the services it requires; Layer provides them."
     },
     {
       "need": "Pattern matching",
@@ -2699,40 +2702,50 @@
       "pick": "Cache inside one process, PersistedCache and Redis across processes."
     },
     {
-      "need": "Rate limits, retries and circuit breakers",
+      "need": "Retries and circuit breakers",
       "instead": [
-        "rate-limiter-flexible",
-        "bottleneck",
         "p-retry",
         "async-retry",
-        "opossum",
         "cockatiel",
-        "limiter",
-        "express-rate-limit",
-        "@upstash/ratelimit",
+        "opossum",
         "retry",
         "exponential-backoff",
         "promise-retry"
       ],
-      "use": [
-        "effect/Schedule",
-        "effect/Semaphore",
-        "effect/persistence/RateLimiter",
-        "effect/persistence/CircuitBreaker"
-      ],
+      "use": ["effect/Schedule", "effect/persistence/CircuitBreaker"],
       "fit": "native",
-      "pick": "Schedule describes retries; RateLimiter is shared between processes."
+      "pick": "Schedule describes retries and backoff; CircuitBreaker stops calling a service that keeps failing."
     },
     {
-      "need": "Promise helpers, debouncing and memoizing",
+      "need": "Rate limits",
       "instead": [
-        "p-timeout",
-        "p-map",
-        "p-all",
-        "p-settle",
-        "delay",
-        "p-defer",
-        "p-event",
+        "rate-limiter-flexible",
+        "bottleneck",
+        "limiter",
+        "express-rate-limit",
+        "@upstash/ratelimit"
+      ],
+      "use": ["effect/Semaphore", "effect/persistence/RateLimiter"],
+      "fit": "native",
+      "pick": "RateLimiter is shared between processes; Semaphore caps concurrent calls in one."
+    },
+    {
+      "need": "Timeouts, delays and cancellation",
+      "instead": ["p-timeout", "delay", "bluebird"],
+      "use": ["effect/Effect"],
+      "fit": "native",
+      "pick": "Effect.timeout, Effect.race and Effect.sleep interrupt the work they wrap."
+    },
+    {
+      "need": "Deferred values and waiting for events",
+      "instead": ["p-defer", "p-event"],
+      "use": ["effect/Deferred", "effect/Latch"],
+      "fit": "native",
+      "pick": "Deferred and Latch replace p-defer and p-event."
+    },
+    {
+      "need": "Debouncing and memoizing",
+      "instead": [
         "lodash.debounce",
         "lodash.throttle",
         "throttle-debounce",
@@ -2740,20 +2753,23 @@
         "p-throttle",
         "mem",
         "p-memoize",
-        "memoizee",
-        "bluebird"
+        "memoizee"
       ],
-      "use": ["effect/Effect", "effect/Deferred", "effect/Latch", "effect/Stream", "effect/Cache"],
+      "use": ["effect/Effect", "effect/Stream", "effect/Cache"],
       "fit": "native",
-      "pick": "Effect.timeout, Effect.sleep, Effect.forEach with a concurrency limit and Effect.cached replace the promise helpers; Deferred and Latch replace p-defer and p-event; Stream.debounce and Stream.throttle replace debounce and throttle; Cache memoizes with a capacity and a time to live."
+      "pick": "Stream.debounce and Stream.throttle replace debounce and throttle; Effect.cached memoizes one effect, and Cache memoizes by key with a capacity and a time to live."
     },
     {
-      "need": "Streams, concurrency and events",
+      "need": "Concurrency limits and task queues",
+      "instead": ["p-limit", "p-queue", "p-map", "p-all", "p-settle", "async"],
+      "use": ["effect/Effect", "effect/Semaphore", "effect/Queue", "effect/FiberSet"],
+      "fit": "native",
+      "pick": "Effect.forEach and Effect.all take a concurrency limit; Semaphore limits across callers, and Queue with FiberSet runs a queue of tasks."
+    },
+    {
+      "need": "Streams and events",
       "instead": [
         "rxjs",
-        "p-limit",
-        "p-queue",
-        "async",
         "eventemitter3",
         "mitt",
         "emittery",
@@ -2764,13 +2780,7 @@
         "highland",
         "through2"
       ],
-      "use": [
-        "effect/Stream",
-        "effect/Queue",
-        "effect/PubSub",
-        "effect/Semaphore",
-        "effect/FiberSet"
-      ],
+      "use": ["effect/Stream", "effect/Queue", "effect/PubSub"],
       "fit": "native",
       "pick": "Streams are pull-based and interruptible; PubSub replaces event emitters."
     },
@@ -3259,28 +3269,23 @@
       "pick": "Effect helpers on Vitest, bun test or Rstest."
     },
     {
-      "need": "Fake timers, mocks and test data",
-      "instead": [
-        "sinon",
-        "@sinonjs/fake-timers",
-        "nock",
-        "msw",
-        "@faker-js/faker",
-        "testdouble",
-        "timekeeper",
-        "mockdate",
-        "fetch-mock",
-        "fishery"
-      ],
+      "need": "Fake timers",
+      "instead": ["@sinonjs/fake-timers", "sinon", "timekeeper", "mockdate"],
+      "use": ["effect/testing/TestClock"],
+      "fit": "native",
+      "pick": "TestClock moves time only for the effects that read the Clock."
+    },
+    {
+      "need": "Mocks and test data",
+      "instead": ["sinon", "nock", "msw", "@faker-js/faker", "testdouble", "fetch-mock", "fishery"],
       "use": [
-        "effect/testing/TestClock",
+        "effect/Layer",
         "effect/testing/TestConsole",
         "effect/testing/TestSchema",
-        "effect/Layer",
         "effect/testing/TestTerminal"
       ],
       "fit": "native",
-      "pick": "Provide a test Layer instead of mocking a module; TestClock moves time."
+      "pick": "Provide a test Layer instead of mocking a module."
     },
     {
       "need": "Property-based tests",
@@ -3652,21 +3657,21 @@
   "capabilities": [
     {
       "need": "See in its type every way a function can fail, and handle each failure by name",
-      "partly": ["neverthrow", "fp-ts", "ts-results"],
+      "partly": ["Typed errors and results"],
       "use": ["effect/Effect", "effect/Data", "effect/Cause"],
-      "pick": "Fail with Data.TaggedError classes. The error channel lists them, Effect.catchTag removes one at a time, and Cause keeps defects, interruptions and concurrent failures apart instead of losing them in a catch. A Result from neverthrow or fp-ts types the error of one call, but a throw inside it still escapes the type, and it carries neither the services a call needs nor its interruption."
+      "pick": "Fail with Data.TaggedError classes. The error channel lists them, Effect.catchTag removes one at a time, and Cause keeps defects, interruptions and concurrent failures apart instead of losing them in a catch. A Result from neverthrow, fp-ts or the other result libraries types the error of one call, but a throw inside it still escapes the type, and it carries neither the services a call needs nor its interruption."
     },
     {
       "need": "Know at compile time which services a program still needs, and swap them per environment or test",
-      "partly": ["inversify", "tsyringe", "awilix", "typedi"],
+      "partly": ["Dependency injection"],
       "use": ["effect/Context", "effect/Layer"],
-      "pick": "A program's type lists the services it requires; it does not compile until a Layer provides them all, and a test provides other Layers. Containers such as inversify, tsyringe and awilix resolve at run time, so a missing registration shows up only when the code runs."
+      "pick": "A program's type lists the services it requires; it does not compile until a Layer provides them all, and a test provides other Layers. Containers such as inversify, tsyringe, typedi and awilix resolve at run time, so a missing registration shows up only when the code runs."
     },
     {
       "need": "Cancel any running work, including its children, and have its cleanup run",
-      "partly": ["p-timeout"],
+      "partly": ["Timeouts, delays and cancellation"],
       "use": ["effect/Effect", "effect/Fiber"],
-      "pick": "Every Effect can be interrupted: Effect.timeout, Effect.race and Fiber.interrupt stop the losing work wherever it is, and finalizers still run, without threading an AbortSignal through every call. p-timeout rejects after the limit, but the work it wraps keeps running unless an AbortSignal is passed down by hand."
+      "pick": "Every Effect can be interrupted: Effect.timeout, Effect.race and Fiber.interrupt stop the losing work wherever it is, and finalizers still run, without threading an AbortSignal through every call. p-timeout rejects after the limit, but the work it wraps keeps running unless an AbortSignal is passed down by hand. delay stops early on an AbortSignal, and bluebird's cancellation stops a promise chain and calls its onCancel handlers, but only promises that register a handler stop their work, and the children they started run on."
     },
     {
       "need": "Start concurrent work that cannot outlive the code that started it",
@@ -3682,15 +3687,15 @@
     },
     {
       "need": "Run a collection concurrently with a limit and stop the rest on the first failure",
-      "partly": ["p-map", "p-limit", "async"],
+      "partly": ["Concurrency limits and task queues", "Locks and resource pools"],
       "use": ["effect/Effect", "effect/Semaphore"],
-      "pick": "Effect.forEach with concurrency runs at most that many at once and interrupts the others when one fails; Semaphore limits across unrelated callers. p-map and p-limit cap concurrency too, but after a failure the work already started keeps running unless each task honours an AbortSignal."
+      "pick": "Effect.forEach with concurrency runs at most that many at once and interrupts the others when one fails; Semaphore limits across unrelated callers. p-map, p-limit and p-queue cap concurrency too, but after a failure the work already started keeps running unless each task honours an AbortSignal. async-sema, async-mutex and pools such as generic-pool also limit across callers, but a permit stays taken until the holder's promise settles, because nothing can interrupt the holder; Semaphore.withPermits gives the permit back as soon as its fiber is interrupted."
     },
     {
       "need": "Describe retries, repeats and polling as values that compose",
-      "partly": ["p-retry", "async-retry", "cockatiel", "exponential-backoff"],
+      "partly": ["Retries and circuit breakers", "Cron and schedules"],
       "use": ["effect/Schedule", "effect/Cron"],
-      "pick": "Combine exponential backoff, jitter, a maximum number of attempts and a total time limit into one Schedule and pass it to Effect.retry or Effect.repeat. p-retry and cockatiel retry a promise, but their policies cannot drive a repeat, polling or a stream, they see errors only as unknown values, and the wait between attempts outlives the caller unless a signal is passed."
+      "pick": "Combine exponential backoff, jitter, a maximum number of attempts and a total time limit into one Schedule and pass it to Effect.retry or Effect.repeat. p-retry, cockatiel and the other retry libraries retry a promise, but their policies cannot drive a repeat, polling or a stream, they see errors only as unknown values, and the wait between attempts outlives the caller unless a signal is passed. Cron libraries such as node-cron and croner repeat a callback on a timetable, but the timetable cannot be combined with a backoff or a limit; Schedule.cron turns a cron expression into a Schedule like any other."
     },
     {
       "need": "Fall back from one provider to another, each with its own retries",
@@ -3706,21 +3711,21 @@
     },
     {
       "need": "Share state between fibers and stream its changes",
-      "partly": ["rxjs"],
+      "partly": ["Streams and events"],
       "use": ["effect/Ref", "effect/SynchronizedRef", "effect/SubscriptionRef"],
-      "pick": "SynchronizedRef runs effectful updates one at a time; SubscriptionRef publishes every change as a Stream. An rxjs BehaviorSubject also streams changes, but an update that has to await something can interleave with another one."
+      "pick": "SynchronizedRef runs effectful updates one at a time; SubscriptionRef publishes every change as a Stream. An rxjs BehaviorSubject also streams changes, but an update that has to await something can interleave with another one. Event emitters and the other stream libraries announce changes but hold no current value to update."
     },
     {
       "need": "Batch and deduplicate data loads made from independent code",
-      "partly": ["dataloader"],
+      "partly": ["Batching and deduplicating requests"],
       "use": ["effect/Request", "effect/RequestResolver"],
       "pick": "Code that loads one item at a time is batched into one call per resolver when it runs concurrently, with no loader object passed around. DataLoader batches only the loads made through one instance, so that instance has to be created per request and handed to every caller, and its errors are untyped."
     },
     {
       "need": "Get a span for each function, with logs and metrics joined to it, without instrumenting by hand",
-      "partly": ["@opentelemetry/api", "dd-trace"],
+      "partly": ["Tracing and metrics"],
       "use": ["effect/Effect", "effect/Tracer", "effect/Logger", "effect/Metric"],
-      "pick": "Effect.fn and Effect.withSpan create spans that carry the call site; logs inside them carry the trace, and the span crosses HttpClient, Rpc and workflow boundaries. With the OpenTelemetry API or dd-trace, spans for your own functions are started, ended and given their context by hand, and automatic instrumentation reaches only the libraries it patches."
+      "pick": "Effect.fn and Effect.withSpan create spans that carry the call site; logs inside them carry the trace, and the span crosses HttpClient, Rpc and workflow boundaries. With the OpenTelemetry API, dd-trace or the other agents, spans for your own functions are started, ended and given their context by hand, and automatic instrumentation reaches only the libraries it patches."
     },
     {
       "need": "See which fibers a program left running and what a hung program waits on",
@@ -3730,7 +3735,7 @@
     },
     {
       "need": "Test code that sleeps, times out or retries for hours in milliseconds",
-      "partly": ["@sinonjs/fake-timers", "sinon", "timekeeper", "mockdate"],
+      "partly": ["Fake timers"],
       "use": ["effect/Clock", "effect/testing/TestClock"],
       "pick": "Every sleep, timeout and Schedule reads the Clock service, so TestClock.adjust moves time forward without fake timers patching globals. Fake timers replace the global setTimeout and Date, miss timers a library captured before they were installed, and need pending promises flushed between ticks."
     },
@@ -3748,31 +3753,31 @@
     },
     {
       "need": "Write a long-running process as ordinary code that resumes after a crash or a deploy",
-      "partly": ["@temporalio/workflow", "inngest", "@trigger.dev/sdk", "@restatedev/restate-sdk"],
+      "partly": ["Durable execution"],
       "use": [
         "effect/workflow/Workflow",
         "effect/workflow/Activity",
         "effect/workflow/DurableClock",
         "effect/workflow/DurableDeferred"
       ],
-      "pick": "Activities run once and their results are journaled; DurableClock sleeps for days and DurableDeferred waits for an outside signal, without a separate workflow service. Temporal, Inngest, Trigger.dev and Restate run each step through their own service and SDK, so typed errors and services stop at every step, while here workflows and activities stay Effects of the same program."
+      "pick": "Activities run once and their results are journaled; DurableClock sleeps for days and DurableDeferred waits for an outside signal, without a separate workflow service. Temporal, Inngest, Trigger.dev, Hatchet, Restate and Upstash Workflow run each step through their own service and SDK, and DBOS checkpoints each step in Postgres through its own SDK, so typed errors and services stop at every step, while here workflows and activities stay Effects of the same program."
     },
     {
       "need": "Address stateful actors by ID across machines, with exactly one running instance each",
-      "partly": ["moleculer", "@nestjs/microservices"],
+      "partly": ["Actors and microservices", "Job queues"],
       "use": [
         "effect/cluster/Entity",
         "effect/cluster/Sharding",
         "effect/cluster/Singleton",
         "effect/cluster/ClusterCron"
       ],
-      "pick": "Entities receive typed messages and are moved between runners as the cluster changes; Singleton and ClusterCron run once in the whole cluster. Moleculer and Nest microservices route calls to stateless services and leave one instance per ID, and moving it when a node leaves, to you."
+      "pick": "Entities receive typed messages and are moved between runners as the cluster changes; Singleton and ClusterCron run once in the whole cluster. Moleculer and Nest microservices route calls to stateless services and leave one instance per ID, and moving it when a node leaves, to you. Job queues such as BullMQ, Agenda and graphile-worker run a repeating job once across workers, as ClusterCron does, but keep no state per ID and send it no typed messages."
     },
     {
       "need": "Share one API definition between server and client, with typed errors on both sides",
-      "partly": ["@trpc/server", "@orpc/server", "@ts-rest/core"],
+      "partly": ["Typed RPC between client and server"],
       "use": ["effect/http-api/HttpApi", "effect/rpc/RpcGroup"],
-      "pick": "Errors declared on an endpoint or procedure arrive at the client as the same tagged classes, so the client handles them by name instead of reading status codes. tRPC reports a failure as a TRPCError code, and oRPC and ts-rest type errors as data keyed by a code or a status; here they land in the client's error channel, where Effect.catchTag handles them like local errors, and the call is interruptible and traced across the boundary."
+      "pick": "Errors declared on an endpoint or procedure arrive at the client as the same tagged classes, so the client handles them by name instead of reading status codes. tRPC reports a failure as a TRPCError code, and oRPC and ts-rest type errors as data keyed by a code or a status, and JSON-RPC libraries send only a code and a message; here they land in the client's error channel, where Effect.catchTag handles them like local errors, and the call is interruptible and traced across the boundary."
     }
   ],
   "showcase": [
