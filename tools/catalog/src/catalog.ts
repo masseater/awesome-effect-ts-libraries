@@ -121,7 +121,7 @@ export const refsOf: (entry: Entry) => readonly string[] = Match.type<Entry>().p
   }),
 );
 
-const packageNamesOf: (entry: Entry) => readonly string[] = Match.type<Entry>().pipe(
+export const packageNamesOf: (entry: Entry) => readonly string[] = Match.type<Entry>().pipe(
   Match.discriminatorsExhaustive("kind")({
     module: (): readonly string[] => [],
     package: (entry) => [entry.name],

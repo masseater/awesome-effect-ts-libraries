@@ -18,3 +18,6 @@ export const REFERENCES_DIR = new URL(
   "../../../plugins/effect-libraries/skills/pick-effect-library/references/",
   import.meta.url,
 ).pathname;
+
+/** @hime5 catalog.paths.tags-file */
+export const TAGS_FILE = new URL("../../../npm-tags.json", import.meta.url).pathname;
