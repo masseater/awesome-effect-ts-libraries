@@ -9,9 +9,13 @@ Pick what an Effect 4 program uses for a task in this order: a module of `effect
 
 Every package listed depends on an `effect` range that includes a stable Effect 4 release.
 
+When the project uses or is about to add a common library such as zod, Hono, Drizzle, pino or the Vercel AI SDK, read [Replacing common libraries](references/replacing-common-libraries.md) first.
+
 Read the page of the task at hand:
 
 - [Running programs on a runtime](references/running-programs-on-a-runtime.md): Run an Effect program on Node.js, Bun, Deno, the browser or Cloudflare Workers, with the file system, processes and HTTP of that runtime.
+- [Modeling programs, errors and dependencies](references/modeling-programs-errors-and-dependencies.md): Write programs whose errors, dependencies and configuration are typed.
+- [Working with collections, dates and numbers](references/working-with-collections-dates-and-numbers.md): Transform collections, dates, durations and numbers without a utility library.
 - [Validating and encoding data](references/validating-and-encoding-data.md): Describe data once and decode, validate, encode or convert it to and from JSON, YAML, TOML, CSV, XML and binary formats.
 - [Calling HTTP and GraphQL APIs](references/calling-http-and-graphql-apis.md): Call REST, OpenAPI or GraphQL services with typed requests, retries and decoded responses.
 - [Serving HTTP, RPC and GraphQL](references/serving-http-rpc-and-graphql.md): Serve an API with typed endpoints, middleware, OpenAPI documentation, RPC or GraphQL.

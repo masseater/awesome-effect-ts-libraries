@@ -1,7 +1,7 @@
-import { Array as Arr, Match, String as Str, pipe } from "effect";
+import { Array as Arr, Match, Option, Order, String as Str, pipe } from "effect";
 
-import type { Catalog, Category, Entry } from "./catalog.ts";
-import { moduleDir } from "./catalog.ts";
+import type { Catalog, Category, Entry, Replacement } from "./catalog.ts";
+import { findEntry, moduleDir } from "./catalog.ts";
 
 /** @hime5 catalog.render.source-root */
 const SOURCE_ROOT = "https://github.com/Effect-TS/effect/blob/main/packages/effect/src/";
@@ -15,12 +15,58 @@ const REPOSITORY = "https://github.com/masseater/awesome-effect-ts-libraries";
 /** @hime5 catalog.render.not-in-anchor */
 const NOT_IN_ANCHOR = /[^a-z0-9 -]/gu;
 
+/** @hime5 catalog.render.replacements-title */
+const REPLACEMENTS_TITLE = "Replacing common libraries";
+
+/** @hime5 catalog.render.replacements-need */
+const REPLACEMENTS_NEED =
+  "Each row names libraries that TypeScript projects commonly use and what an Effect 4 program uses instead, with the modules of `effect` first. Native means the replacement is written in Effect, wrapper that it wraps the same library or service, build that you assemble it from the modules listed, and none that Effect has nothing for it.";
+
+/** @hime5 catalog.render.fit-label */
+const FIT_LABEL: Readonly<Record<Replacement["fit"], string>> = {
+  native: "Native",
+  wrapper: "Wrapper",
+  build: "Build",
+  none: "None",
+};
+
 const lines = (parts: readonly string[]): string => pipe(parts, Arr.join("\n"));
 
 export const anchorOf = (title: string): string =>
   pipe(title, Str.toLowerCase, Str.replaceAll(NOT_IN_ANCHOR, ""), Str.replaceAll(" ", "-"));
 
 export const pageOf = (category: Category): string => `${anchorOf(category.title)}.md`;
+
+/** @hime5 catalog.render.replacements-page */
+export const REPLACEMENTS_PAGE = `${anchorOf(REPLACEMENTS_TITLE)}.md`;
+
+const npmLink = (name: string): string => `[\`${name}\`](${NPM_ROOT}${name})`;
+
+const moduleLink = (path: string, ref: string): string => {
+  const prefix = `${path}/`;
+  return `[\`${ref}\`](${SOURCE_ROOT}${moduleDir(path)}${pipe(ref, Str.slice(prefix.length))}.ts)`;
+};
+
+const linkOfUse =
+  (catalog: Catalog) =>
+  (ref: string): string =>
+    pipe(
+      findEntry(catalog, ref),
+      Option.filter(
+        (entry): entry is Extract<Entry, { kind: "module" }> => entry.kind === "module",
+      ),
+      Option.match({
+        onNone: () => npmLink(ref),
+        onSome: (entry) => moduleLink(entry.path, ref),
+      }),
+    );
+
+const codes = (names: readonly string[]): string =>
+  pipe(
+    names,
+    Arr.map((name) => `\`${name}\``),
+    Arr.join(", "),
+  );
 
 const linkedModules = (path: string, modules: readonly string[]): string =>
   pipe(
@@ -88,6 +134,10 @@ export const renderReadme = (catalog: Catalog): string =>
       Arr.map((category) => `- [${category.title}](docs/${pageOf(category)})`),
     ),
     "",
+    `## ${REPLACEMENTS_TITLE}`,
+    "",
+    `The [replacement table](docs/${REPLACEMENTS_PAGE}) maps libraries that TypeScript projects commonly use, such as zod, Hono, Drizzle, better-auth, Pulumi and agent frameworks, to the Effect module or package to use instead, and says where Effect has none.`,
+    "",
     "## Using the list from Claude Code",
     "",
     "The same list is the `pick-effect-library` skill of the `effect-libraries` plugin in this repository's marketplace.",
@@ -116,6 +166,8 @@ export const renderSkill = (catalog: Catalog): string =>
     "",
     "Every package listed depends on an `effect` range that includes a stable Effect 4 release.",
     "",
+    `When the project uses or is about to add a common library such as zod, Hono, Drizzle, pino or the Vercel AI SDK, read [${REPLACEMENTS_TITLE}](references/${REPLACEMENTS_PAGE}) first.`,
+    "",
     "Read the page of the task at hand:",
     "",
     ...pipe(
@@ -124,5 +176,77 @@ export const renderSkill = (catalog: Catalog): string =>
         (category) => `- [${category.title}](references/${pageOf(category)}): ${category.need}`,
       ),
     ),
+    "",
+  ]);
+
+const replacementCells =
+  (catalog: Catalog) =>
+  (replacement: Replacement): readonly string[] => [
+    replacement.need,
+    pipe(replacement.instead, Arr.map(npmLink), Arr.join(", ")),
+    pipe(replacement.use, Arr.map(linkOfUse(catalog)), Arr.join(", ")),
+    FIT_LABEL[replacement.fit],
+    replacement.pick,
+  ];
+
+/** @hime5 catalog.render.table-head */
+const TABLE_HEAD = ["Need", "Instead of", "Use", "Fit", "How"];
+
+const tableRow = (cells: readonly string[]): string => `| ${pipe(cells, Arr.join(" | "))} |`;
+
+const table = (rows: readonly (readonly string[])[]): readonly string[] => {
+  const widths = pipe(
+    TABLE_HEAD,
+    Arr.map((head, column) => {
+      const cellOf = (row: readonly string[]): string =>
+        pipe(
+          row,
+          Arr.get(column),
+          Option.getOrElse(() => ""),
+        );
+      const lengths = pipe(
+        rows,
+        Arr.map((row) => cellOf(row).length),
+      );
+      return Arr.max(Arr.append(lengths, head.length), Order.Number);
+    }),
+  );
+  const padded = (cells: readonly string[]): readonly string[] =>
+    Arr.zipWith(cells, widths, (cell, width) => pipe(cell, Str.padEnd(width)));
+  const rule = pipe(
+    widths,
+    Arr.map((width) => pipe("-", Str.repeat(width))),
+  );
+  return [
+    tableRow(padded(TABLE_HEAD)),
+    tableRow(rule),
+    ...pipe(rows, Arr.map(padded), Arr.map(tableRow)),
+  ];
+};
+
+export const renderReplacementsDoc = (catalog: Catalog): string => {
+  const rows = pipe(catalog.replacements, Arr.map(replacementCells(catalog)));
+  return lines([`# ${REPLACEMENTS_TITLE}`, "", REPLACEMENTS_NEED, "", ...table(rows), ""]);
+};
+
+const replacementLine = (replacement: Replacement): string =>
+  Arr.match(replacement.use, {
+    onEmpty: () =>
+      `- ${replacement.need} (${FIT_LABEL[replacement.fit]}): nothing in Effect replaces ${codes(replacement.instead)}. ${replacement.pick}`,
+    onNonEmpty: (use) =>
+      `- ${replacement.need} (${FIT_LABEL[replacement.fit]}): instead of ${codes(replacement.instead)}, use ${codes(use)}. ${replacement.pick}`,
+  });
+
+export const renderReplacementsReference = (catalog: Catalog): string =>
+  lines([
+    "---",
+    "description: Read when a project already uses or is about to add a common TypeScript library, to find what an Effect 4 program uses instead.",
+    "---",
+    "",
+    `# ${REPLACEMENTS_TITLE}`,
+    "",
+    REPLACEMENTS_NEED,
+    "",
+    ...pipe(catalog.replacements, Arr.map(replacementLine)),
     "",
   ]);

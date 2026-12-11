@@ -7,6 +7,8 @@ Only Effect 4 is listed. Every package here depends on an `effect` range that in
 ## Use cases
 
 - [Running programs on a runtime](docs/running-programs-on-a-runtime.md)
+- [Modeling programs, errors and dependencies](docs/modeling-programs-errors-and-dependencies.md)
+- [Working with collections, dates and numbers](docs/working-with-collections-dates-and-numbers.md)
 - [Validating and encoding data](docs/validating-and-encoding-data.md)
 - [Calling HTTP and GraphQL APIs](docs/calling-http-and-graphql-apis.md)
 - [Serving HTTP, RPC and GraphQL](docs/serving-http-rpc-and-graphql.md)
@@ -27,6 +29,10 @@ Only Effect 4 is listed. Every package here depends on an `effect` range that in
 - [Service SDKs](docs/service-sdks.md)
 - [Streams, concurrency and scheduling](docs/streams-concurrency-and-scheduling.md)
 - [Editor, lint and documentation tooling](docs/editor-lint-and-documentation-tooling.md)
+
+## Replacing common libraries
+
+The [replacement table](docs/replacing-common-libraries.md) maps libraries that TypeScript projects commonly use, such as zod, Hono, Drizzle, better-auth, Pulumi and agent frameworks, to the Effect module or package to use instead, and says where Effect has none.
 
 ## Using the list from Claude Code
 

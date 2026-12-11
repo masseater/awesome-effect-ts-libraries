@@ -51,11 +51,12 @@ jobs:
           prompt: |
             You maintain the list of Effect 4 modules and packages in this repository. Read AGENTS.md and the AGENTS.md of every workspace first.
 
-            1. Run `vp run catalog#catalog`. Fix every error it prints in libraries.json: remove a package that is not on npm, is deprecated or no longer matches a stable Effect 4 release, and correct or remove a module that the installed effect no longer has. For each warning, decide whether the entry should stay and say why in the pull request.
+            1. Run `vp run catalog#catalog`. Fix every error it prints in libraries.json: remove a package that is not on npm, is deprecated or no longer matches a stable Effect 4 release, and correct or remove a module that the installed effect no longer has. For each warning, decide whether the entry should stay and say why in the pull request. Remove from `replacements` a library that is not on npm.
             2. Find what changed in the Effect ecosystem since the last commit to libraries.json. Read the release posts and "This Week in Effect" issues on https://effect.website/blog newer than that commit, the list of packages under https://github.com/Effect-TS/effect/tree/main/packages, and https://github.com/Marve10s/awesome-effect. Search the web for packages released in that period too. Add new modules of effect, new official @effect packages, and community packages that cover a need the list does not, following the rules in AGENTS.md. Check each package on npm before adding it.
-            3. Run `vp run catalog#catalog`, `vp run catalog#render` and `vp run verify`, and fix what fails until all three pass.
-            4. If anything changed, commit it on a new branch named `refresh/${{ github.run_id }}` with a Conventional Commit message, push it, and open a pull request against main with `gh api repos/${{ github.repository }}/pulls`. In its body, list what you added, removed and kept despite a warning, each with the source you checked. Do not mark it as a draft.
-            5. End with a short report: the pull request you opened, or why nothing changed.
+            3. Keep `replacements` in libraries.json current. Read https://github.com/sindresorhus/awesome-nodejs, https://github.com/dzharii/awesome-typescript and the latest State of JS results, and search npm for the most downloaded libraries of each need. Add a row for a need they cover that the table does not, add widely used libraries to an existing row, and point a row at a new module or package that replaces its libraries better, following the rules in AGENTS.md.
+            4. Run `vp run catalog#catalog`, `vp run catalog#render` and `vp run verify`, and fix what fails until all three pass.
+            5. If anything changed, commit it on a new branch named `refresh/${{ github.run_id }}` with a Conventional Commit message, push it, and open a pull request against main with `gh api repos/${{ github.repository }}/pulls`. In its body, list what you added, removed and kept despite a warning, each with the source you checked. Do not mark it as a draft.
+            6. End with a short report: the pull request you opened, or why nothing changed.
         env:
           GH_TOKEN: ${{ env.GITHUB_APP_TOKEN }}
       - if: always() && steps.claude.outputs.execution_file != ''
