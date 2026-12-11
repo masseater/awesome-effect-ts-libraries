@@ -44,12 +44,13 @@ jobs:
         with:
           claude_code_oauth_token: ${{ env.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ env.GITHUB_APP_TOKEN }}
+          settings: '{"env":{"BASH_DEFAULT_TIMEOUT_MS":"3600000","BASH_MAX_TIMEOUT_MS":"3600000"}}'
           claude_args: >-
             --model claude-opus-5-5
             --max-turns 400
             --allowedTools "Bash,Read,Edit,Write,Glob,Grep,WebSearch,WebFetch"
           prompt: |
-            You maintain the list of Effect 4 modules and packages in this repository. Read AGENTS.md and the AGENTS.md of every workspace first. Do every step below on every run, even when the list changed earlier the same day: a step you skip is a defect of this run.
+            You maintain the list of Effect 4 modules and packages in this repository. Read AGENTS.md and the AGENTS.md of every workspace first. Do every step below on every run, even when the list changed earlier the same day: a step you skip is a defect of this run. Run every command in the foreground and wait for it to finish, never in the background: `vp run catalog#catalog` takes about 15 minutes, and the run ends when you stop to wait.
 
             1. Run `vp run catalog#catalog`. Fix every error it prints in libraries.json: remove a package that is not on npm, is deprecated or no longer matches a stable Effect 4 release, and correct or remove a module that the installed effect no longer has. For each warning, decide whether the entry should stay and say why in the pull request. Remove from `replacements` a library that is not on npm. The same command writes npm-tags.json, which marks pre-releases and packages whose `effect` range leaves out the latest release on every page, so never write in `summary` or `pick` that a package is in beta, a release candidate or behind `effect`.
             2. The same command searches npm with the `search` of every replacement and reads sindresorhus/awesome-nodejs, dzharii/awesome-typescript and Marve10s/awesome-effect, and reports as an error every popular library and every listed package that nothing in libraries.json decides. Decide each one by reading its README or source, following the rules in AGENTS.md: add it to the `instead` of the row that does the same job, add a row with its own `search` for a need the table lacks (a `none` row when Effect has nothing for it), add an Effect 4 package to its category, put it in the row's `unrelated` when it does not do that row's job, or put it in `declined` with the reason that holds for every need when no program would replace it, such as a dependency that programs never call themselves, a platform binary or an application. When most of a row's results are unrelated, sharpen its `search` instead of growing `unrelated`.
