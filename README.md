@@ -11,7 +11,7 @@ Only Effect 4 is listed. Every package here depends on an `effect` range that in
 - [Working with collections, dates and numbers](docs/working-with-collections-dates-and-numbers.md)
 - [Validating and encoding data](docs/validating-and-encoding-data.md)
 - [Calling HTTP and GraphQL APIs](docs/calling-http-and-graphql-apis.md)
-- [Serving HTTP, RPC and GraphQL](docs/serving-http-rpc-and-graphql.md)
+- [Serving HTTP and RPC](docs/serving-http-and-rpc.md)
 - [Using SQL databases](docs/using-sql-databases.md)
 - [Using document stores and BaaS](docs/using-document-stores-and-baas.md)
 - [Caching, rate limiting and key-value storage](docs/caching-rate-limiting-and-key-value-storage.md)

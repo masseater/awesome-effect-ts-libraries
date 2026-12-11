@@ -20,7 +20,7 @@ Read the page of the task at hand:
 - [Working with collections, dates and numbers](references/working-with-collections-dates-and-numbers.md): Transform collections, dates, durations and numbers without a utility library.
 - [Validating and encoding data](references/validating-and-encoding-data.md): Describe data once and decode, validate, encode or convert it to and from JSON, YAML, TOML, CSV, XML and binary formats.
 - [Calling HTTP and GraphQL APIs](references/calling-http-and-graphql-apis.md): Call REST, OpenAPI or GraphQL services with typed requests, retries and decoded responses.
-- [Serving HTTP, RPC and GraphQL](references/serving-http-rpc-and-graphql.md): Serve an API with typed endpoints, middleware, OpenAPI documentation, RPC or GraphQL.
+- [Serving HTTP and RPC](references/serving-http-and-rpc.md): Serve an API with typed endpoints, middleware, OpenAPI documentation or RPC.
 - [Using SQL databases](references/using-sql-databases.md): Query and migrate a SQL database with typed rows, transactions and batched requests.
 - [Using document stores and BaaS](references/using-document-stores-and-baas.md): Work with MongoDB, DynamoDB, Firebase, Supabase or Convex from Effect.
 - [Caching, rate limiting and key-value storage](references/caching-rate-limiting-and-key-value-storage.md): Cache results, persist queues, limit request rates, break circuits or store keys and values.
