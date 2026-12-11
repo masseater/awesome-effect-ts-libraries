@@ -1,4 +1,4 @@
-import { Array as Arr, DateTime, Option, pipe } from "effect";
+import { DateTime, Match, Option, pipe } from "effect";
 
 import { judge } from "./compatibility.ts";
 import type { PublishedPackage } from "./npm-registry.ts";
@@ -70,30 +70,15 @@ type RangeCheck = Readonly<{
   range: string;
 }>;
 
-const verdictFindings = (
-  check: RangeCheck,
-  effect4: boolean,
-  acceptsLatest: boolean,
-): readonly Finding[] =>
-  pipe(
-    [
-      {
-        when: !effect4,
-        finding: error(
-          check.name,
-          `${check.latest} depends on effect ${check.range}, which matches no stable Effect 4 release`,
-        ),
-      },
-      {
-        when: effect4 && !acceptsLatest,
-        finding: warning(
-          check.name,
-          `${check.latest} depends on effect ${check.range}, which excludes the latest Effect 4 release`,
-        ),
-      },
-    ],
-    Arr.filter(({ when }) => when),
-    Arr.map(({ finding }) => finding),
+const verdictFindings = (check: RangeCheck, effect4: boolean): readonly Finding[] =>
+  Match.value(effect4).pipe(
+    Match.when(true, (): readonly Finding[] => []),
+    Match.orElse(() => [
+      error(
+        check.name,
+        `${check.latest} depends on effect ${check.range}, which matches no stable Effect 4 release`,
+      ),
+    ]),
   );
 
 const rangeFindings = (check: PackageCheck, found: PublishedPackage): readonly Finding[] =>
@@ -108,11 +93,7 @@ const rangeFindings = (check: PackageCheck, found: PublishedPackage): readonly F
           ),
         ],
         onSome: (verdict) =>
-          verdictFindings(
-            { name: check.name, latest: found.latest, range },
-            verdict.effect4,
-            verdict.acceptsLatest,
-          ),
+          verdictFindings({ name: check.name, latest: found.latest, range }, verdict.effect4),
       }),
   });
 

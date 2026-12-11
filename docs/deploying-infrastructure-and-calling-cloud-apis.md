@@ -2,9 +2,11 @@
 
 Define cloud resources as code and call Cloudflare, AWS, Vercel or Neon APIs.
 
-- [`alchemy`](https://www.npmjs.com/package/alchemy) - Infrastructure as code written as Effect programs. Use to define Cloudflare, AWS and other resources.
-- [`@distilled.cloud/cloudflare`](https://www.npmjs.com/package/@distilled.cloud/cloudflare) - A generated Cloudflare API client with typed errors. Use to call the Cloudflare API.
-- [`@distilled.cloud/aws`](https://www.npmjs.com/package/@distilled.cloud/aws) - A generated AWS API client with typed errors. Use to call AWS APIs.
+A package marked pre-release has a pre-release as its latest version on npm. One marked behind effect depends on an `effect` range that leaves out the latest stable Effect 4 release, so installing it holds `effect` back.
+
+- [`alchemy`](https://www.npmjs.com/package/alchemy) (pre-release) - Infrastructure as code written as Effect programs. Use to define Cloudflare, AWS and other resources.
+- [`@distilled.cloud/cloudflare`](https://www.npmjs.com/package/@distilled.cloud/cloudflare) (pre-release, behind effect) - A generated Cloudflare API client with typed errors. Use to call the Cloudflare API.
+- [`@distilled.cloud/aws`](https://www.npmjs.com/package/@distilled.cloud/aws) (pre-release, behind effect) - A generated AWS API client with typed errors. Use to call AWS APIs.
 - [`effect-cf`](https://www.npmjs.com/package/effect-cf) - Primitives for Cloudflare Workers bindings. Use for bindings that @effect/platform-cloudflare does not wrap.
 - [`effect-vercel`](https://www.npmjs.com/package/effect-vercel) - Vercel AI Gateway, OIDC, OTLP flushing and Postgres pools. Use on Vercel.
 - [`@neon/effect`](https://www.npmjs.com/package/@neon/effect) - Neon's own Effect bindings for @neon/sdk: calls return Effects, paginated lists return Streams and errors are tagged. Use to manage Neon projects, branches and databases. Connect to the database itself with @effect/sql-pg.

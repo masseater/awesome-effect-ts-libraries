@@ -43,6 +43,8 @@ import {
   renderShowcaseDoc,
   renderSkill,
 } from "./render.ts";
+import type { Tags } from "./tags.ts";
+import { readTags, writeTags } from "./tags.ts";
 
 /** @hime5 catalog.cli.version */
 const VERSION = "0.0.1";
@@ -166,10 +168,9 @@ const report = Effect.fn("report")(function* reporting(
 const checkCatalog = Effect.gen(function* checking() {
   const catalog = yield* readCatalog;
   const published = yield* fetchPackages([EFFECT, ...publishedNames(catalog)], CONCURRENCY);
-  const effect = publishedIn(published, EFFECT);
   const now = yield* DateTime.now;
   const effectVersions = pipe(
-    effect,
+    publishedIn(published, EFFECT),
     Option.map((found) => found.versions),
     Option.getOrElse((): readonly string[] => []),
   );
@@ -179,6 +180,7 @@ const checkCatalog = Effect.gen(function* checking() {
     concurrency: CONCURRENCY,
   });
   const replacedNested = pipe(replaced, Arr.flatMap(replacedFindings(published)));
+  yield* writeTags(entries, published, effectVersions);
   yield* report(entries.length + replaced.length, [
     ...Arr.flatten(nested),
     ...replacedNested,
@@ -186,23 +188,32 @@ const checkCatalog = Effect.gen(function* checking() {
   ]);
 });
 
-const outputsOf = (catalog: Catalog): readonly Output[] => [
+const outputsOf = (catalog: Catalog, tags: Tags): readonly Output[] => [
   { file: README_FILE, text: renderReadme(catalog) },
   { file: SKILL_FILE, text: renderSkill(catalog) },
-  { file: `${DOCS_DIR}${REPLACEMENTS_PAGE}`, text: renderReplacementsDoc(catalog) },
-  { file: `${REFERENCES_DIR}${REPLACEMENTS_PAGE}`, text: renderReplacementsReference(catalog) },
-  { file: `${DOCS_DIR}${CAPABILITIES_PAGE}`, text: renderCapabilitiesDoc(catalog) },
-  { file: `${REFERENCES_DIR}${CAPABILITIES_PAGE}`, text: renderCapabilitiesReference(catalog) },
+  { file: `${DOCS_DIR}${REPLACEMENTS_PAGE}`, text: renderReplacementsDoc(catalog, tags) },
+  {
+    file: `${REFERENCES_DIR}${REPLACEMENTS_PAGE}`,
+    text: renderReplacementsReference(catalog, tags),
+  },
+  { file: `${DOCS_DIR}${CAPABILITIES_PAGE}`, text: renderCapabilitiesDoc(catalog, tags) },
+  {
+    file: `${REFERENCES_DIR}${CAPABILITIES_PAGE}`,
+    text: renderCapabilitiesReference(catalog, tags),
+  },
   { file: `${DOCS_DIR}${SHOWCASE_PAGE}`, text: renderShowcaseDoc(catalog) },
   ...pipe(
     catalog.categories,
-    Arr.map((category) => ({ file: `${DOCS_DIR}${pageOf(category)}`, text: renderDoc(category) })),
+    Arr.map((category) => ({
+      file: `${DOCS_DIR}${pageOf(category)}`,
+      text: renderDoc(category, tags),
+    })),
   ),
   ...pipe(
     catalog.categories,
     Arr.map((category) => ({
       file: `${REFERENCES_DIR}${pageOf(category)}`,
-      text: renderReference(category),
+      text: renderReference(category, tags),
     })),
   ),
 ];
@@ -275,7 +286,8 @@ const renderCatalog = Effect.fn("renderCatalog")(function* rendering({
   check,
 }: Readonly<{ check: boolean }>) {
   const catalog = yield* readCatalog;
-  const outputs = outputsOf(catalog);
+  const tags = yield* readTags();
+  const outputs = outputsOf(catalog, tags);
   const docsStale = yield* staleIn(DOCS_DIR, outputs);
   const referencesStale = yield* staleIn(REFERENCES_DIR, outputs);
   const stale = [...docsStale, ...referencesStale];

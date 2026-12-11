@@ -1,13 +1,20 @@
-import { Array as Arr, Match, Option, Order, String as Str, pipe } from "effect";
+import { Array as Arr, Match, String as Str, pipe } from "effect";
 
 import type { Capability, Catalog, Category, Entry, Replacement, Showcase } from "./catalog.ts";
-import { findEntry, moduleDir, partlyLibraries } from "./catalog.ts";
-
-/** @hime5 catalog.render.source-root */
-const SOURCE_ROOT = "https://github.com/Effect-TS/effect/blob/main/packages/effect/src/";
-
-/** @hime5 catalog.render.npm-root */
-const NPM_ROOT = "https://www.npmjs.com/package/";
+import { packageNamesOf, partlyLibraries } from "./catalog.ts";
+import {
+  NPM_ROOT,
+  codes,
+  legend,
+  linkOfUse,
+  linkedModules,
+  lines,
+  npmLink,
+  table,
+  usedCodes,
+} from "./markdown.ts";
+import type { Tags } from "./tags.ts";
+import { tagSuffix } from "./tags.ts";
 
 /** @hime5 catalog.render.repository */
 const REPOSITORY = "https://github.com/masseater/awesome-effect-ts-libraries";
@@ -20,7 +27,7 @@ const REPLACEMENTS_TITLE = "Replacing common libraries";
 
 /** @hime5 catalog.render.replacements-need */
 const REPLACEMENTS_NEED =
-  "Each row names libraries that TypeScript projects commonly use and what an Effect 4 program uses instead, with the modules of `effect` first. Native means the replacement is written in Effect, wrapper that it wraps the same library or service, build that you assemble it from the modules listed, and none that Effect has nothing for it.";
+  "Each row names libraries that TypeScript projects commonly use and what an Effect 4 program uses instead, with the modules of `effect` first. Native means the replacement is written in Effect and depends on none of the libraries, even when it calls the same service; wrapper that it depends on each library or on the package that library is built on; build that you assemble it from the entries listed; and none that Effect has nothing for it.";
 
 /** @hime5 catalog.render.capabilities-title */
 const CAPABILITIES_TITLE = "What Effect makes possible";
@@ -44,8 +51,6 @@ const FIT_LABEL: Readonly<Record<Replacement["fit"], string>> = {
   none: "None",
 };
 
-const lines = (parts: readonly string[]): string => pipe(parts, Arr.join("\n"));
-
 export const anchorOf = (title: string): string =>
   pipe(title, Str.toLowerCase, Str.replaceAll(NOT_IN_ANCHOR, ""), Str.replaceAll(" ", "-"));
 
@@ -60,73 +65,49 @@ export const CAPABILITIES_PAGE = `${anchorOf(CAPABILITIES_TITLE)}.md`;
 /** @hime5 catalog.render.showcase-page */
 export const SHOWCASE_PAGE = `${anchorOf(SHOWCASE_TITLE)}.md`;
 
-const npmLink = (name: string): string => `[\`${name}\`](${NPM_ROOT}${name})`;
+const categoryNames = (category: Category): readonly string[] =>
+  pipe(category.entries, Arr.flatMap(packageNamesOf));
 
-const moduleLink = (path: string, ref: string): string => {
-  const prefix = `${path}/`;
-  return `[\`${ref}\`](${SOURCE_ROOT}${moduleDir(path)}${pipe(ref, Str.slice(prefix.length))}.ts)`;
-};
-
-const linkOfUse =
-  (catalog: Catalog) =>
-  (ref: string): string =>
-    pipe(
-      findEntry(catalog, ref),
-      Option.filter(
-        (entry): entry is Extract<Entry, { kind: "module" }> => entry.kind === "module",
-      ),
-      Option.match({
-        onNone: () => npmLink(ref),
-        onSome: (entry) => moduleLink(entry.path, ref),
-      }),
-    );
-
-const codes = (names: readonly string[]): string =>
-  pipe(
-    names,
-    Arr.map((name) => `\`${name}\``),
-    Arr.join(", "),
+const linkedLine = (tags: Tags): ((entry: Entry) => string) =>
+  Match.type<Entry>().pipe(
+    Match.discriminatorsExhaustive("kind")({
+      module: (entry) =>
+        `- **\`${entry.path}\`** ${linkedModules(entry.path, entry.modules)} - ${entry.summary} ${entry.pick}`,
+      package: (entry) =>
+        `- [\`${entry.name}\`](${NPM_ROOT}${entry.name})${tagSuffix(tags, entry.name)} - ${entry.summary} ${entry.pick}`,
+      tool: (entry) =>
+        `- [\`${entry.name}\`](${NPM_ROOT}${entry.name})${tagSuffix(tags, entry.name)} - ${entry.summary} ${entry.pick}`,
+    }),
   );
 
-const linkedModules = (path: string, modules: readonly string[]): string =>
-  pipe(
-    modules,
-    Arr.map((module) => `[\`${module}\`](${SOURCE_ROOT}${moduleDir(path)}${module}.ts)`),
-    Arr.join(", "),
+const plainLine = (tags: Tags): ((entry: Entry) => string) =>
+  Match.type<Entry>().pipe(
+    Match.discriminatorsExhaustive("kind")({
+      module: (entry) =>
+        `- \`${entry.path}\`: ${pipe(entry.modules, Arr.join(", "))}. ${entry.summary} ${entry.pick}`,
+      package: (entry) =>
+        `- \`${entry.name}\`${tagSuffix(tags, entry.name)}: ${entry.summary} ${entry.pick}`,
+      tool: (entry) =>
+        `- \`${entry.name}\`${tagSuffix(tags, entry.name)}: ${entry.summary} ${entry.pick}`,
+    }),
   );
 
-const linkedLine: (entry: Entry) => string = Match.type<Entry>().pipe(
-  Match.discriminatorsExhaustive("kind")({
-    module: (entry) =>
-      `- **\`${entry.path}\`** ${linkedModules(entry.path, entry.modules)} - ${entry.summary} ${entry.pick}`,
-    package: (entry) =>
-      `- [\`${entry.name}\`](${NPM_ROOT}${entry.name}) - ${entry.summary} ${entry.pick}`,
-    tool: (entry) =>
-      `- [\`${entry.name}\`](${NPM_ROOT}${entry.name}) - ${entry.summary} ${entry.pick}`,
-  }),
-);
-
-const plainLine: (entry: Entry) => string = Match.type<Entry>().pipe(
-  Match.discriminatorsExhaustive("kind")({
-    module: (entry) =>
-      `- \`${entry.path}\`: ${pipe(entry.modules, Arr.join(", "))}. ${entry.summary} ${entry.pick}`,
-    package: (entry) => `- \`${entry.name}\`: ${entry.summary} ${entry.pick}`,
-    tool: (entry) => `- \`${entry.name}\`: ${entry.summary} ${entry.pick}`,
-  }),
-);
-
-export const renderDoc = (category: Category): string =>
-  lines([
+export const renderDoc = (category: Category, tags: Tags): string => {
+  const entryLines = pipe(category.entries, Arr.map(linkedLine(tags)));
+  return lines([
     `# ${category.title}`,
     "",
     category.need,
     "",
-    ...pipe(category.entries, Arr.map(linkedLine)),
+    ...legend(tags, categoryNames(category)),
+    ...entryLines,
     "",
   ]);
+};
 
-export const renderReference = (category: Category): string =>
-  lines([
+export const renderReference = (category: Category, tags: Tags): string => {
+  const entryLines = pipe(category.entries, Arr.map(plainLine(tags)));
+  return lines([
     "---",
     `description: Read when the task is ${Str.uncapitalize(category.title)}.`,
     "---",
@@ -135,9 +116,11 @@ export const renderReference = (category: Category): string =>
     "",
     category.need,
     "",
-    ...pipe(category.entries, Arr.map(plainLine)),
+    ...legend(tags, categoryNames(category)),
+    ...entryLines,
     "",
   ]);
+};
 
 export const renderReadme = (catalog: Catalog): string =>
   lines([
@@ -210,11 +193,11 @@ export const renderSkill = (catalog: Catalog): string =>
   ]);
 
 const replacementCells =
-  (catalog: Catalog) =>
+  (catalog: Catalog, tags: Tags) =>
   (replacement: Replacement): readonly string[] => [
     replacement.need,
     pipe(replacement.instead, Arr.map(npmLink), Arr.join(", ")),
-    pipe(replacement.use, Arr.map(linkOfUse(catalog)), Arr.join(", ")),
+    pipe(replacement.use, Arr.map(linkOfUse(catalog, tags)), Arr.join(", ")),
     FIT_LABEL[replacement.fit],
     replacement.pick,
   ];
@@ -225,63 +208,44 @@ const REPLACEMENTS_HEAD = ["Need", "Instead of", "Use", "Fit", "How"];
 /** @hime5 catalog.render.capabilities-head */
 const CAPABILITIES_HEAD = ["What you can do", "Partly done by", "Use", "How"];
 
-const tableRow = (cells: readonly string[]): string => `| ${pipe(cells, Arr.join(" | "))} |`;
-
-const table = (
-  heads: readonly string[],
-  rows: readonly (readonly string[])[],
-): readonly string[] => {
-  const widths = pipe(
-    heads,
-    Arr.map((head, column) => {
-      const cellOf = (row: readonly string[]): string =>
-        pipe(
-          row,
-          Arr.get(column),
-          Option.getOrElse(() => ""),
-        );
-      const lengths = pipe(
-        rows,
-        Arr.map((row) => cellOf(row).length),
-      );
-      return Arr.max(Arr.append(lengths, head.length), Order.Number);
-    }),
+const replacementUses = (catalog: Catalog): readonly string[] =>
+  pipe(
+    catalog.replacements,
+    Arr.flatMap((replacement) => replacement.use),
   );
-  const padded = (cells: readonly string[]): readonly string[] =>
-    Arr.zipWith(cells, widths, (cell, width) => pipe(cell, Str.padEnd(width)));
-  const rule = pipe(
-    widths,
-    Arr.map((width) => pipe("-", Str.repeat(width))),
-  );
-  return [
-    tableRow(padded(heads)),
-    tableRow(rule),
-    ...pipe(rows, Arr.map(padded), Arr.map(tableRow)),
-  ];
-};
 
-export const renderReplacementsDoc = (catalog: Catalog): string => {
-  const rows = pipe(catalog.replacements, Arr.map(replacementCells(catalog)));
+const capabilityUses = (catalog: Catalog): readonly string[] =>
+  pipe(
+    catalog.capabilities,
+    Arr.flatMap((capability) => capability.use),
+  );
+
+export const renderReplacementsDoc = (catalog: Catalog, tags: Tags): string => {
+  const rows = pipe(catalog.replacements, Arr.map(replacementCells(catalog, tags)));
   return lines([
     `# ${REPLACEMENTS_TITLE}`,
     "",
     REPLACEMENTS_NEED,
     "",
+    ...legend(tags, replacementUses(catalog)),
     ...table(REPLACEMENTS_HEAD, rows),
     "",
   ]);
 };
 
-const replacementLine = (replacement: Replacement): string =>
-  Arr.match(replacement.use, {
-    onEmpty: () =>
-      `- ${replacement.need} (${FIT_LABEL[replacement.fit]}): nothing in Effect replaces ${codes(replacement.instead)}. ${replacement.pick}`,
-    onNonEmpty: (use) =>
-      `- ${replacement.need} (${FIT_LABEL[replacement.fit]}): instead of ${codes(replacement.instead)}, use ${codes(use)}. ${replacement.pick}`,
-  });
+const replacementLine =
+  (tags: Tags) =>
+  (replacement: Replacement): string =>
+    Arr.match(replacement.use, {
+      onEmpty: () =>
+        `- ${replacement.need} (${FIT_LABEL[replacement.fit]}): nothing in Effect replaces ${codes(replacement.instead)}. ${replacement.pick}`,
+      onNonEmpty: (use) =>
+        `- ${replacement.need} (${FIT_LABEL[replacement.fit]}): instead of ${codes(replacement.instead)}, use ${usedCodes(tags, use)}. ${replacement.pick}`,
+    });
 
-export const renderReplacementsReference = (catalog: Catalog): string =>
-  lines([
+export const renderReplacementsReference = (catalog: Catalog, tags: Tags): string => {
+  const rowLines = pipe(catalog.replacements, Arr.map(replacementLine(tags)));
+  return lines([
     "---",
     "description: Read when a project already uses or is about to add a common TypeScript library, to find what an Effect 4 program uses instead.",
     "---",
@@ -290,42 +254,46 @@ export const renderReplacementsReference = (catalog: Catalog): string =>
     "",
     REPLACEMENTS_NEED,
     "",
-    ...pipe(catalog.replacements, Arr.map(replacementLine)),
+    ...legend(tags, replacementUses(catalog)),
+    ...rowLines,
     "",
   ]);
+};
 
 const capabilityCells =
-  (catalog: Catalog) =>
+  (catalog: Catalog, tags: Tags) =>
   (capability: Capability): readonly string[] => [
     capability.need,
     pipe(partlyLibraries(catalog, capability), Arr.map(npmLink), Arr.join(", ")),
-    pipe(capability.use, Arr.map(linkOfUse(catalog)), Arr.join(", ")),
+    pipe(capability.use, Arr.map(linkOfUse(catalog, tags)), Arr.join(", ")),
     capability.pick,
   ];
 
-export const renderCapabilitiesDoc = (catalog: Catalog): string => {
-  const rows = pipe(catalog.capabilities, Arr.map(capabilityCells(catalog)));
+export const renderCapabilitiesDoc = (catalog: Catalog, tags: Tags): string => {
+  const rows = pipe(catalog.capabilities, Arr.map(capabilityCells(catalog, tags)));
   return lines([
     `# ${CAPABILITIES_TITLE}`,
     "",
     CAPABILITIES_NEED,
     "",
+    ...legend(tags, capabilityUses(catalog)),
     ...table(CAPABILITIES_HEAD, rows),
     "",
   ]);
 };
 
 const capabilityLine =
-  (catalog: Catalog) =>
+  (catalog: Catalog, tags: Tags) =>
   (capability: Capability): string =>
     Arr.match(partlyLibraries(catalog, capability), {
-      onEmpty: () => `- ${capability.need}: use ${codes(capability.use)}. ${capability.pick}`,
+      onEmpty: () =>
+        `- ${capability.need}: use ${usedCodes(tags, capability.use)}. ${capability.pick}`,
       onNonEmpty: (partly) =>
-        `- ${capability.need}: use ${codes(capability.use)}. Part of it is done by ${codes(partly)}. ${capability.pick}`,
+        `- ${capability.need}: use ${usedCodes(tags, capability.use)}. Part of it is done by ${codes(partly)}. ${capability.pick}`,
     });
 
-export const renderCapabilitiesReference = (catalog: Catalog): string => {
-  const capabilityLines = pipe(catalog.capabilities, Arr.map(capabilityLine(catalog)));
+export const renderCapabilitiesReference = (catalog: Catalog, tags: Tags): string => {
+  const capabilityLines = pipe(catalog.capabilities, Arr.map(capabilityLine(catalog, tags)));
   return lines([
     "---",
     "description: Read when deciding whether Effect is worth it for part of a program, or when looking for what Effect adds beyond replacing a library.",
@@ -335,6 +303,7 @@ export const renderCapabilitiesReference = (catalog: Catalog): string => {
     "",
     CAPABILITIES_NEED,
     "",
+    ...legend(tags, capabilityUses(catalog)),
     ...capabilityLines,
     "",
   ]);

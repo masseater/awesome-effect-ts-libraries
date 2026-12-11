@@ -15,6 +15,13 @@ import {
   renderShowcaseDoc,
   renderSkill,
 } from "./render.ts";
+import type { Tags } from "./tags.ts";
+
+/** @hime5 catalog.render-test.no-tags */
+const noTags: Tags = {};
+
+/** @hime5 catalog.render-test.tags */
+const tags: Tags = { "@effect/platform-node": ["pre-release", "behind-effect"] };
 
 /** @hime5 catalog.render-test.category */
 const category: Category = {
@@ -82,7 +89,7 @@ describe("anchorOf", () => {
 
 describe("renderDoc", () => {
   it("links modules to their source and packages to npm", () => {
-    const page = renderDoc(category);
+    const page = renderDoc(category, noTags);
 
     expect(Str.startsWith("# Calling HTTP, GraphQL and RPC\n")(page)).toBe(true);
     expect(page).toContain(
@@ -104,7 +111,7 @@ describe("renderReadme", () => {
 
 describe("renderReference", () => {
   it("writes a description and one unlinked line per entry", () => {
-    const page = renderReference(category);
+    const page = renderReference(category, noTags);
 
     expect(
       Str.startsWith(
@@ -128,7 +135,7 @@ describe("renderSkill", () => {
 
 describe("renderReplacementsDoc", () => {
   it("writes an aligned table with modules linked to source and packages to npm", () => {
-    const page = renderReplacementsDoc(catalog);
+    const page = renderReplacementsDoc(catalog, noTags);
 
     expect(page).toContain("| Need         | Instead of ");
     expect(page).toContain("| ------------ | ------------------------------------------------ |");
@@ -140,7 +147,7 @@ describe("renderReplacementsDoc", () => {
 
 describe("renderReplacementsReference", () => {
   it("says when nothing in Effect replaces a library", () => {
-    const page = renderReplacementsReference(catalog);
+    const page = renderReplacementsReference(catalog, noTags);
 
     expect(page).toContain(
       "- HTTP clients (Native): instead of `axios`, use `effect/http/HttpClient`, `@effect/platform-node`. Use HttpClient.",
@@ -151,7 +158,7 @@ describe("renderReplacementsReference", () => {
 
 describe("renderCapabilitiesDoc", () => {
   it("writes a table that links what to use", () => {
-    const page = renderCapabilitiesDoc(catalog);
+    const page = renderCapabilitiesDoc(catalog, noTags);
 
     expect(Str.startsWith("# What Effect makes possible\n")(page)).toBe(true);
     expect(page).toContain(
@@ -162,10 +169,10 @@ describe("renderCapabilitiesDoc", () => {
 
 describe("renderCapabilitiesReference", () => {
   it("writes one unlinked line per capability", () => {
-    expect(renderCapabilitiesReference(catalog)).toContain(
+    expect(renderCapabilitiesReference(catalog, noTags)).toContain(
       "- Cancel a request: use `effect/http/HttpClient`, `@effect/platform-node`. Part of it is done by `axios`. Interrupt its fiber.",
     );
-    expect(renderCapabilitiesReference(catalog)).toContain(
+    expect(renderCapabilitiesReference(catalog, noTags)).toContain(
       "- Retry: use `effect/http/HttpClient`. Use a Schedule.",
     );
   });
@@ -182,5 +189,29 @@ describe("renderSkill and renderReadme", () => {
     expect(renderSkill(catalog)).toContain("(references/what-effect-makes-possible.md)");
     expect(renderReadme(catalog)).toContain("(docs/what-effect-makes-possible.md)");
     expect(renderReadme(catalog)).toContain("(docs/built-with-effect.md)");
+  });
+});
+
+describe("tags", () => {
+  it("mark a tagged package on its page and explain the marks once", () => {
+    const page = renderDoc(category, tags);
+
+    expect(page).toContain(
+      "- [`@effect/platform-node`](https://www.npmjs.com/package/@effect/platform-node) (pre-release, behind effect) - Node. Use on Node.",
+    );
+    expect(page).toContain("A package marked pre-release");
+    expect(renderDoc(category, noTags)).not.toContain("A package marked pre-release");
+  });
+
+  it("mark a tagged package wherever a replacement or capability uses it", () => {
+    expect(renderReplacementsReference(catalog, tags)).toContain(
+      "use `effect/http/HttpClient`, `@effect/platform-node` (pre-release, behind effect).",
+    );
+    expect(renderCapabilitiesDoc(catalog, tags)).toContain(
+      "[`@effect/platform-node`](https://www.npmjs.com/package/@effect/platform-node) (pre-release, behind effect)",
+    );
+    expect(renderReference(category, tags)).toContain(
+      "- `@effect/platform-node` (pre-release, behind effect): Node. Use on Node.",
+    );
   });
 });

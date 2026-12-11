@@ -140,8 +140,15 @@
         {
           "kind": "module",
           "path": "effect",
-          "modules": ["Schema", "SchemaGetter", "SchemaTransformation", "JsonSchema"],
-          "summary": "Schemas that decode, encode and validate values, derive JSON Schema and Standard Schema, and back errors and classes.",
+          "modules": [
+            "Schema",
+            "SchemaGetter",
+            "SchemaTransformation",
+            "JsonSchema",
+            "SchemaRepresentation",
+            "Codegen"
+          ],
+          "summary": "Schemas that decode, encode and validate values, derive JSON Schema and Standard Schema, read JSON Schema documents, generate schema source and back errors and classes.",
           "pick": "Use for every boundary where untyped data enters. Do not add zod or another validator next to it."
         },
         {
@@ -618,7 +625,7 @@
           "kind": "package",
           "name": "@yielded/sync",
           "summary": "Shared state with typed actions and live updates, with server and client runtimes, browser persistence and Cloudflare hosting in sibling packages.",
-          "pick": "Use when clients share live state that a server owns, instead of replicating an event log with effect/eventlog. It is still in beta."
+          "pick": "Use when clients share live state that a server owns, instead of replicating an event log with effect/eventlog."
         }
       ]
     },
@@ -718,7 +725,7 @@
           "kind": "package",
           "name": "@yielded/agent",
           "summary": "An agent harness on effect/ai with durable threads, subagents, sandboxes and limits on turns, tool calls and time.",
-          "pick": "Use when an agent must run many turns, survive restarts or spawn subagents, which Chat and Toolkit alone leave to you. It is still in beta."
+          "pick": "Use when an agent must run many turns, survive restarts or spawn subagents, which Chat and Toolkit alone leave to you."
         },
         {
           "kind": "package",
@@ -1261,7 +1268,7 @@
           "kind": "package",
           "name": "@yielded/auth",
           "summary": "Authentication, sessions and identity workflows, with adapters for Cloudflare Workers, SQL and Drizzle storage, Electron and React Native in sibling packages.",
-          "pick": "Use to build sign-in and sessions on Effect instead of better-auth. It is still in beta."
+          "pick": "Use to build sign-in and sessions on Effect instead of better-auth."
         },
         {
           "kind": "package",
@@ -1492,7 +1499,8 @@
         "true-myth",
         "@swan-io/boxed",
         "oxide.ts",
-        "option-t"
+        "option-t",
+        "lib-result"
       ],
       "use": ["effect/Effect", "effect/Result", "effect/Option"],
       "fit": "native",
@@ -1862,7 +1870,12 @@
         "class-validator",
         "class-transformer",
         "@badrap/valita",
-        "myzod"
+        "myzod",
+        "ow",
+        "typescript-is",
+        "computed-types",
+        "ts-codec",
+        "json-decoder"
       ],
       "use": ["effect/Schema"],
       "fit": "native",
@@ -1878,9 +1891,16 @@
     {
       "need": "Validating against a JSON Schema document",
       "instead": ["ajv"],
-      "use": [],
-      "fit": "none",
-      "pick": "Effect neither validates data against a JSON Schema document nor builds a Schema from one. Keep ajv for documents you receive, and write your own schemas as Schema."
+      "use": ["effect/SchemaRepresentation"],
+      "fit": "native",
+      "pick": "SchemaRepresentation.fromJsonSchemaDocument turns a Draft 2020-12 document into a Schema to decode with. It rejects $dynamicRef, contains, active if/then/else, the unevaluated keywords and references outside #/$defs, so keep ajv for documents that use them."
+    },
+    {
+      "need": "Types from a JSON Schema document",
+      "instead": ["json-schema-to-ts"],
+      "use": ["effect/SchemaRepresentation", "effect/Codegen"],
+      "fit": "native",
+      "pick": "fromJsonSchemaDocument and toRepresentation turn the document into a representation, and Codegen.Module.addSchemas writes the Schema and its type as TypeScript source to commit. Codegen is experimental."
     },
     {
       "need": "Data shapes for the database and the API",
@@ -1933,7 +1953,17 @@
     },
     {
       "need": "Tar archives",
-      "instead": ["tar", "tar-stream", "tar-fs", "nanotar", "modern-tar", "archiver"],
+      "instead": [
+        "tar",
+        "tar-stream",
+        "tar-fs",
+        "nanotar",
+        "modern-tar",
+        "archiver",
+        "tar-js",
+        "tarts",
+        "it-tar"
+      ],
       "use": ["effect/encoding/Tar"],
       "fit": "native",
       "pick": "Tar reads and writes archives; archiver writes ZIP too."
@@ -2617,23 +2647,39 @@
       "pick": "effect/ui/kit components carry no styles; style them yourself or keep the library with its framework."
     },
     {
-      "need": "CSS tools",
+      "need": "CSS-in-JS",
       "instead": [
         "styled-components",
         "@emotion/react",
-        "tailwindcss",
         "@pandacss/dev",
         "@vanilla-extract/css",
         "@stylexjs/stylex",
-        "sass",
-        "less",
-        "postcss",
-        "unocss",
         "@linaria/core"
       ],
       "use": [],
       "fit": "none",
-      "pick": "Keep CSS or a CSS tool."
+      "pick": "Effect does not style components; keep a CSS-in-JS library or plain CSS."
+    },
+    {
+      "need": "Utility-first CSS",
+      "instead": ["tailwindcss", "unocss"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not generate CSS; keep the utility framework."
+    },
+    {
+      "need": "CSS preprocessors",
+      "instead": ["sass", "less"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not compile stylesheets; keep the preprocessor."
+    },
+    {
+      "need": "Transforming CSS",
+      "instead": ["postcss"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect does not transform stylesheets; keep PostCSS in the build."
     },
     {
       "need": "Headless component kits",
@@ -2977,6 +3023,13 @@
       "use": ["effect-firebase", "@effect-firebase/admin"],
       "fit": "wrapper",
       "pick": "Firestore and Cloud Functions triggers: @effect-firebase/admin runs effect-firebase on the Admin SDK."
+    },
+    {
+      "need": "Firebase Authentication",
+      "instead": ["firebase"],
+      "use": ["effect/jose/Jwt", "effect/jose/Jwks", "effect/http/HttpClient"],
+      "fit": "build",
+      "pick": "Nothing in Effect wraps Firebase Authentication: verify its ID tokens with Jwt against Google's securetoken Jwks, and call the Identity Toolkit REST API through HttpClient."
     },
     {
       "need": "Supabase",
@@ -3341,7 +3394,7 @@
       "instead": ["@liveblocks/client", "partyserver"],
       "use": ["@yielded/sync"],
       "fit": "native",
-      "pick": "Clients share state that a server owns, change it with typed actions and receive live updates; it is still in beta."
+      "pick": "Clients share state that a server owns, change it with typed actions and receive live updates."
     },
     {
       "need": "Broadcasting messages to connected clients",
@@ -3429,7 +3482,7 @@
         "@yielded/agent"
       ],
       "fit": "build",
-      "pick": "Write the loop with Chat and Toolkit and make it durable with Workflow, or take @yielded/agent while it is in beta."
+      "pick": "Write the loop with Chat and Toolkit and make it durable with Workflow, or take @yielded/agent."
     },
     {
       "need": "Cloudflare sandboxes",
@@ -3875,14 +3928,14 @@
       ],
       "use": ["@yielded/oauth"],
       "fit": "native",
-      "pick": "@yielded/oauth runs the OAuth and OpenID Connect flows in Effect. It is still in beta."
+      "pick": "@yielded/oauth runs the OAuth and OpenID Connect flows in Effect."
     },
     {
       "need": "Passkeys",
       "instead": ["@simplewebauthn/server", "@simplewebauthn/browser"],
       "use": ["@yielded/auth-simplewebauthn"],
       "fit": "wrapper",
-      "pick": "@yielded/auth-simplewebauthn adds passkeys on top of SimpleWebAuthn. It is still in beta."
+      "pick": "@yielded/auth-simplewebauthn adds passkeys on top of SimpleWebAuthn."
     },
     {
       "need": "Logto APIs",
@@ -4029,6 +4082,20 @@
       "pick": "Nothing in Effect wraps the Vercel REST API; call it through HttpClient or wrap @vercel/sdk in a service."
     },
     {
+      "need": "Netlify Functions helpers",
+      "instead": ["@netlify/functions", "@netlify/edge-functions"],
+      "use": [],
+      "fit": "none",
+      "pick": "Nothing in Effect wraps the Netlify helpers; export the handler that HttpRouter.toWebHandler builds and call the helpers directly."
+    },
+    {
+      "need": "Netlify Blobs",
+      "instead": ["@netlify/blobs"],
+      "use": [],
+      "fit": "none",
+      "pick": "Nothing in Effect wraps Netlify Blobs; wrap the client in a service with Effect.tryPromise."
+    },
+    {
       "need": "GitHub API",
       "instead": ["@octokit/rest", "octokit", "@octokit/core", "@octokit/graphql"],
       "use": ["@timmo001/effect-gh"],
@@ -4065,7 +4132,14 @@
     },
     {
       "need": "Formatting",
-      "instead": ["prettier", "@biomejs/biome", "dprint"],
+      "instead": [
+        "prettier",
+        "@biomejs/biome",
+        "dprint",
+        "prettier-plugin-tailwindcss",
+        "prettier-plugin-organize-imports",
+        "@prettier/plugin-xml"
+      ],
       "use": [],
       "fit": "none",
       "pick": "Keep a formatter; @effect/dprint formats Effect code for dprint."
@@ -4080,7 +4154,10 @@
         "tslint",
         "@eslint/js",
         "typescript-eslint",
-        "oxlint"
+        "oxlint",
+        "eslint-config-prettier",
+        "eslint-config-airbnb",
+        "eslint-config-next"
       ],
       "use": [],
       "fit": "none",
@@ -4172,7 +4249,8 @@
         "square",
         "@polar-sh/sdk",
         "razorpay",
-        "@mollie/api-client"
+        "@mollie/api-client",
+        "paypal-rest-sdk"
       ],
       "use": [],
       "fit": "none",
@@ -4189,7 +4267,8 @@
         "flagsmith",
         "flagsmith-nodejs",
         "flags",
-        "posthog-node"
+        "posthog-node",
+        "@vercel/flags"
       ],
       "use": [],
       "fit": "none",

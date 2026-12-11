@@ -63,10 +63,10 @@ describe("packageFindings", () => {
     expect(severities(check)).toStrictEqual(["error"]);
   });
 
-  it("warns about a range pinned below the latest release", () => {
+  it("leaves a range pinned below the latest release to the tags", () => {
     const check = checkOf({ published: published({ effectRange: Option.some("~4.1.0") }) });
 
-    expect(severities(check)).toStrictEqual(["warning"]);
+    expect(severities(check)).toStrictEqual([]);
   });
 
   it("reports deprecation and staleness", () => {
