@@ -63,4 +63,4 @@ jobs:
           EXECUTION_FILE: ${{ steps.claude.outputs.execution_file }}
         run: >-
           jq -r '.[] | select(.type == "result") | .result, "", "Denied:", (.permission_denials[]? | "- \(.tool_name): \(.tool_input | tostring)")'
-          "$EXECUTION_FILE" >> "$GITHUB_STEP_SUMMARY"
+          "$EXECUTION_FILE"
