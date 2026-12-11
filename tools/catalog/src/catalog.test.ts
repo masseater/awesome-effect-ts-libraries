@@ -68,14 +68,14 @@ describe("catalogProblems on capabilities and order", () => {
       capabilities: [
         { need: "Nothing", partly: [], use: [], pick: "" },
         { need: "Missing", partly: ["got"], use: ["effect/Missing"], pick: "" },
-        { need: "Compared", partly: ["axios"], use: ["effect/http/HttpClient"], pick: "" },
+        { need: "Compared", partly: ["HTTP clients"], use: ["effect/http/HttpClient"], pick: "" },
       ],
     };
 
     expect(catalogProblems(broken)).toStrictEqual([
       '"Nothing" must name what to use',
       '"Missing" uses effect/Missing, which no entry lists',
-      '"Missing" names got, which no replacement lists',
+      '"Missing" names got, which no replacement is called',
     ]);
   });
 
@@ -107,6 +107,19 @@ describe("catalogProblems on capabilities and order", () => {
     expect(catalogProblems(broken)).toStrictEqual([
       `"Calling HTTP" ${message}`,
       `"Tests" ${message}`,
+    ]);
+  });
+});
+
+describe("catalogProblems on replacement names", () => {
+  it("reports replacements that share a name", () => {
+    const broken: Catalog = {
+      ...catalog,
+      replacements: [...catalog.replacements, ...catalog.replacements],
+    };
+
+    expect(catalogProblems(broken)).toStrictEqual([
+      'more than one replacement is called "HTTP clients"',
     ]);
   });
 });

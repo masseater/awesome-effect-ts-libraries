@@ -49,11 +49,18 @@ const catalog: Catalog = {
       pick: "Use HttpClient.",
     },
     { need: "Payments", instead: ["stripe"], use: [], fit: "none", pick: "Keep it." },
+    {
+      need: "Fetch",
+      instead: ["axios"],
+      use: ["effect/http/HttpClient"],
+      fit: "native",
+      pick: "Use HttpClient.",
+    },
   ],
   capabilities: [
     {
       need: "Cancel a request",
-      partly: ["axios"],
+      partly: ["HTTP clients", "Fetch"],
       use: ["effect/http/HttpClient", "@effect/platform-node"],
       pick: "Interrupt its fiber.",
     },
