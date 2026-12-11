@@ -39,7 +39,8 @@ jobs:
           rust-cache: "false"
           sccache: "false"
           telemetry: "false"
-      - uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
+      - id: claude
+        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
         with:
           claude_code_oauth_token: ${{ env.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ env.GITHUB_APP_TOKEN }}
@@ -54,5 +55,12 @@ jobs:
             2. Find what changed in the Effect ecosystem since the last commit to libraries.json. Read the release posts and "This Week in Effect" issues on https://effect.website/blog newer than that commit, the list of packages under https://github.com/Effect-TS/effect/tree/main/packages, and https://github.com/Marve10s/awesome-effect. Search the web for packages released in that period too. Add new modules of effect, new official @effect packages, and community packages that cover a need the list does not, following the rules in AGENTS.md. Check each package on npm before adding it.
             3. Run `vp run catalog#catalog`, `vp run catalog#render` and `vp run verify`, and fix what fails until all three pass.
             4. If anything changed, commit it on a new branch named `refresh/${{ github.run_id }}` with a Conventional Commit message, push it, and open a pull request against main with `gh api repos/${{ github.repository }}/pulls`. In its body, list what you added, removed and kept despite a warning, each with the source you checked. Do not mark it as a draft.
+            5. End with a short report: the pull request you opened, or why nothing changed.
         env:
           GH_TOKEN: ${{ env.GITHUB_APP_TOKEN }}
+      - if: always() && steps.claude.outputs.execution_file != ''
+        env:
+          EXECUTION_FILE: ${{ steps.claude.outputs.execution_file }}
+        run: >-
+          jq -r '.[] | select(.type == "result") | .result, "", "Denied:", (.permission_denials[]? | "- \(.tool_name): \(.tool_input | tostring)")'
+          "$EXECUTION_FILE" >> "$GITHUB_STEP_SUMMARY"
