@@ -24,6 +24,7 @@ const published = (overrides: Partial<PublishedPackage>): Option.Option<Publishe
     deprecated: Option.none(),
     effectRange: Option.some("^4.0.0"),
     publishedAt: Option.some(recent),
+    dependencies: [],
     ...overrides,
   });
 

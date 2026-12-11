@@ -12,13 +12,21 @@ import {
 } from "effect";
 import type { PlatformError } from "effect";
 import { Command, Flag } from "effect/cli";
-import type { HttpClient, HttpClientError } from "effect/http";
 
 import type { Catalog, Entry } from "./catalog.ts";
-import { CatalogJson, moduleDir, catalogProblems } from "./catalog.ts";
+import {
+  CatalogJson,
+  catalogProblems,
+  entriesOf,
+  moduleDir,
+  publishedNames,
+  replacedLibraries,
+} from "./catalog.ts";
 import type { Finding } from "./findings.ts";
 import { packageFindings, toolFindings } from "./findings.ts";
-import { fetchPackage } from "./npm-registry.ts";
+import { fitFindings } from "./fit.ts";
+import type { Published } from "./npm-registry.ts";
+import { dependenciesIn, fetchPackages, publishedIn } from "./npm-registry.ts";
 import { CATALOG_FILE, DOCS_DIR, README_FILE, REFERENCES_DIR, SKILL_FILE } from "./paths.ts";
 import {
   CAPABILITIES_PAGE,
@@ -39,6 +47,9 @@ import {
 /** @hime5 catalog.cli.version */
 const VERSION = "0.0.1";
 
+/** @hime5 catalog.cli.effect */
+const EFFECT = "effect";
+
 /** @hime5 catalog.cli.concurrency */
 const CONCURRENCY = 8;
 
@@ -51,15 +62,6 @@ class CatalogFailed extends taggedError<CatalogFailed, { readonly brand: unique 
 
 /** @hime5 catalog.cli.output */
 type Output = Readonly<{ file: string; text: string }>;
-
-/** @hime5 catalog.cli.check-error */
-type CheckError =
-  | PlatformError.PlatformError
-  | HttpClientError.HttpClientError
-  | Schema.SchemaError;
-
-/** @hime5 catalog.cli.check-needs */
-type CheckNeeds = FileSystem.FileSystem | HttpClient.HttpClient;
 
 /** @hime5 catalog.cli.check-context */
 type CheckContext = Readonly<{ effectVersions: readonly string[]; now: DateTime.Utc }>;
@@ -81,17 +83,15 @@ const readCatalog = Effect.gen(function* reading() {
   return catalog;
 });
 
-const replacedFindings = (
-  name: string,
-): Effect.Effect<readonly Finding[], CheckError, CheckNeeds> =>
-  Effect.map(fetchPackage(name), (published) =>
-    Option.match(published, {
+const replacedFindings =
+  (published: Published) =>
+  (name: string): readonly Finding[] =>
+    Option.match(publishedIn(published, name), {
       onNone: (): readonly Finding[] => [
         { severity: "error", entry: name, message: "is replaced in the list but is not on npm" },
       ],
       onSome: (): readonly Finding[] => [],
-    }),
-  );
+    });
 
 const moduleFindings = Effect.fn("moduleFindings")(function* checking(
   path: string,
@@ -115,22 +115,28 @@ const moduleFindings = Effect.fn("moduleFindings")(function* checking(
 });
 
 const entryFindings =
-  (context: CheckContext) =>
-  (entry: Entry): Effect.Effect<readonly Finding[], CheckError, CheckNeeds> =>
+  (context: CheckContext, published: Published) =>
+  (
+    entry: Entry,
+  ): Effect.Effect<readonly Finding[], PlatformError.PlatformError, FileSystem.FileSystem> =>
     Match.value(entry).pipe(
       Match.discriminatorsExhaustive("kind")({
         module: (found) => moduleFindings(found.path, found.modules),
         package: (found) =>
-          Effect.map(fetchPackage(found.name), (published) =>
+          Effect.succeed(
             packageFindings({
               ...context,
               name: found.name,
-              published,
+              published: publishedIn(published, found.name),
             }),
           ),
         tool: (found) =>
-          Effect.map(fetchPackage(found.name), (published) =>
-            toolFindings({ name: found.name, published, now: context.now }),
+          Effect.succeed(
+            toolFindings({
+              name: found.name,
+              published: publishedIn(published, found.name),
+              now: context.now,
+            }),
           ),
       }),
     );
@@ -159,31 +165,24 @@ const report = Effect.fn("report")(function* reporting(
 /** @hime5 catalog.cli.check-catalog */
 const checkCatalog = Effect.gen(function* checking() {
   const catalog = yield* readCatalog;
-  const effect = yield* fetchPackage("effect");
+  const published = yield* fetchPackages([EFFECT, ...publishedNames(catalog)], CONCURRENCY);
+  const effect = publishedIn(published, EFFECT);
   const now = yield* DateTime.now;
   const effectVersions = pipe(
     effect,
     Option.map((found) => found.versions),
     Option.getOrElse((): readonly string[] => []),
   );
-  const entries = pipe(
-    catalog.categories,
-    Arr.flatMap((category) => category.entries),
-  );
-  const nested = yield* Effect.forEach(entries, entryFindings({ effectVersions, now }), {
+  const entries = entriesOf(catalog);
+  const replaced = replacedLibraries(catalog);
+  const nested = yield* Effect.forEach(entries, entryFindings({ effectVersions, now }, published), {
     concurrency: CONCURRENCY,
   });
-  const replaced = pipe(
-    catalog.replacements,
-    Arr.flatMap((replacement) => replacement.instead),
-    Arr.dedupe,
-  );
-  const replacedNested = yield* Effect.forEach(replaced, replacedFindings, {
-    concurrency: CONCURRENCY,
-  });
+  const replacedNested = pipe(replaced, Arr.flatMap(replacedFindings(published)));
   yield* report(entries.length + replaced.length, [
     ...Arr.flatten(nested),
-    ...Arr.flatten(replacedNested),
+    ...replacedNested,
+    ...fitFindings(catalog, dependenciesIn(published)),
   ]);
 });
 

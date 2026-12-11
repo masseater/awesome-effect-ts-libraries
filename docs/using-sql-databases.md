@@ -3,9 +3,9 @@
 Query and migrate a SQL database with typed rows, transactions and batched requests.
 
 - **`effect/sql`** [`SqlClient`](https://github.com/Effect-TS/effect/blob/main/packages/effect/src/sql/SqlClient.ts), [`SqlSchema`](https://github.com/Effect-TS/effect/blob/main/packages/effect/src/sql/SqlSchema.ts), [`SqlResolver`](https://github.com/Effect-TS/effect/blob/main/packages/effect/src/sql/SqlResolver.ts), [`SqlModel`](https://github.com/Effect-TS/effect/blob/main/packages/effect/src/sql/SqlModel.ts), [`Migrator`](https://github.com/Effect-TS/effect/blob/main/packages/effect/src/sql/Migrator.ts), [`MigratorFileSystem`](https://github.com/Effect-TS/effect/blob/main/packages/effect/src/sql/MigratorFileSystem.ts) - The SQL client interface, tagged-template statements, Schema-typed queries, request batching and migrations. Use as the only SQL layer; pick one of the drivers below for the database.
-- [`@effect/sql-pg`](https://www.npmjs.com/package/@effect/sql-pg) - PostgreSQL driver for SqlClient. Use for PostgreSQL.
+- [`@effect/sql-pg`](https://www.npmjs.com/package/@effect/sql-pg) - PostgreSQL driver for SqlClient that speaks the protocol itself, without pg. Use for PostgreSQL.
 - [`@effect/sql-pglite`](https://www.npmjs.com/package/@effect/sql-pglite) - PGlite driver, PostgreSQL in WebAssembly. Use for PostgreSQL in the browser or in tests without a server.
-- [`@effect/sql-sqlite-node`](https://www.npmjs.com/package/@effect/sql-sqlite-node) - SQLite driver for Node.js. Use for SQLite on Node.js.
+- [`@effect/sql-sqlite-node`](https://www.npmjs.com/package/@effect/sql-sqlite-node) - SQLite driver for SqlClient on Node.js's built-in node:sqlite. Use for SQLite on Node.js.
 - [`@effect/sql-sqlite-bun`](https://www.npmjs.com/package/@effect/sql-sqlite-bun) - SQLite driver for bun:sqlite. Use for SQLite on Bun.
 - [`@effect/sql-sqlite-wasm`](https://www.npmjs.com/package/@effect/sql-sqlite-wasm) - SQLite in WebAssembly for the browser. Use for SQLite in the browser.
 - [`@effect/sql-sqlite-react-native`](https://www.npmjs.com/package/@effect/sql-sqlite-react-native) - SQLite driver for React Native. Use for SQLite in a React Native app.

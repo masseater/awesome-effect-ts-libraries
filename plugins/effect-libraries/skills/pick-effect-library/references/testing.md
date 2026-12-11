@@ -7,7 +7,7 @@ description: Read when the task is testing.
 Test Effects with Vitest or another runner, control time, run documentation examples and drive browsers.
 
 - `effect/testing`: TestClock, TestConsole, TestSchema, TestTerminal. A controllable clock, a captured console and terminal, and Schema-driven test data. Use to test timeouts, schedules and output.
-- `effect`: Arbitrary. Derives fast-check arbitraries from a Schema and checks properties against them. Use for property-based tests instead of writing arbitraries by hand.
+- `effect`: Arbitrary. Generates and shrinks values from a Schema with its own engine and checks properties against them. Use for property-based tests instead of writing arbitraries by hand.
 - `effect/ui/testing`: Story, Scene, Play, Locator, TestHost. Tests for Effect UI components: stories that drive update with messages, scenes that render without a host, and plays that act on them. Use to test Effect UI components instead of Testing Library.
 - `effect/ui/html/testing`: HtmlLocator, HtmlPlay, Ssr, TestHtmlHost, BrowserCase. Finds elements by ARIA role and accessible name, plays user input on them and checks server-rendered HTML. Use for DOM tests of Effect UI.
 - `effect/http-api`: HttpApiTest. Calls an HttpApi in memory with its typed client. Use to test HttpApi handlers without a server.

@@ -12,5 +12,6 @@ Run background jobs, durable workflows that survive restarts, cron jobs or shard
 - [`effect-workflow-lambda`](https://www.npmjs.com/package/effect-workflow-lambda) - A WorkflowEngine on AWS Lambda and SQS. Use to run effect/workflow on AWS Lambda.
 - [`effect-encore`](https://www.npmjs.com/package/effect-encore) - Declarative actors and durable workflows on top of effect/cluster. Use when effect/cluster entities feel too low level.
 - [`effect-cqrs`](https://www.npmjs.com/package/effect-cqrs) - CQRS and event sourcing with aggregates, commands and SQL event stores. Use for event-sourced aggregates.
-- [`@effect-kafka/core`](https://www.npmjs.com/package/@effect-kafka/core) - Kafka producers and consumers as scoped services with typed errors, run on KafkaJS, Confluent's client or a native client. Use to publish to or consume from Kafka.
+- [`@effect-kafka/core`](https://www.npmjs.com/package/@effect-kafka/core) - Kafka services, message types and typed errors that a client adapter implements: @effect-kafka/native, or the adapters for KafkaJS and Confluent's client. Use with @effect-kafka/native to publish to or consume from Kafka.
+- [`@effect-kafka/native`](https://www.npmjs.com/package/@effect-kafka/native) - A Kafka client written in Effect over Node.js TCP and TLS, with SASL, compression and transactions. Use with @effect-kafka/core instead of KafkaJS or librdkafka.
 - [`effect-nats`](https://www.npmjs.com/package/effect-nats) - A NATS client written in Effect. Use to publish to or subscribe from NATS.
