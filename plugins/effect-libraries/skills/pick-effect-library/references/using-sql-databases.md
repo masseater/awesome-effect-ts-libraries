@@ -20,3 +20,9 @@ Query and migrate a SQL database with typed rows, transactions and batched reque
 - `@effect/sql-mssql`: Microsoft SQL Server driver. Use for SQL Server.
 - `@effect/sql-clickhouse`: ClickHouse driver. Use for ClickHouse.
 - `effect-qb`: A typed query builder that renders per dialect and runs through SqlClient. Use when queries are built dynamically and tagged templates get hard to type.
+- `pg-replicator`: A PostgreSQL logical replication client that streams inserts, updates and deletes decoded from pgoutput. Use for change data capture from PostgreSQL; @effect/sql-pg runs queries but does not read the write-ahead log.
+- `effect-prisma-generator`: A Prisma generator that wraps the Prisma Client in an Effect service with typed errors. Use only when a project keeps Prisma; effect/sql replaces it otherwise.
+- `prisma-effect-schema-generator`: A Prisma generator that emits Effect Schemas and table descriptors for every model. Use to validate rows against a schema.prisma that Prisma keeps owning.
+- `prisma-effect-kysely`: Generates Effect Schema codecs and Kysely table types from a Prisma 8 PostgreSQL contract. Use when Prisma 8 owns the PostgreSQL schema and Kysely runs the queries.
+- `@rc312/effect-snowflake`: An effect/sql SqlClient for Snowflake over the Apache Arrow ADBC driver, with a connection pool, lossless type mapping and Arrow results. Choose it to query Snowflake through SqlClient; the official @effect/sql-* drivers do not cover Snowflake.
+- `@typesql/effect`: Runs TypeSQL statements, typed from the database schema, as Effects on an Effect SqlClient for PostgreSQL, SQLite and MySQL. Use when queries are plain SQL strings whose row types TypeSQL infers from the database, rather than tagged templates typed by Schema.

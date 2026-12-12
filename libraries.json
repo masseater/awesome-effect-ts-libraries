@@ -62,7 +62,8 @@
             "Equal",
             "Hash",
             "Request",
-            "RequestResolver"
+            "RequestResolver",
+            "UndefinedOr"
           ],
           "summary": "Programs as values with typed errors, services provided by layers, results and options, tagged data, pattern matching, branded and utility types, structural equality, batched requests, and configuration read from the environment with secrets kept redacted.",
           "pick": "Use as the base of every program. Do not add a result type, a dependency injection container, a pattern matching library, a type utility library, a data loader or an environment loader next to it."
@@ -82,6 +83,12 @@
           ],
           "summary": "Scopes that release what was acquired in them, values that are refreshed and replaced with their resources, layers that can be rebuilt, a runtime that calls Effects from promise or callback code, ordered fallback plans with retries per step, and the clock and runtime settings as services.",
           "pick": "Use Scope for anything that must be closed, ManagedRuntime at the edge of a framework that is not written in Effect, and ExecutionPlan to fall back from one provider to another."
+        },
+        {
+          "kind": "package",
+          "name": "@graftland/graft",
+          "summary": "Mounts and unmounts Layers while a program runs, rebuilding what depends on a service when it changes and tearing it down when it goes, with remote services over effect/rpc.",
+          "pick": "Use for plugins or services that come and go at run time; LayerMap only builds layers by key and never tears down their dependents."
         }
       ]
     },
@@ -126,7 +133,13 @@
             "Formatter",
             "MutableHashMap",
             "Predicate",
-            "RegExp"
+            "RegExp",
+            "MutableRef",
+            "MutableHashSet",
+            "MutableList",
+            "Boolean",
+            "Reducer",
+            "Combiner"
           ],
           "summary": "Pipeable functions for arrays, records, structs and strings, immutable hash collections, orderings, exact decimals and fractions, byte sizes, seeded random numbers, time zones, durations, semantic versions, optics, graphs, tries, consistent hashing, text diffs, JSON patches readable formatting of values, type guards and escaping text for regular expressions.",
           "pick": "Use before reaching for lodash, ramda, immer, date-fns, semver, graphology, diff, fast-json-patch or @sindresorhus/is."
@@ -146,7 +159,9 @@
             "SchemaTransformation",
             "JsonSchema",
             "SchemaRepresentation",
-            "Codegen"
+            "Codegen",
+            "SchemaParser",
+            "SchemaIssue"
           ],
           "summary": "Schemas that decode, encode and validate values, derive JSON Schema and Standard Schema, read JSON Schema documents, generate schema source and back errors and classes.",
           "pick": "Use for every boundary where untyped data enters. Do not add zod or another validator next to it."
@@ -169,7 +184,8 @@
             "Tar",
             "Zip",
             "Sse",
-            "SchemaBinary"
+            "SchemaBinary",
+            "JsonArray"
           ],
           "summary": "Readers and writers for common text and archive formats, server-sent events and a compact binary codec derived from a Schema.",
           "pick": "Use before reaching for js-yaml, toml, csv-parse or an archive library."
@@ -187,6 +203,13 @@
           "modules": ["Model", "VariantSchema"],
           "summary": "Domain models with variants for the database, JSON input and JSON output of the same entity.",
           "pick": "Use when one entity needs different shapes for insert, update and API responses."
+        },
+        {
+          "kind": "module",
+          "path": "effect/schema",
+          "modules": ["SchemaJITCompiler", "SchemaAOTCompiler"],
+          "summary": "Compiles Schema decoders to JavaScript, lazily at run time or ahead of time into modules a build writes.",
+          "pick": "Use when decoding is hot; the AOT compiler suits runtimes that forbid building functions at run time."
         },
         {
           "kind": "package",
@@ -229,6 +252,18 @@
           "name": "effect-libreoffice",
           "summary": "Converts office documents, such as DOCX to PDF, with LibreOffice compiled to WebAssembly.",
           "pick": "Use to convert documents between office formats and PDF."
+        },
+        {
+          "kind": "package",
+          "name": "@thomasfosterau/effect-ical",
+          "summary": "iCalendar (RFC 5545) and vCard (RFC 6350) encoding and decoding: typed components, parsers, encoders and builders.",
+          "pick": "Choose it to read or write .ics calendars and vCards; effect/encoding has no calendar or contact format."
+        },
+        {
+          "kind": "package",
+          "name": "@effected/images",
+          "summary": "Reads the format, MIME type and pixel size of a PNG, JPEG, GIF, WebP or AVIF file from its header bytes, and caches generated images by their parameters.",
+          "pick": "Choose it to learn an image's type and dimensions without decoding it; effect reads no image headers."
         }
       ]
     },
@@ -275,6 +310,18 @@
           "name": "@effect/graphql-generator",
           "summary": "Generates GraphQL operations and Schema types from GraphQL documents.",
           "pick": "Use with GraphQLClient when the operations live in .graphql files."
+        },
+        {
+          "kind": "package",
+          "name": "effect-wsdl",
+          "summary": "Generates typed SOAP clients from WSDL 1.1, builds clients at runtime, serves SOAP, and bridges a WSDL to an HttpApi, with its own XML parser.",
+          "pick": "Choose it to call or serve SOAP services; HttpClient and the OpenAPI and GraphQL generators do not read WSDL."
+        },
+        {
+          "kind": "package",
+          "name": "@jambudipa/spider",
+          "summary": "A web crawler with typed results, domain events, resumable crawls, and configurable retry and user-agent strategies, parsing pages with cheerio.",
+          "pick": "Choose it to crawl whole sites; HttpClient fetches single requests and leaves the queue, politeness and resumption to you."
         }
       ]
     },
@@ -294,7 +341,9 @@
             "HttpApiSecurity",
             "HttpApiScalar",
             "OpenApi",
-            "HttpApiSwagger"
+            "HttpApiSwagger",
+            "HttpApiError",
+            "HttpApiSchema"
           ],
           "summary": "Declares an API once and derives the server, the client and OpenAPI documentation served with Scalar or Swagger UI from it.",
           "pick": "Use for a public or REST-shaped API. Prefer it over hand-written routes."
@@ -317,7 +366,9 @@
             "Mime",
             "Etag",
             "ProblemDetails",
-            "Template"
+            "Template",
+            "HttpServerRequest",
+            "HttpEffect"
           ],
           "summary": "A router and server for handlers that do not fit an HttpApi, such as webhooks, static files and streaming, with middleware for CORS, compression and rate limits, multipart uploads, cookies, query strings, MIME types, ETags RFC 9457 problem details, and response text built from template literals that interpolate Effects and streams.",
           "pick": "Use for low-level routes next to an HttpApi, and instead of the request parsing and response helpers an Express app collects."
@@ -325,7 +376,15 @@
         {
           "kind": "module",
           "path": "effect/rpc",
-          "modules": ["Rpc", "RpcGroup", "RpcServer", "RpcClient", "RpcSerialization", "OpenRpc"],
+          "modules": [
+            "Rpc",
+            "RpcGroup",
+            "RpcServer",
+            "RpcClient",
+            "RpcSerialization",
+            "OpenRpc",
+            "RpcMiddleware"
+          ],
           "summary": "Typed procedure calls over HTTP, WebSocket, workers or sockets, with streaming responses and OpenRPC documents.",
           "pick": "Use between services or a frontend and backend that are both written with Effect."
         },
@@ -346,6 +405,12 @@
           "name": "@orpc/effect",
           "summary": "oRPC's own Effect integration: procedures and middleware written as Effects, clients whose calls return Effects and JSON Schema from Effect schemas.",
           "pick": "Use only when an existing oRPC API has to stay and the oRPC team's integration is preferred to effect-orpc; new APIs use HttpApi or Rpc."
+        },
+        {
+          "kind": "package",
+          "name": "effect-liquid",
+          "summary": "A Liquid template engine: parses templates into a located AST, renders them buffered or streaming, and checks their variables against Schemas.",
+          "pick": "Choose it when templates arrive as Liquid text, such as user-edited or Shopify-style templates; Template builds text from template literals in code."
         }
       ]
     },
@@ -468,6 +533,18 @@
           "name": "prisma-effect-kysely",
           "summary": "Generates Effect Schema codecs and Kysely table types from a Prisma 8 PostgreSQL contract.",
           "pick": "Use when Prisma 8 owns the PostgreSQL schema and Kysely runs the queries."
+        },
+        {
+          "kind": "package",
+          "name": "@rc312/effect-snowflake",
+          "summary": "An effect/sql SqlClient for Snowflake over the Apache Arrow ADBC driver, with a connection pool, lossless type mapping and Arrow results.",
+          "pick": "Choose it to query Snowflake through SqlClient; the official @effect/sql-* drivers do not cover Snowflake."
+        },
+        {
+          "kind": "package",
+          "name": "@typesql/effect",
+          "summary": "Runs TypeSQL statements, typed from the database schema, as Effects on an Effect SqlClient for PostgreSQL, SQLite and MySQL.",
+          "pick": "Use when queries are plain SQL strings whose row types TypeSQL infers from the database, rather than tagged templates typed by Schema."
         }
       ]
     },
@@ -549,10 +626,18 @@
             "PersistedQueue",
             "RateLimiter",
             "CircuitBreaker",
-            "Redis"
+            "Redis",
+            "Persistence",
+            "Persistable"
           ],
           "summary": "Key-value stores, caches and queues that survive restarts, a distributed rate limiter, a circuit breaker and a Redis backend.",
           "pick": "Use when the state must outlive the process or be shared between processes."
+        },
+        {
+          "kind": "package",
+          "name": "@effect-kit/redis",
+          "summary": "A Redis client written in Effect that speaks RESP over platform sockets and Upstash over HTTP, with typed commands, Pub/Sub, transactions and streams.",
+          "pick": "Use to call Redis commands directly from Effect without the redis or ioredis package; effect/persistence/Redis only carries the commands the persistence modules send through a client you provide."
         }
       ]
     },
@@ -569,7 +654,9 @@
             "DurableClock",
             "DurableDeferred",
             "DurableQueue",
-            "WorkflowEngine"
+            "WorkflowEngine",
+            "WorkflowProxy",
+            "WorkflowProxyServer"
           ],
           "summary": "Durable workflows whose steps are replayed after a crash.",
           "pick": "Use for long-running processes that must resume where they stopped."
@@ -584,7 +671,14 @@
             "Singleton",
             "ClusterWorkflowEngine",
             "SqlMessageStorage",
-            "Snowflake"
+            "Snowflake",
+            "SingleRunner",
+            "HttpRunner",
+            "SocketRunner",
+            "EntityProxy",
+            "EntityProxyServer",
+            "EntityResource",
+            "MessageRetention"
           ],
           "summary": "Sharded entities (actors), singletons and cron across a cluster, with messages stored in SQL.",
           "pick": "Use when work is spread over several machines."
@@ -660,6 +754,12 @@
           "name": "@rivetkit/effect",
           "summary": "Rivet Actors, their actions, state, events and workflows, written as Effects.",
           "pick": "Use to run stateful actors on Rivet; effect/cluster shards entities on your own cluster."
+        },
+        {
+          "kind": "package",
+          "name": "@printhive/mqtt",
+          "summary": "An MQTT 3.1.1 client for Node.js and Bun with QoS 0, 1 and 2, retained messages, wills, TLS, reconnects on a Schedule and subscriptions as scoped, bounded streams.",
+          "pick": "Choose it to publish to and subscribe from an MQTT broker; it speaks the protocol itself on node:net and node:tls, with no mqtt package underneath."
         }
       ]
     },
@@ -676,7 +776,10 @@
             "EventJournal",
             "EventLogRemote",
             "EventLogServer",
-            "SqlEventJournal"
+            "SqlEventJournal",
+            "EventRow",
+            "EventLogServerEncrypted",
+            "SqlEventLogServerEncrypted"
           ],
           "summary": "An event log replicated between clients and a server, with optional end-to-end encryption.",
           "pick": "Use for local-first apps."
@@ -708,7 +811,10 @@
             "Decision",
             "Tokenizer",
             "TranscriptionModel",
-            "Telemetry"
+            "Telemetry",
+            "Model",
+            "Response",
+            "WorkloadIdentity"
           ],
           "summary": "A provider-independent interface for text generation, structured output, tool calls, embeddings, classification decisions, token counting, speech-to-text and agent skills, with OpenTelemetry GenAI attributes on its spans.",
           "pick": "Use for every model call; choose a provider package below."
@@ -832,7 +938,14 @@
         {
           "kind": "module",
           "path": "effect/chat",
-          "modules": ["Chat", "ChatHandler", "ChatThread", "ChatMessage", "ChatMarkdown"],
+          "modules": [
+            "Chat",
+            "ChatHandler",
+            "ChatThread",
+            "ChatMessage",
+            "ChatMarkdown",
+            "ChatInteraction"
+          ],
           "summary": "A chat bot written once for every platform adapter.",
           "pick": "Use for a bot; add the adapter for each platform."
         },
@@ -897,7 +1010,14 @@
             "Head",
             "Feature",
             "Virtualizer",
-            "QueryPersistence"
+            "QueryPersistence",
+            "UiAtom",
+            "UiHttpApi",
+            "UiRpc",
+            "Subscription",
+            "Command",
+            "Mount",
+            "RouterStack"
           ],
           "summary": "Effect UI, a frontend library whose components, routing, document head, data loading with an offline cache and virtual lists are Effects, rendered to HTML by effect/ui/html.",
           "pick": "Use for a new frontend written entirely in Effect."
@@ -914,7 +1034,15 @@
             "Markdown",
             "MarkdownParser",
             "MarkdownVite",
-            "HtmlKeyboard"
+            "HtmlKeyboard",
+            "HtmlHydrate",
+            "HtmlHead",
+            "HtmlFiles",
+            "HtmlServerHttp",
+            "HtmlSubscription",
+            "HtmlMount",
+            "HtmlScheduler",
+            "BrowserHost"
           ],
           "summary": "Renders Effect UI to the DOM and to HTML on the server, routes in the browser, binds keyboard shortcuts, draws canvases from data, and parses CommonMark with GFM into views without dependencies.",
           "pick": "Use as the host of an Effect UI app, and for Markdown instead of markdown-it, marked or remark when raw HTML is not needed."
@@ -987,7 +1115,16 @@
         {
           "kind": "module",
           "path": "effect/reactivity",
-          "modules": ["Atom", "AtomRegistry", "AsyncResult", "AtomHttpApi", "AtomRpc"],
+          "modules": [
+            "Atom",
+            "AtomRegistry",
+            "AsyncResult",
+            "AtomHttpApi",
+            "AtomRpc",
+            "AtomRef",
+            "Hydration",
+            "Reactivity"
+          ],
           "summary": "Atoms: reactive state that can run Effects and call HttpApi or Rpc.",
           "pick": "Use for client state in any framework; bind it with an atom package below."
         },
@@ -1098,6 +1235,12 @@
           "name": "@thomasfosterau/effect-forms",
           "summary": "Framework-neutral form state and validation on Schema, with nested errors, posted-value retention and native input constraints.",
           "pick": "Use for forms outside React and Effect UI, such as Svelte with effect-forms-svelte or server-rendered forms."
+        },
+        {
+          "kind": "package",
+          "name": "@monarcode/effetch-query",
+          "summary": "TanStack Query-style cached queries and mutations over Effect HTTP endpoints, with stale times, invalidation and infinite queries, and React hooks on @effect/atom-react.",
+          "pick": "Use in a React app for query caching with freshness and invalidation rules without TanStack Query."
         }
       ]
     },
@@ -1140,6 +1283,18 @@
           "name": "raf-effect-atom",
           "summary": "Starts atoms in TanStack Router loaders and streams their results from the server into the browser with typed failures.",
           "pick": "Use with TanStack Router and @effect/atom-react so routes start loading data before they render."
+        },
+        {
+          "kind": "package",
+          "name": "effect-seam",
+          "summary": "Writes Next.js App Router pages, layouts, server actions and route handlers as Effect programs, with one runtime, decoded input and failures turned into Next.js responses.",
+          "pick": "Choose it to run Effect inside a Next.js App Router app instead of calling runPromise in every handler."
+        },
+        {
+          "kind": "package",
+          "name": "effect-nestjs",
+          "summary": "Runs Effect programs in NestJS: Layers tied to the module lifecycle, generator handlers, typed error mapping to HTTP exceptions, and cancellation when the request ends.",
+          "pick": "Choose it to keep a NestJS application while writing its handlers and services with Effect."
         }
       ]
     },
@@ -1157,7 +1312,9 @@
             "Prompt",
             "Completions",
             "TerminalCapabilities",
-            "CliOutput"
+            "CliOutput",
+            "GlobalFlag",
+            "CommandSpec"
           ],
           "summary": "Commands, arguments, flags, prompts, help, shell completions, detection of color and TTY support, and measuring the terminal width of text.",
           "pick": "Use for every CLI instead of commander or yargs."
@@ -1179,7 +1336,8 @@
             "IgnoreFile",
             "FileSystem",
             "Path",
-            "PathFilter"
+            "PathFilter",
+            "Console"
           ],
           "summary": "Terminal input and output, file system, glob patterns, path filters and ignore files.",
           "pick": "Use for file and terminal work in a CLI."
@@ -1214,6 +1372,12 @@
           "name": "@sshkeda/task",
           "summary": "A task runner for Bun: build, server and CI tasks that run in parallel, wait for the tasks they need and stop together.",
           "pick": "Use instead of shell scripts for builds and CI on Bun."
+        },
+        {
+          "kind": "package",
+          "name": "@effected/github-actions",
+          "summary": "The GitHub Actions runtime as Effect services: env, inputs, outputs, state, logging, cache, artifacts, OIDC and the token bridge.",
+          "pick": "Choose it to write a JavaScript GitHub Action in Effect without @actions/core and the other @actions packages."
         }
       ]
     },
@@ -1238,14 +1402,26 @@
         {
           "kind": "module",
           "path": "effect/ui/testing",
-          "modules": ["Story", "Scene", "Play", "Locator", "TestHost"],
+          "modules": ["Story", "Scene", "Play", "Locator", "TestHost", "Case", "TestQuery"],
           "summary": "Tests for Effect UI components: stories that drive update with messages, scenes that render without a host, and plays that act on them.",
           "pick": "Use to test Effect UI components instead of Testing Library."
         },
         {
           "kind": "module",
           "path": "effect/ui/html/testing",
-          "modules": ["HtmlLocator", "HtmlPlay", "Ssr", "TestHtmlHost", "BrowserCase"],
+          "modules": [
+            "HtmlLocator",
+            "HtmlPlay",
+            "Ssr",
+            "TestHtmlHost",
+            "BrowserCase",
+            "HtmlScene",
+            "TestFiles",
+            "TestMediaQueries",
+            "TestGlobalEvents",
+            "TestAnimationFrames",
+            "TestImages"
+          ],
           "summary": "Finds elements by ARIA role and accessible name, plays user input on them and checks server-rendered HTML.",
           "pick": "Use for DOM tests of Effect UI."
         },
@@ -1262,6 +1438,27 @@
           "modules": ["RpcTest"],
           "summary": "Calls an RpcGroup in memory with its typed client.",
           "pick": "Use to test Rpc handlers without a transport."
+        },
+        {
+          "kind": "module",
+          "path": "effect/cluster",
+          "modules": ["TestRunner"],
+          "summary": "A cluster runtime in memory: Sharding with in-memory message and runner storage.",
+          "pick": "Use to test entities and cluster workflows without SQL or a network."
+        },
+        {
+          "kind": "module",
+          "path": "effect/ai",
+          "modules": ["McpTest"],
+          "summary": "Runs an McpServer in memory and calls it with a client after the handshake.",
+          "pick": "Use to test MCP tools, resources and prompts without a transport."
+        },
+        {
+          "kind": "module",
+          "path": "effect/chat",
+          "modules": ["ChatTest"],
+          "summary": "A whole chat in memory with one fake adapter, for bots and adapters.",
+          "pick": "Use to test a chat bot without Slack, Discord or another platform."
         },
         {
           "kind": "package",
@@ -1304,6 +1501,18 @@
           "name": "@lucas-bur/effect-memfs",
           "summary": "An in-memory FileSystem service on memfs that runs on every platform.",
           "pick": "Use to test file system code without touching the disk; FileSystem.layerNoop only stubs the methods you give it."
+        },
+        {
+          "kind": "package",
+          "name": "@usestrider/browser",
+          "summary": "Browser automation that speaks the Chrome DevTools Protocol, WebDriver BiDi and WebKit's inspector protocol directly, with pages scoped to Effect jobs, locators and expectations.",
+          "pick": "Choose it to drive Chromium, Firefox or WebKit from Effect without Playwright or Puppeteer; effect-playwright wraps Playwright."
+        },
+        {
+          "kind": "package",
+          "name": "@evryg/effect-testcontainers",
+          "summary": "Layers that start a testcontainers container or Docker Compose stack for a test and stop it when the scope closes.",
+          "pick": "Choose it to run tests against real databases and services in Docker; @effect/vitest gives the Layer, not the containers."
         }
       ]
     },
@@ -1329,7 +1538,14 @@
         {
           "kind": "module",
           "path": "effect/observability",
-          "modules": ["Otlp", "OtlpTracer", "OtlpLogger", "OtlpMetrics", "PrometheusMetrics"],
+          "modules": [
+            "Otlp",
+            "OtlpTracer",
+            "OtlpLogger",
+            "OtlpMetrics",
+            "PrometheusMetrics",
+            "OtlpProxy"
+          ],
           "summary": "OTLP exporters for traces, logs and metrics, and a Prometheus endpoint, without the OpenTelemetry SDK.",
           "pick": "Use by default; it has no dependencies."
         },
@@ -1357,6 +1573,12 @@
           "name": "livetrace",
           "summary": "Streams the spans of an Effect workflow to React as they start and end.",
           "pick": "Use to show a running workflow's progress to users; effect/devtools is for developers."
+        },
+        {
+          "kind": "package",
+          "name": "@sentry/effect",
+          "summary": "Sentry's SDK for Effect: reports failures and traces of Effect programs to Sentry.",
+          "pick": "Choose it to send errors and spans to Sentry; the official packages export to OpenTelemetry collectors, not to Sentry."
         }
       ]
     },
@@ -1385,7 +1607,8 @@
             "Cipher",
             "KeyAgreement",
             "KeyWrap",
-            "WebCrypto"
+            "WebCrypto",
+            "KeyFormat"
           ],
           "summary": "Password hashing, digests, random values and identifiers such as UUID and ULID, key derivation, key agreement, key wrapping, signatures and encryption, on WebCrypto or a polyfill.",
           "pick": "Use instead of bcrypt, uuid, ulid or node:crypto. It also covers what @yielded/crypto offers, including Argon2id and XChaCha20-Poly1305, so that package is not listed."
@@ -1450,6 +1673,24 @@
           "name": "@monarcode/session-kit",
           "summary": "A client session layer: saves, restores and refreshes the tokens a sign-in returns, syncs tabs and guards routes, with an Effect service.",
           "pick": "Use in a React or Effect UI client whose own backend signs users in."
+        },
+        {
+          "kind": "package",
+          "name": "@effected/webhooks",
+          "summary": "Verifies inbound webhook signatures for Standard Webhooks (Svix, Clerk, Resend), GitHub, Stripe and Sanity, plus generic HMAC and shared-secret headers, with no node: imports.",
+          "pick": "Choose it to check a webhook sender's signature in one call; with effect/crypto alone you write each sender's scheme from Mac."
+        },
+        {
+          "kind": "package",
+          "name": "effectful-better-auth",
+          "summary": "Better Auth as an Effect service: a Layer factory that knows its plugins, and auth.api calls returning Effects with tagged errors.",
+          "pick": "Choose it to keep Better Auth while calling it from Effect; @yielded/auth replaces it instead."
+        },
+        {
+          "kind": "package",
+          "name": "better-auth-effect",
+          "summary": "A Better Auth database adapter that runs on the app's Effect SqlClient and its transactions, for PostgreSQL, MySQL and SQLite.",
+          "pick": "Use when Better Auth handles sign-in and the app already talks to its database through effect/sql."
         }
       ]
     },
@@ -1613,7 +1854,7 @@
         {
           "kind": "module",
           "path": "effect/socket",
-          "modules": ["Socket", "SocketServer"],
+          "modules": ["Socket", "SocketServer", "DatagramSocket"],
           "summary": "WebSocket and TCP sockets as Effects and streams.",
           "pick": "Use for raw socket connections."
         },
@@ -2608,7 +2849,9 @@
         "actionhero",
         "micro",
         "zents",
-        "loopback-next"
+        "loopback-next",
+        "nitropack",
+        "nitro"
       ],
       "use": [
         "effect/http-api/HttpApi",
@@ -2898,7 +3141,10 @@
         "astro",
         "@solidjs/start",
         "waku",
-        "@vitejs/plugin-rsc"
+        "@vitejs/plugin-rsc",
+        "gatsby",
+        "@analogjs/platform",
+        "vike"
       ],
       "use": ["effect-start"],
       "fit": "native",
@@ -2947,7 +3193,13 @@
         "marko",
         "@intermesh/goui",
         "bobril",
-        "elm-ts"
+        "elm-ts",
+        "@stencil/core",
+        "ember-source",
+        "aurelia",
+        "@hotwired/stimulus",
+        "unpoly",
+        "@qwik.dev/core"
       ],
       "use": [
         "effect/ui/Component",
@@ -2963,7 +3215,7 @@
     },
     {
       "need": "Native mobile apps",
-      "instead": ["react-native"],
+      "instead": ["react-native", "expo"],
       "use": ["@effect/ui-native"],
       "fit": "wrapper",
       "pick": "Renders Effect UI on React Native's Fabric without React; react-native stays as the runtime.",
@@ -3134,7 +3386,9 @@
         "flowbite",
         "flowbite-react",
         "react-uwp",
-        "react-feedback-surveys"
+        "react-feedback-surveys",
+        "quasar",
+        "@ionic/core"
       ],
       "use": [],
       "fit": "none",
@@ -3676,7 +3930,7 @@
     },
     {
       "need": "Redis clients",
-      "instead": ["redis", "@redis/client"],
+      "instead": ["redis"],
       "use": ["effect/persistence/Redis", "@effect/platform-node"],
       "fit": "wrapper",
       "pick": "On Node.js, NodeRedis in @effect/platform-node provides the Redis service over the redis package, and the persistence modules send their commands through it.",
@@ -4003,7 +4257,6 @@
         "rabbitmq-client",
         "@aws-sdk/client-sqs",
         "sqs-consumer",
-        "mqtt",
         "@google-cloud/pubsub",
         "redis-smq",
         "rsmq",
@@ -4601,7 +4854,10 @@
         "@jest/globals",
         "jasmine-core",
         "intern",
-        "karma"
+        "karma",
+        "qunit",
+        "@japa/runner",
+        "@web/test-runner"
       ],
       "use": [],
       "fit": "none",
@@ -4978,7 +5234,7 @@
     },
     {
       "need": "Vercel Functions helpers",
-      "instead": ["@vercel/functions", "@vercel/oidc"],
+      "instead": ["@vercel/functions"],
       "use": ["effect-vercel"],
       "fit": "wrapper",
       "pick": "effect-vercel binds waitUntil and the runtime cache of @vercel/functions; call its other helpers directly.",
@@ -5087,7 +5343,8 @@
         "eslint-config-prettier",
         "eslint-config-airbnb",
         "eslint-config-next",
-        "typescript-standard"
+        "typescript-standard",
+        "stylelint"
       ],
       "use": [],
       "fit": "none",
@@ -5113,7 +5370,9 @@
         "gulp",
         "broccoli",
         "fuse-box",
-        "@rollup/wasm-node"
+        "@rollup/wasm-node",
+        "oxc-transform",
+        "grunt"
       ],
       "use": [],
       "fit": "none",
@@ -5122,7 +5381,7 @@
     },
     {
       "need": "Monorepo task runners",
-      "instead": ["nx", "turbo", "lerna"],
+      "instead": ["nx", "turbo", "lerna", "@microsoft/rush", "@moonrepo/cli"],
       "use": [],
       "fit": "none",
       "pick": "Keep the task runner.",
@@ -5493,7 +5752,7 @@
     },
     {
       "need": "Parsing JavaScript",
-      "instead": ["acorn", "acorn-loose"],
+      "instead": ["acorn", "acorn-loose", "oxc-parser"],
       "use": [],
       "fit": "none",
       "pick": "Effect has no JavaScript parser; keep the library.",
@@ -6103,7 +6362,7 @@
     },
     {
       "need": "Game engines",
-      "instead": ["excalibur"],
+      "instead": ["excalibur", "@babylonjs/core"],
       "use": [],
       "fit": "none",
       "pick": "Effect has no game loop, renderer or physics; keep the engine.",
@@ -6111,7 +6370,16 @@
     },
     {
       "need": "Charts",
-      "instead": ["plottable", "nvd3", "@antv/g2plot", "victory-native"],
+      "instead": [
+        "plottable",
+        "nvd3",
+        "@antv/g2plot",
+        "victory-native",
+        "chart.js",
+        "echarts",
+        "highcharts",
+        "d3"
+      ],
       "use": [],
       "fit": "none",
       "pick": "effect/ui has no chart components; keep the charting library.",
@@ -6143,7 +6411,7 @@
     },
     {
       "need": "DOM manipulation",
-      "instead": ["indom", "d3-selection", "dom7", "@material/dom"],
+      "instead": ["indom", "d3-selection", "dom7", "@material/dom", "jquery"],
       "use": [],
       "fit": "none",
       "pick": "effect/ui renders only the views it owns; keep the library to change DOM that something else renders.",
@@ -6156,6 +6424,151 @@
       "fit": "none",
       "pick": "Effect has no query language for filtering data; keep the library.",
       "search": "keywords:query-language,filter"
+    },
+    {
+      "need": "MQTT clients",
+      "instead": ["mqtt"],
+      "use": ["@printhive/mqtt"],
+      "fit": "native",
+      "pick": "@printhive/mqtt speaks MQTT 3.1.1 on node:net and node:tls, reconnects on a Schedule and gives each subscription as a scoped Stream.",
+      "search": "keywords:mqtt"
+    },
+    {
+      "need": "SOAP clients",
+      "instead": ["soap"],
+      "use": ["effect-wsdl"],
+      "fit": "native",
+      "pick": "effect-wsdl generates typed clients from a WSDL or builds them at runtime, with its own XML parser and no soap package.",
+      "search": "keywords:soap"
+    },
+    {
+      "need": "iCalendar and vCard",
+      "instead": ["ical.js", "node-ical", "ical-generator", "ics"],
+      "use": ["@thomasfosterau/effect-ical"],
+      "fit": "native",
+      "pick": "@thomasfosterau/effect-ical decodes and encodes iCalendar and vCard as typed components, with builders for new calendars.",
+      "search": "keywords:ical"
+    },
+    {
+      "need": "Verifying webhook signatures",
+      "instead": ["standardwebhooks", "@octokit/webhooks-methods"],
+      "use": ["effect/crypto/Mac", "@effected/webhooks"],
+      "fit": "native",
+      "pick": "@effected/webhooks verifies Standard Webhooks, GitHub, Stripe and Sanity signatures from the header, raw body and secret; Mac signs and checks any other HMAC scheme.",
+      "search": "standard webhooks"
+    },
+    {
+      "need": "GitHub Actions toolkit",
+      "instead": ["@actions/core"],
+      "use": ["@effected/github-actions"],
+      "fit": "native",
+      "pick": "@effected/github-actions reads inputs and env, writes outputs, state and logs, and reaches the cache, artifacts and OIDC token as Effect services.",
+      "search": "keywords:github,actions,core"
+    },
+    {
+      "need": "Web crawlers",
+      "instead": ["crawlee"],
+      "use": ["@jambudipa/spider"],
+      "fit": "native",
+      "pick": "@jambudipa/spider crawls sites with retries, user-agent strategies and resumable state, and parses pages with cheerio.",
+      "search": "keywords:crawler,crawling"
+    },
+    {
+      "need": "Containers in tests",
+      "instead": ["testcontainers"],
+      "use": ["@evryg/effect-testcontainers"],
+      "fit": "wrapper",
+      "pick": "@evryg/effect-testcontainers turns a testcontainers container or Compose stack into a Layer that stops it when the test's scope closes.",
+      "search": "testcontainers"
+    },
+    {
+      "need": "Snowflake",
+      "instead": ["snowflake-sdk"],
+      "use": ["effect/sql/SqlClient", "@rc312/effect-snowflake"],
+      "fit": "native",
+      "pick": "@rc312/effect-snowflake provides SqlClient for Snowflake over the Arrow ADBC driver, so queries are the same tagged-template SQL as other databases.",
+      "search": "snowflake sdk"
+    },
+    {
+      "need": "Animating elements",
+      "instead": [
+        "motion",
+        "framer-motion",
+        "gsap",
+        "animejs",
+        "@react-spring/web",
+        "popmotion",
+        "@theatre/core",
+        "shifty"
+      ],
+      "use": [],
+      "fit": "none",
+      "pick": "effect/ui only runs a step's DOM update inside the browser's View Transitions and sends animation frames as messages; it has no tweens, springs or timelines, so keep the animation library.",
+      "search": "javascript animation engine"
+    },
+    {
+      "need": "Playing animations exported from design tools",
+      "instead": ["lottie-web", "@rive-app/canvas"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect plays no Lottie or Rive files; keep the player.",
+      "search": "lottie player"
+    },
+    {
+      "need": "3D and WebGL graphics",
+      "instead": ["three", "pixi.js", "p5"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no WebGL renderer or scene graph; keep the library. effect/ui/html/Canvas only paints 2D shapes, text and images from a view.",
+      "search": "javascript 3d library"
+    },
+    {
+      "need": "Desktop apps",
+      "instead": ["electron", "@tauri-apps/api"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no desktop shell; keep Electron or Tauri and run an Effect UI frontend inside it. @effect/ui-native renders on react-native-macos for a native macOS app instead.",
+      "search": "cross platform desktop apps"
+    },
+    {
+      "need": "Web apps packaged as mobile apps",
+      "instead": ["@capacitor/core"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no native shell or device plugins for a web app; keep Capacitor and run an Effect UI frontend inside it.",
+      "search": "capacitor native runtime"
+    },
+    {
+      "need": "NativeScript apps",
+      "instead": ["@nativescript/core"],
+      "use": [],
+      "fit": "none",
+      "pick": "@effect/ui-native renders only through React Native; keep NativeScript.",
+      "search": "nativescript core"
+    },
+    {
+      "need": "Running third-party scripts in a web worker",
+      "instead": ["@qwik.dev/partytown"],
+      "use": [],
+      "fit": "none",
+      "pick": "effect/workers runs your own code in a worker but cannot move third-party scripts that touch the DOM there; keep Partytown.",
+      "search": "partytown"
+    },
+    {
+      "need": "Collections of component hooks",
+      "instead": ["@vueuse/core", "react-use", "ahooks", "usehooks-ts"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect has no hooks or composables for React or Vue components; keep the collection.",
+      "search": "collection of react hooks"
+    },
+    {
+      "need": "Statistics",
+      "instead": ["@stdlib/stdlib", "simple-statistics", "summary"],
+      "use": [],
+      "fit": "none",
+      "pick": "Effect computes no statistics beyond the quantiles of a Metric summary; keep the library.",
+      "search": "descriptive statistics"
     }
   ],
   "capabilities": [
@@ -6282,6 +6695,51 @@
       "partly": ["Typed RPC between client and server", "Typed REST contracts", "JSON-RPC"],
       "use": ["effect/http-api/HttpApi", "effect/rpc/RpcGroup"],
       "pick": "Errors declared on an endpoint or procedure arrive at the client as the same tagged classes, so the client handles them by name instead of reading status codes. tRPC reports a failure as a TRPCError code, and telefunc's Abort reaches the client as a value typed unknown. oRPC and ts-rest type errors as data keyed by a code or a status; Zodios declares errors per status and the caller narrows the thrown error with isErrorFromAlias; Hono's client types an error body only when the handler returns it with c.json and a literal status, and not from onError or middleware. JSON-RPC libraries send only a code and a message. Here errors land in the client's error channel, where Effect.catchTag handles them like local errors, and the call is interruptible and traced across the boundary."
+    },
+    {
+      "need": "Derive decoding, encoding, JSON Schema, equality, test data and JSON patches of a type from one definition",
+      "partly": ["Validating data and Standard Schema"],
+      "use": ["effect/Schema", "effect/Arbitrary", "effect/Equivalence", "effect/JsonPatch"],
+      "pick": "Write the type once as a Schema: it decodes and encodes, Schema.toJsonSchemaDocument writes its JSON Schema, Schema.toEquivalence compares two values field by field, Schema.toFormatter prints them, Schema.toDifferJsonPatch computes and applies RFC 6902 patches between two values, and Arbitrary.schema generates and shrinks values for property tests. zod, valibot, typia and the other validators of that row check a value against a type, and some of them also encode it, write a JSON Schema or generate random values, but none of them derives an equivalence, a formatter, a JSON Patch differ and shrinking test data from the same definition."
+    },
+    {
+      "need": "Share one resource or set of services per key, opened on first use and closed once its last user is gone",
+      "partly": ["Resource pools"],
+      "use": ["effect/RcMap", "effect/LayerMap", "effect/Scope"],
+      "pick": "RcMap.get runs the lookup the first time a key is asked for, hands the same resource to every caller of that key, counts each caller's Scope, and releases the resource when the last Scope closes or after its idleTimeToLive; LayerMap does the same for the services a Layer builds, such as one database client per tenant or region. generic-pool and tarn create resources on demand and destroy idle ones, but they hold interchangeable resources of one kind, so one per key means a pool per key kept by hand, and a resource returns only when its holder calls release."
+    },
+    {
+      "need": "Stop on SIGINT or SIGTERM after finishing open requests and running every finalizer",
+      "partly": [],
+      "use": [
+        "effect/Scope",
+        "effect/Layer",
+        "effect/http/HttpServer",
+        "@effect/platform-node",
+        "@effect/platform-bun",
+        "@effect/platform-deno"
+      ],
+      "pick": "NodeRuntime.runMain, BunRuntime.runMain and DenoRuntime.runMain interrupt the main fiber on SIGINT or SIGTERM, so every Scope and Layer closes in reverse order and the process exits with a code chosen from the Exit. The Node HttpServer then stops accepting connections, sends open WebSockets a 1001 close frame and waits up to gracefulShutdownTimeout, 20 seconds by default, before interrupting the requests still running."
+    },
+    {
+      "need": "Carry secrets through configuration, schemas and logs without them ever being printed",
+      "partly": [],
+      "use": ["effect/Redacted", "effect/Config", "effect/Schema"],
+      "pick": "Config.Redacted and Schema.Redacted wrap a secret as it is read or decoded; a Redacted value prints a placeholder in toString, JSON and inspection output, so logs, errors and spans that contain it do not leak it, and only Redacted.value reads it back. Redacted.wipeUnsafe drops the stored value when it is no longer needed."
+    },
+    {
+      "need": "Write file, process and HTTP code once and run it on Node.js, Bun or Deno, or against fakes in tests",
+      "partly": ["File system helpers", "Subprocesses"],
+      "use": [
+        "effect/FileSystem",
+        "effect/Path",
+        "effect/process/ChildProcess",
+        "effect/http/HttpClient",
+        "@effect/platform-node",
+        "@effect/platform-bun",
+        "@effect/platform-deno"
+      ],
+      "pick": "FileSystem, Path, the child process spawner and HttpClient are services; @effect/platform-node, @effect/platform-bun and @effect/platform-deno each provide them for their runtime, and a test provides FileSystem.layerNoop with only the operations it needs. fs-extra, rimraf and the other file helpers, and execa, cross-spawn and the other subprocess libraries, call node:fs and node:child_process directly, so a test touches the real disk and processes unless it mocks the module."
     }
   ],
   "showcase": [
@@ -6304,10 +6762,37 @@
       "name": "Effect Durable Streams",
       "url": "https://github.com/humanlayer/effect-durable-streams",
       "summary": "A Durable Streams protocol server written once in Effect 4 and hosted on Node.js or Cloudflare Durable Objects by swapping Layers."
+    },
+    {
+      "name": "Maple",
+      "url": "https://maple.dev",
+      "summary": "An OpenTelemetry observability platform for traces, logs and metrics on ClickHouse, whose API, alerting, pollers, CLI and AI agent run on Effect 4 with `@effect/platform-bun`, `@effect/sql-pg` and `@effect/ai-openrouter`. The source is at [MapleTechLabs/maple](https://github.com/MapleTechLabs/maple)."
+    },
+    {
+      "name": "Hazel",
+      "url": "https://hazel.sh",
+      "summary": "A real-time team chat on Cloudflare Durable Objects, with a backend, bots and an Effect UI frontend written in Effect 4. The source is at [MapleTechLabs/hazel](https://github.com/MapleTechLabs/hazel)."
+    },
+    {
+      "name": "Effect Institute",
+      "url": "https://www.effect.institute",
+      "summary": "Voice-narrated, semi-interactive lessons for learning Effect, a site built with Effect 4 and `@effect/atom-react`. The source is at [kitlangton/effect-institute](https://github.com/kitlangton/effect-institute)."
+    },
+    {
+      "name": "chad",
+      "url": "https://github.com/tim-smart/chad",
+      "summary": "A self-hosted Discord assistant that writes its own missing features as TypeScript plugins and hot-swaps them, built on `effect/chat` with `@effect/chat-discord`, `@effect/ai-openai` and `@effect/sql-sqlite-node`."
+    },
+    {
+      "name": "EffectViz",
+      "url": "https://effect-viz.vercel.app",
+      "summary": "A browser playground that shows Effect programs running, with editable examples that can be slowed down, paused and stepped one runtime event at a time; source at [topheman/effect-viz](https://github.com/topheman/effect-viz)."
     }
   ],
   "declined": {
     "0x": "A command-line profiler that draws flame graphs, not a library a program calls.",
+    "@11ty/eleventy": "A static site generator application, not a library a program calls.",
+    "@antfu/ni": "A command-line application, not a library.",
     "@assistant-ui/store": "A dependency of assistant-ui's runtime that programs never call themselves; they use @assistant-ui/react.",
     "@assistant-ui/tap": "A dependency of assistant-ui's runtime that programs never call themselves; they use @assistant-ui/react.",
     "@aws-sdk/core": "An internal package of the AWS SDK for JavaScript that programs never call themselves.",
@@ -6328,6 +6813,8 @@
     "@babel/plugin-transform-logical-assignment-operators": "A Babel plugin that the compiler loads, not code a program calls.",
     "@babel/plugin-transform-regenerator": "A Babel plugin that the compiler loads, not code a program calls.",
     "@bugsnag/cuid": "A copy of cuid that Bugsnag's packages call; programs call cuid itself.",
+    "@builder.io/mitosis": "A compiler that turns components into code for other UI frameworks at build time, not code a program calls.",
+    "@builder.io/partytown": "Deprecated on npm.",
     "@clerk/shared": "Internal utilities of the Clerk SDKs that programs never call themselves.",
     "@cloudflare/unenv-preset": "A dependency of wrangler and the Cloudflare Vite plugin that programs never call themselves.",
     "@cloudflare/workers-utils": "An internal package of Cloudflare's workers-sdk that its README says is not for external use.",
@@ -6336,12 +6823,14 @@
     "@deepseek-ai/dsh-jobs": "A part of the DeepSeek Harness that only that harness calls.",
     "@deepseek-ai/dsh-jobs-local": "A part of the DeepSeek Harness that only that harness calls.",
     "@doeixd/discern": "Targets only an Effect 4 pre-release: it imports effect/unstable modules, which no stable release exports.",
+    "@effect/platform-node-shared": "A dependency of @effect/platform-node and @effect/platform-bun that programs never call themselves.",
     "@emotion/babel-plugin": "A Babel plugin that the compiler loads, not code a program calls.",
     "@emotion/memoize": "An internal utility of Emotion that programs never call themselves.",
     "@expo/bunyan": "A fork of bunyan that the Expo command-line tools depend on, which programs never call themselves.",
     "@fgaudo/effect-tea": "Repeats foldkit, the Elm Architecture on Effect that the list already has.",
     "@firebase/auth-interop-types": "A type declarations package used inside the Firebase SDK.",
     "@formatjs/fast-memoize": "A dependency of the FormatJS packages that programs never call themselves.",
+    "@frondruntime/pinna-effect": "Deprecated on npm.",
     "@gatling.io/cli": "A command-line application, not a library.",
     "@gatling.io/jvm-types": "A type declarations package.",
     "@hookform/devtools": "A development panel that shows react-hook-form state while building, not code a program calls.",
@@ -6366,6 +6855,7 @@
     "@mpsuesser/oxlint-plugin-effect": "Deprecated on npm.",
     "@netlify/serverless-functions-api": "The runtime that Netlify bundles into deployed functions, which programs never call themselves.",
     "@nodenv/nodenv": "A command-line application that manages Node.js versions, not a library.",
+    "@nstudio/nativescript-effect-ui": "Needs @effect/ui from a pkg.pr.new preview build, which is not published on npm.",
     "@nunofyobiz/effect-extras": "Repeats what effect/Array, effect/Option, effect/Record and effect/Struct already do.",
     "@octokit/auth-token": "A dependency of @octokit/core that programs never call themselves.",
     "@octokit/endpoint": "A dependency of @octokit/request that programs never call themselves.",
@@ -6386,6 +6876,7 @@
     "@protobufjs/base64": "A dependency of protobufjs that programs never call themselves.",
     "@protobufjs/eventemitter": "A dependency of protobufjs that programs never call themselves.",
     "@react-native/virtualized-lists": "A dependency of react-native that programs reach through react-native rather than call themselves.",
+    "@redis/client": "The client inside the redis package, which re-exports it; replacing redis replaces it.",
     "@restatedev/restate-sdk-core": "A dependency of the Restate SDK packages that programs never call themselves.",
     "@rocicorp/zero-sqlite3": "A dependency of @rocicorp/zero that programs never call themselves.",
     "@smithy/util-base64": "A dependency of the AWS SDK for JavaScript that programs never call themselves.",
@@ -6394,6 +6885,7 @@
     "@sproott/effect-atom-svelte": "Repeats effect-atom-svelte, which already binds atoms to Svelte 5.",
     "@sshkeda/check": "A command-line application, not a library.",
     "@storybook/test-runner": "A command-line application, not a library.",
+    "@strapi/strapi": "A content management system application, not a library a program calls.",
     "@supabase/auth-js": "A dependency of @supabase/supabase-js that programs call through it rather than themselves.",
     "@supabase/functions-js": "A dependency of @supabase/supabase-js that programs call through it rather than themselves.",
     "@supabase/storage-js": "A dependency of @supabase/supabase-js that programs call through it rather than themselves.",
@@ -6409,6 +6901,7 @@
     "@teambit/bit": "A command-line application, not a library.",
     "@ts-jison/lexer": "A run-time dependency of parsers that @ts-jison/parser-generator writes, which programs never call themselves.",
     "@typescript-eslint/type-utils": "Helpers for writing typescript-eslint rules, which only ESLint plugins call.",
+    "@vercel/oidc": "A dependency of @vercel/functions, which re-exports its token helpers; replacing @vercel/functions replaces it.",
     "@vitest/runner": "A dependency of Vitest that programs never call themselves.",
     "abstruse": "A continuous integration server application, not a library.",
     "ai-task-runner-effect": "Targets Effect 3, not Effect 4.",
@@ -6421,6 +6914,7 @@
     "bitcore": "A Bitcoin node service bundle that is run, not a library a program calls.",
     "browser-run": "A command-line tool that pipes a bundle into a browser to run tests, not code a program calls.",
     "builtin-status-codes": "A dependency of stream-http that programs never call themselves.",
+    "bun": "An installer of the Bun runtime, which runs programs rather than being called by them.",
     "carbon-now-cli": "A command-line application, not a library.",
     "cash-cli": "A command-line application, not a library.",
     "casl": "Deprecated on npm.",
@@ -6430,6 +6924,8 @@
     "clipboard-cli": "A command-line application, not a library.",
     "coc.nvim": "A Vim and Neovim plugin, not code a program calls.",
     "cool-ascii-faces": "A novelty that returns ASCII-art faces, which no program needs replaced.",
+    "cordova": "A command-line application, not a library.",
+    "core-js": "A polyfill of the JavaScript standard library that build tools inject, not code a program calls.",
     "cost-of-modules": "A command-line application, not a library.",
     "cows": "A novelty collection of ASCII art that no program depends on for a job.",
     "cross-env": "A command-line tool for package.json scripts, not code a program calls.",
@@ -6437,7 +6933,9 @@
     "crosshatch": "Targets only an Effect 4 pre-release: it imports effect/unstable modules, which no stable release exports.",
     "ctrace": "A command-line application, not a library.",
     "david": "A command-line application, not a library.",
+    "deno": "An installer of the Deno runtime, which runs programs rather than being called by them.",
     "diff2html-cli": "A command-line application, not a library.",
+    "directus": "A self-hosted application, not a library.",
     "discharge": "Deprecated on npm.",
     "docpad": "A static site generator application, not a library a program calls.",
     "dog-names": "A fixed list of names, data rather than code a program replaces.",
@@ -6453,12 +6951,14 @@
     "effect-view-server": "Targets only an Effect 4 pre-release: it imports effect/unstable modules, which no stable release exports.",
     "effectful-cloudflare": "Repeats @effect/platform-cloudflare and effect-cf, which already wrap the Cloudflare Workers bindings.",
     "eftar": "Repeats what effect/encoding/Tar already does.",
+    "elm": "An installer of the Elm compiler binary, not a library.",
     "embla-carousel-reactive-utils": "A dependency of Embla Carousel that programs never call themselves.",
     "envsec": "A command-line application, not a library.",
     "eslint-import-resolver-typescript": "An ESLint plugin.",
     "eslint-plugin-testing-library": "An ESLint plugin, not code a program calls.",
     "feathers": "Deprecated on npm.",
     "fkill-cli": "A command-line application, not a library.",
+    "fnm": "A placeholder on npm for a command-line application that manages Node.js versions, not a library.",
     "foldkit-plus": "A bundle that re-exports the foldkit-* packages and adds setup commands, with no API of its own.",
     "forkyard": "An application that runs development stacks, not a library.",
     "fs-write-stream-atomic": "Deprecated on npm.",
@@ -6480,6 +6980,7 @@
     "jsonstream": "Deprecated on npm.",
     "keystone": "Deprecated on npm.",
     "kintone-effect-schema": "Targets Effect 3, not Effect 4.",
+    "knip": "A command-line application, not a library.",
     "ky-universal": "Deprecated on npm.",
     "lad": "A command-line application that generates projects, not a library.",
     "launchdarkly-js-sdk-common": "A dependency of the LaunchDarkly SDKs that programs never call themselves.",
@@ -6489,6 +6990,7 @@
     "llnode": "An lldb debugger plugin, not a library.",
     "mastra": "A command-line application, not a library.",
     "materio-mui-react-nextjs-admin-template-free": "An application template, not a library.",
+    "meteor": "An installer of the Meteor command-line tool, not a library.",
     "microts": "A command-line application, not a library.",
     "mobicon-cli": "A command-line application, not a library.",
     "mobisplash-cli": "A command-line application, not a library.",
@@ -6510,14 +7012,18 @@
     "npm-home": "A command-line application, not a library.",
     "nuxt.js": "A placeholder package with no code.",
     "nve": "A command-line application, not a library.",
+    "nvm": "Deprecated on npm.",
+    "nw": "An installer of the NW.js runtime, not a library.",
     "nyc": "A command-line test coverage tool, not code a program calls.",
     "oclif": "A command-line application that scaffolds and packs CLIs, not a library.",
     "patch-package": "A command-line tool that patches installed dependencies, not code a program calls.",
+    "payload": "A content management system application, not a library a program calls.",
     "peercast": "A command-line application, not a library.",
     "peerwiki": "A command-line application, not a library.",
     "pg-cloudflare": "A dependency of pg that programs never call themselves.",
     "pg-protocol": "A dependency of pg that programs never call themselves.",
     "pkg": "A command-line application that packages a project into an executable, not a library.",
+    "pnpm": "A package manager, a command-line application, not a library.",
     "prelude.ts": "Deprecated on npm.",
     "prisma-markdown": "A Prisma generator that the Prisma CLI loads, not code a program calls.",
     "proggy": "A dependency of the npm command-line tool that programs never call themselves.",
@@ -6547,6 +7053,7 @@
     "tmpin": "A command-line application, not a library.",
     "trevor": "A command-line application, not a library.",
     "ts-node": "A runner that executes TypeScript source, not code a program calls.",
+    "turbopack": "A placeholder on npm; Turbopack ships inside next.",
     "turf": "Deprecated on npm.",
     "typed-install": "A command-line application, not a library.",
     "typescript": "The TypeScript compiler, which every TypeScript program is built with.",
@@ -6555,10 +7062,13 @@
     "typesync": "A command-line application, not a library.",
     "vega-dataflow": "A dependency of Vega that programs never call themselves.",
     "vite-plugin-effect": "Targets only an Effect 4 pre-release: it imports effect/unstable modules, which no stable release exports.",
+    "volta": "A placeholder on npm for a command-line application that manages Node.js versions, not a library.",
     "vtop": "A command-line application, not a library.",
     "webcat": "A command-line application, not a library.",
     "websocket-driver": "A dependency of faye-websocket that programs never call themselves.",
     "websocket-extensions": "A dependency of websocket-driver that programs never call themselves.",
+    "yalc": "A command-line application, not a library.",
+    "yarn": "A package manager, a command-line application, not a library.",
     "you-dont-know-node": "Slides of a talk published on npm, not a library.",
     "zwitterion": "A development server, a command-line application, not a library."
   }

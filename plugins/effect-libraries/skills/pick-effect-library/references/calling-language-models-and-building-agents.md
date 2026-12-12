@@ -8,7 +8,7 @@ Call language models, give them tools, stream responses, build agents and MCP se
 
 A package marked pre-release has a pre-release as its latest version on npm. One marked behind effect depends on an `effect` range that leaves out the latest stable Effect 4 release, so installing it holds `effect` back.
 
-- `effect/ai`: LanguageModel, Chat, Tool, Toolkit, Prompt, EmbeddingModel, DecisionModel, Skill, Decision, Tokenizer, TranscriptionModel, Telemetry. A provider-independent interface for text generation, structured output, tool calls, embeddings, classification decisions, token counting, speech-to-text and agent skills, with OpenTelemetry GenAI attributes on its spans. Use for every model call; choose a provider package below.
+- `effect/ai`: LanguageModel, Chat, Tool, Toolkit, Prompt, EmbeddingModel, DecisionModel, Skill, Decision, Tokenizer, TranscriptionModel, Telemetry, Model, Response, WorkloadIdentity. A provider-independent interface for text generation, structured output, tool calls, embeddings, classification decisions, token counting, speech-to-text and agent skills, with OpenTelemetry GenAI attributes on its spans. Use for every model call; choose a provider package below.
 - `effect/ai`: McpServer, McpClient. Model Context Protocol servers and clients whose tools and resources are Schema-typed. Use to expose or consume MCP tools.
 - `effect/ai`: AgUi, AgUiServer. Serves an agent over the Agent User Interaction (AG-UI) protocol: a run's prompt in, its streamed text and tool calls out as server-sent events. Use to stream an agent into a chat interface, whether the interface is written with effect/ui or with an AG-UI client.
 - `@effect/ai-anthropic`: Anthropic provider for effect/ai. Use for Claude models.
@@ -25,3 +25,5 @@ A package marked pre-release has a pre-release as its latest version on npm. One
 - `@yielded/automation`: Workflows that investigate events, reuse earlier decisions and take actions only once they are authorized. Use to let an agent act on incoming events under approval rules.
 - `@jpowersdev/effect-agent`: Drives the Claude Code and Codex CLIs with resumable sessions and one event stream. Use to run coding agents from an Effect program.
 - `effect-claudecode`: Claude Code plugins written with Effect: hooks, skills, settings and MCP servers. Use to write a Claude Code plugin in Effect.
+- `@tanstack/ai-effect`: TanStack AI activities as Effects and Streams, with tools that run Effects and typed errors. Use only when a project already depends on TanStack AI.
+- `effect-durable-agent` (behind effect): An event-sourced, durable state and execution layer for agents, hosted on Cloudflare Durable Objects or celld. Use to host an agent on Durable Objects or celld; @yielded/agent keeps durable threads in its own storage.
