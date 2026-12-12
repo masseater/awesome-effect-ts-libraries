@@ -1973,7 +1973,7 @@
       "fit": "none",
       "pick": "Effect has no library of type-level functions; keep the library.",
       "search": "type-level typescript",
-      "unrelated": ["@langchain/protocol"]
+      "unrelated": ["@langchain/protocol", "typescript-json-schema"]
     },
     {
       "need": "Branded types",
@@ -2022,7 +2022,7 @@
       "use": ["effect/Config", "effect/Redacted"],
       "fit": "native",
       "pick": "Config reads and validates variables; Redacted keeps secrets out of logs.",
-      "search": "env vars validation typesafe"
+      "search": "keywords:env,validation"
     },
     {
       "need": "Loading .env files",
@@ -2120,7 +2120,14 @@
     },
     {
       "need": "Reading and writing nested properties",
-      "instead": ["dot-prop", "object-path", "wild-wild-path", "get-value", "unset-value"],
+      "instead": [
+        "dot-prop",
+        "object-path",
+        "wild-wild-path",
+        "get-value",
+        "unset-value",
+        "merge-value"
+      ],
       "use": ["effect/Optic"],
       "fit": "native",
       "pick": "Chain key from Optic.id to reach a nested property, then get, replace or modify it with its type checked; there are no string paths.",
@@ -2149,7 +2156,11 @@
         "lodash.snakecase",
         "change-case-all",
         "nano-string-utils",
-        "string-ts"
+        "string-ts",
+        "case-anything",
+        "just-camel-case",
+        "text-camel-case",
+        "tiny-case"
       ],
       "use": ["effect/String"],
       "fit": "native",
@@ -2158,11 +2169,19 @@
     },
     {
       "need": "Graphs",
-      "instead": ["graphology", "graphlib", "@dagrejs/graphlib", "ngraph.graph", "file-graph"],
+      "instead": [
+        "graphology",
+        "graphlib",
+        "@dagrejs/graphlib",
+        "ngraph.graph",
+        "file-graph",
+        "@snyk/graphlib"
+      ],
       "use": ["effect/Graph"],
       "fit": "native",
       "pick": "Graph has traversal, shortest paths and Mermaid export.",
-      "search": "graph library"
+      "search": "graph library",
+      "unrelated": ["@snyk/dep-graph"]
     },
     {
       "need": "Consistent hashing",
@@ -2206,7 +2225,7 @@
     },
     {
       "need": "Readable output of values",
-      "instead": ["pretty-format", "jsome"],
+      "instead": ["pretty-format", "jsome", "@vitest/pretty-format"],
       "use": ["effect/Formatter"],
       "fit": "native",
       "pick": "Formatter prints any value for logs and errors, circular references included.",
@@ -2250,7 +2269,10 @@
         "tz-format",
         "date-and-time",
         "date-time",
-        "@js-joda/timezone"
+        "@js-joda/timezone",
+        "jstimezonedetect",
+        "jstz",
+        "timezone-support"
       ],
       "use": ["effect/DateTime", "effect/Duration"],
       "fit": "native",
@@ -2267,13 +2289,14 @@
         "decimal.js-light",
         "currency.js",
         "dinero.js",
-        "cashify"
+        "cashify",
+        "js-big-decimal"
       ],
       "use": ["effect/BigDecimal"],
       "fit": "native",
       "pick": "BigDecimal for money and exact arithmetic; the currency of an amount is yours to keep next to it.",
       "search": "decimal arbitrary precision",
-      "unrelated": ["node-int64"]
+      "unrelated": ["node-int64", "@stripe/extensibility-sdk", "hex2dec"]
     },
     {
       "need": "Fractions",
@@ -2406,7 +2429,8 @@
         "schema-inspector",
         "@hapi/validate",
         "@rc-component/async-validator",
-        "@lancercomet/suntori"
+        "@lancercomet/suntori",
+        "pure-parse"
       ],
       "use": ["effect/Schema"],
       "fit": "native",
@@ -2423,11 +2447,19 @@
     },
     {
       "need": "Validating against a JSON Schema document",
-      "instead": ["ajv", "is-my-json-valid"],
+      "instead": [
+        "ajv",
+        "is-my-json-valid",
+        "@redocly/ajv",
+        "jsonschema",
+        "tv4",
+        "@cfworker/json-schema"
+      ],
       "use": ["effect/SchemaRepresentation"],
       "fit": "native",
       "pick": "SchemaRepresentation.fromJsonSchemaDocument turns a Draft 2020-12 document into a Schema to decode with. It rejects $dynamicRef, contains, active if/then/else, the unevaluated keywords and references outside #/$defs, so keep ajv for documents that use them.",
-      "search": "json schema validator"
+      "search": "json schema validator",
+      "unrelated": ["@segment/ajv-human-errors"]
     },
     {
       "need": "Types from a JSON Schema document",
@@ -2624,12 +2656,14 @@
         "jison",
         "pegjs",
         "@lezer/generator",
-        "apg-js"
+        "apg-js",
+        "reghex"
       ],
       "use": ["@thomasfosterau/effect-parse", "effect-grammar"],
       "fit": "native",
       "pick": "effect-grammar when the format must also be printed.",
-      "search": "parser generator"
+      "search": "parser generator",
+      "unrelated": ["connection-string"]
     },
     {
       "need": "Logging",
@@ -2646,7 +2680,8 @@
         "roarr",
         "@logtape/logtape",
         "console-log-level",
-        "storyboard"
+        "storyboard",
+        "loglayer"
       ],
       "use": ["effect/Logger", "effect/LogLevel"],
       "fit": "native",
@@ -2673,7 +2708,13 @@
     },
     {
       "need": "Metrics",
-      "instead": ["prom-client", "swagger-stats", "@opentelemetry/exporter-prometheus"],
+      "instead": [
+        "prom-client",
+        "swagger-stats",
+        "@opentelemetry/exporter-prometheus",
+        "@prometheus-io/client",
+        "@willsoto/nestjs-prometheus"
+      ],
       "use": [
         "effect/Metric",
         "effect/observability/PrometheusMetrics",
@@ -2851,7 +2892,8 @@
         "zents",
         "loopback-next",
         "nitropack",
-        "nitro"
+        "nitro",
+        "@koa/router"
       ],
       "use": [
         "effect/http-api/HttpApi",
@@ -2865,11 +2907,18 @@
     },
     {
       "need": "Matching URL paths",
-      "instead": ["path-to-regexp", "url-pattern"],
+      "instead": [
+        "path-to-regexp",
+        "url-pattern",
+        "@remix-run/route-pattern",
+        "@msw/url",
+        "regexparam"
+      ],
       "use": ["effect/http/FindMyWay"],
       "fit": "native",
       "pick": "A FindMyWay router finds the route for a method and a path and reads its parameters, without an HttpServer.",
-      "search": "path to regexp route matching"
+      "search": "path to regexp route matching",
+      "unrelated": ["to-regex-range", "@isaacs/nonrecursive-glob-match"]
     },
     {
       "need": "File uploads",
@@ -3010,7 +3059,8 @@
         "@scalar/api-reference-react",
         "@scalar/nextjs-api-reference",
         "@scalar/fastify-api-reference",
-        "@scalar/hono-api-reference"
+        "@scalar/hono-api-reference",
+        "apidoc"
       ],
       "use": ["effect/http-api/HttpApiScalar", "effect/http-api/HttpApiSwagger"],
       "fit": "native",
@@ -3108,7 +3158,8 @@
         "websocket",
         "faye-websocket",
         "@fastify/websocket",
-        "isows"
+        "isows",
+        "react-use-websocket"
       ],
       "use": ["effect/socket/Socket", "effect/socket/SocketServer", "effect/rpc/RpcServer"],
       "fit": "native",
@@ -3270,7 +3321,8 @@
         "@xstate/store",
         "little-state-machine",
         "stunk",
-        "statek"
+        "statek",
+        "@lwc/state"
       ],
       "use": [
         "effect/reactivity/Atom",
@@ -3439,7 +3491,7 @@
       "use": [],
       "fit": "none",
       "pick": "Effect does not transform stylesheets; keep PostCSS in the build.",
-      "search": "postcss"
+      "search": "keywords:css,transform,postcss"
     },
     {
       "need": "Headless component kits",
@@ -3921,7 +3973,17 @@
     },
     {
       "need": "Key-value stores and shared caches",
-      "instead": ["keyv", "cacheable", "cache-manager", "unstorage", "flat-cache", "blastore"],
+      "instead": [
+        "keyv",
+        "cacheable",
+        "cache-manager",
+        "unstorage",
+        "flat-cache",
+        "blastore",
+        "@keyv/redis",
+        "keyv-file",
+        "@keyv/valkey"
+      ],
       "use": ["effect/persistence/KeyValueStore", "effect/persistence/PersistedCache"],
       "fit": "native",
       "pick": "KeyValueStore stores Schema-typed values in any backend, and PersistedCache keeps a cache there for every process.",
@@ -3979,7 +4041,9 @@
         "express-rate-limit",
         "@upstash/ratelimit",
         "valvelet",
-        "@fastify/rate-limit"
+        "@fastify/rate-limit",
+        "@convex-dev/rate-limiter",
+        "koa-ratelimit"
       ],
       "use": ["effect/Semaphore", "effect/persistence/RateLimiter"],
       "fit": "native",
@@ -4036,7 +4100,8 @@
         "throttle-debounce",
         "debounce",
         "p-throttle",
-        "performance-decorators"
+        "performance-decorators",
+        "stream-throttle"
       ],
       "use": ["effect/Stream"],
       "fit": "native",
@@ -4054,7 +4119,9 @@
         "lru-memoizer",
         "memoize",
         "lodash.memoize",
-        "performance-decorators"
+        "performance-decorators",
+        "typescript-memoize",
+        "just-memoize"
       ],
       "use": ["effect/Effect", "effect/Cache"],
       "fit": "native",
@@ -4077,7 +4144,8 @@
         "async-limiter",
         "queue",
         "run-parallel",
-        "asynckit"
+        "asynckit",
+        "sb-promise-queue"
       ],
       "use": ["effect/Effect", "effect/Semaphore", "effect/Queue", "effect/FiberSet"],
       "fit": "native",
@@ -4105,7 +4173,16 @@
     },
     {
       "need": "Event emitters",
-      "instead": ["eventemitter3", "mitt", "emittery", "events", "ee-ts", "sub-events"],
+      "instead": [
+        "eventemitter3",
+        "mitt",
+        "emittery",
+        "events",
+        "ee-ts",
+        "sub-events",
+        "event-emitter",
+        "component-emitter"
+      ],
       "use": ["effect/PubSub", "effect/Stream"],
       "fit": "native",
       "pick": "PubSub replaces event emitters, and each subscriber reads it as a Stream.",
@@ -4123,12 +4200,17 @@
         "peek-stream",
         "through2-concurrent",
         "from2",
-        "pumpify"
+        "pumpify",
+        "easy-transform-stream",
+        "to-through",
+        "parallel-transform",
+        "readline-transform"
       ],
       "use": ["effect/Stream"],
       "fit": "native",
       "pick": "A Stream with its operators replaces a Transform stream.",
-      "search": "transform stream"
+      "search": "transform stream",
+      "unrelated": ["maxstache-stream", "html-tokenize", "css-tokenize"]
     },
     {
       "need": "Locks and semaphores",
@@ -4262,7 +4344,8 @@
         "rsmq",
         "rascal",
         "@golevelup/nestjs-rabbitmq",
-        "@diy0r/nestjs-rabbitmq"
+        "@diy0r/nestjs-rabbitmq",
+        "@cloudamqp/amqp-client"
       ],
       "use": [],
       "fit": "none",
@@ -4413,7 +4496,8 @@
         "@aws-sdk/client-bedrock-runtime",
         "@earendil-works/pi-ai",
         "@juspay/neurolink",
-        "duckduckgo-ai-chat"
+        "duckduckgo-ai-chat",
+        "@openrouter/sdk"
       ],
       "use": [
         "effect/ai/LanguageModel",
@@ -4427,7 +4511,8 @@
       ],
       "fit": "native",
       "pick": "One interface for every provider, with a package per provider; Schema types structured output and tool parameters.",
-      "search": "keywords:llm,sdk"
+      "search": "keywords:llm,sdk",
+      "unrelated": ["supermemory", "@mcp-b/webmcp-ts-sdk"]
     },
     {
       "need": "OpenAI-compatible providers",
@@ -4719,15 +4804,24 @@
     },
     {
       "need": "Finding a file in parent directories",
-      "instead": ["find-up", "package-directory"],
+      "instead": ["find-up", "package-directory", "find-up-simple", "find-file-up"],
       "use": ["effect/FileSystem", "effect/Path"],
       "fit": "build",
       "pick": "Effect has no find-up: walk up with Path.dirname and test each directory with FileSystem.exists.",
-      "search": "find up parent directory"
+      "search": "find up parent directory",
+      "unrelated": ["parent-module", "unist-util-find-after"]
     },
     {
       "need": "Finding files by glob",
-      "instead": ["globby", "fast-glob", "glob", "tinyglobby", "filehound"],
+      "instead": [
+        "globby",
+        "fast-glob",
+        "glob",
+        "tinyglobby",
+        "filehound",
+        "readdir-glob",
+        "filelist"
+      ],
       "use": ["effect/FileSystem", "effect/PathFilter"],
       "fit": "native",
       "pick": "FileSystem.glob finds the paths a pattern or a PathFilter keeps.",
@@ -4736,7 +4830,13 @@
     },
     {
       "need": "Matching paths against globs",
-      "instead": ["minimatch", "picomatch", "micromatch", "matcher"],
+      "instead": [
+        "minimatch",
+        "picomatch",
+        "micromatch",
+        "matcher",
+        "@isaacs/nonrecursive-glob-match"
+      ],
       "use": ["effect/Glob", "effect/PathFilter"],
       "fit": "native",
       "pick": "Glob matches paths without the file system; PathFilter combines inclusion and exclusion rules.",
@@ -4802,7 +4902,16 @@
     },
     {
       "need": "Boxes and tables",
-      "instead": ["boxen", "cli-table3", "cli-columns", "cliui"],
+      "instead": [
+        "boxen",
+        "cli-table3",
+        "cli-columns",
+        "cliui",
+        "easy-table",
+        "cli-table",
+        "cli-tableau",
+        "terminal-columns"
+      ],
       "use": ["effect-boxes"],
       "fit": "native",
       "pick": "effect-boxes lays text out in boxes, grids and columns.",
@@ -4900,7 +5009,7 @@
     },
     {
       "need": "Test data",
-      "instead": ["@faker-js/faker", "fishery", "interface-forge"],
+      "instead": ["@faker-js/faker", "fishery", "interface-forge", "casual"],
       "use": ["effect/Arbitrary", "effect/testing/TestSchema"],
       "fit": "native",
       "pick": "Arbitrary generates values from a Schema, and TestSchema checks how a schema decodes and encodes them.",
@@ -4924,7 +5033,7 @@
     },
     {
       "need": "Puppeteer and Cypress",
-      "instead": ["puppeteer", "cypress", "navit", "puppeteer-core"],
+      "instead": ["puppeteer", "cypress", "navit", "puppeteer-core", "@puppeteer/replay"],
       "use": [],
       "fit": "none",
       "pick": "Nothing in Effect wraps them; effect-playwright wraps Playwright.",
@@ -5112,7 +5221,15 @@
     },
     {
       "need": "JWT and JOSE",
-      "instead": ["jose", "jsonwebtoken", "jwt-decode", "jsrsasign", "node-jose", "jose-simple"],
+      "instead": [
+        "jose",
+        "jsonwebtoken",
+        "jwt-decode",
+        "jsrsasign",
+        "node-jose",
+        "jose-simple",
+        "lacewing"
+      ],
       "use": [
         "effect/jose/Jwt",
         "effect/jose/Jws",
@@ -5126,7 +5243,15 @@
     },
     {
       "need": "Password hashing",
-      "instead": ["bcrypt", "bcryptjs", "argon2", "@node-rs/argon2", "scrypt-js", "upash"],
+      "instead": [
+        "bcrypt",
+        "bcryptjs",
+        "argon2",
+        "@node-rs/argon2",
+        "scrypt-js",
+        "upash",
+        "@adonisjs/hash"
+      ],
       "use": ["effect/crypto/Password", "effect/crypto/Kdf"],
       "fit": "native",
       "pick": "Password hashes and verifies passwords without native modules; Kdf derives keys.",
@@ -5147,7 +5272,10 @@
         "crypto-hash",
         "elliptic",
         "expo-crypto",
-        "@deliberative/crypto"
+        "@deliberative/crypto",
+        "ecurve",
+        "@noble/post-quantum",
+        "eosjs-ecc"
       ],
       "use": [
         "effect/crypto/Digest",
@@ -5322,7 +5450,8 @@
         "prettier-plugin-organize-imports",
         "@prettier/plugin-xml",
         "dprint-node",
-        "typescript-standard"
+        "typescript-standard",
+        "wp-prettier"
       ],
       "use": [],
       "fit": "none",
@@ -5372,7 +5501,8 @@
         "fuse-box",
         "@rollup/wasm-node",
         "oxc-transform",
-        "grunt"
+        "grunt",
+        "@rollup/browser"
       ],
       "use": [],
       "fit": "none",
@@ -5430,7 +5560,16 @@
     },
     {
       "need": "Email templates",
-      "instead": ["@react-email/components", "email-templates", "mjml", "@react-email/render"],
+      "instead": [
+        "@react-email/components",
+        "email-templates",
+        "mjml",
+        "@react-email/render",
+        "md-to-react-email",
+        "@react-email/editor",
+        "oy-vey",
+        "@faire/mjml-react"
+      ],
       "use": [],
       "fit": "none",
       "pick": "Keep React Email for templates; effect/http/Template builds plain HTML from template literals.",
@@ -5513,11 +5652,22 @@
     },
     {
       "need": "Image processing",
-      "instead": ["sharp", "jimp", "imagemin", "lwip", "pica", "@silvia-odwyer/photon-node"],
+      "instead": [
+        "sharp",
+        "jimp",
+        "imagemin",
+        "lwip",
+        "pica",
+        "@silvia-odwyer/photon-node",
+        "rastermill",
+        "@silvia-odwyer/photon",
+        "imagescript"
+      ],
       "use": [],
       "fit": "none",
       "pick": "Wrap the library in a service with Effect.tryPromise.",
-      "search": "image processing"
+      "search": "image processing",
+      "unrelated": ["@zxing/library"]
     },
     {
       "need": "Drawing images on a server",
@@ -5550,11 +5700,23 @@
       "use": [],
       "fit": "none",
       "pick": "Wrap the library in a service; effect/encoding reads CSV when a spreadsheet can be exported as CSV.",
-      "search": "spreadsheet excel"
+      "search": "spreadsheet excel",
+      "unrelated": ["@mescius/spread-sheets"]
     },
     {
       "need": "Parsing HTML",
-      "instead": ["cheerio", "parse5", "htmlparser2", "x-ray", "parse5-parser-stream"],
+      "instead": [
+        "cheerio",
+        "parse5",
+        "htmlparser2",
+        "x-ray",
+        "parse5-parser-stream",
+        "angular-html-parser",
+        "node-html-parser",
+        "@shopify/liquid-html-parser",
+        "parse5-sax-parser",
+        "es-html-parser"
+      ],
       "use": [],
       "fit": "none",
       "pick": "Wrap the library in a service.",
@@ -5929,7 +6091,7 @@
       "use": [],
       "fit": "none",
       "pick": "Effect has no symbol set with fallbacks; keep the library.",
-      "search": "unicode symbols terminal fallback",
+      "search": "keywords:symbols,figures",
       "unrelated": ["emoji-regex"]
     },
     {
@@ -6203,7 +6365,12 @@
       "fit": "none",
       "pick": "Effect does not normalize URLs; keep the library.",
       "search": "normalize url",
-      "unrelated": ["micromark-util-normalize-identifier", "normalize-path"]
+      "unrelated": [
+        "micromark-util-normalize-identifier",
+        "normalize-path",
+        "postcss-normalize-url",
+        "read-pkg"
+      ]
     },
     {
       "need": "Opening files and URLs in the default app",
@@ -6378,7 +6545,8 @@
         "chart.js",
         "echarts",
         "highcharts",
-        "d3"
+        "d3",
+        "@ant-design/graphs"
       ],
       "use": [],
       "fit": "none",
@@ -6569,6 +6737,14 @@
       "fit": "none",
       "pick": "Effect computes no statistics beyond the quantiles of a Metric summary; keep the library.",
       "search": "descriptive statistics"
+    },
+    {
+      "need": "Oracle Database drivers",
+      "instead": ["oracledb"],
+      "use": [],
+      "fit": "none",
+      "pick": "Nothing in Effect implements SqlClient for Oracle Database; keep oracledb and call it through Effect.tryPromise in a scoped service.",
+      "search": "oracle database"
     }
   ],
   "capabilities": [
@@ -6792,7 +6968,10 @@
   "declined": {
     "0x": "A command-line profiler that draws flame graphs, not a library a program calls.",
     "@11ty/eleventy": "A static site generator application, not a library a program calls.",
+    "@account-kit/logging": "A dependency of the Account Kit packages that programs never call themselves.",
+    "@accounter/server": "The server of the Accounter application, not a library.",
     "@antfu/ni": "A command-line application, not a library.",
+    "@antv/event-emitter": "A dependency of the AntV chart libraries that programs never call themselves.",
     "@assistant-ui/store": "A dependency of assistant-ui's runtime that programs never call themselves; they use @assistant-ui/react.",
     "@assistant-ui/tap": "A dependency of assistant-ui's runtime that programs never call themselves; they use @assistant-ui/react.",
     "@aws-sdk/core": "An internal package of the AWS SDK for JavaScript that programs never call themselves.",
@@ -6812,6 +6991,7 @@
     "@babel/plugin-syntax-logical-assignment-operators": "A Babel plugin that the compiler loads, not code a program calls.",
     "@babel/plugin-transform-logical-assignment-operators": "A Babel plugin that the compiler loads, not code a program calls.",
     "@babel/plugin-transform-regenerator": "A Babel plugin that the compiler loads, not code a program calls.",
+    "@braintree/event-emitter": "A dependency of braintree-web that programs never call themselves.",
     "@bugsnag/cuid": "A copy of cuid that Bugsnag's packages call; programs call cuid itself.",
     "@builder.io/mitosis": "A compiler that turns components into code for other UI frameworks at build time, not code a program calls.",
     "@builder.io/partytown": "Deprecated on npm.",
@@ -6823,6 +7003,8 @@
     "@deepseek-ai/dsh-jobs": "A part of the DeepSeek Harness that only that harness calls.",
     "@deepseek-ai/dsh-jobs-local": "A part of the DeepSeek Harness that only that harness calls.",
     "@doeixd/discern": "Targets only an Effect 4 pre-release: it imports effect/unstable modules, which no stable release exports.",
+    "@dprint/linux-x64-glibc": "A platform binary of dprint.",
+    "@dprint/linux-x64-musl": "A platform binary of dprint.",
     "@effect/platform-node-shared": "A dependency of @effect/platform-node and @effect/platform-bun that programs never call themselves.",
     "@emotion/babel-plugin": "A Babel plugin that the compiler loads, not code a program calls.",
     "@emotion/memoize": "An internal utility of Emotion that programs never call themselves.",
@@ -6850,6 +7032,7 @@
     "@launchdarkly/js-client-sdk-common": "A dependency of the LaunchDarkly SDKs that programs never call themselves.",
     "@launchdarkly/js-sdk-common": "A dependency of the LaunchDarkly SDKs that programs never call themselves.",
     "@launchdarkly/js-server-sdk-common": "A dependency of the LaunchDarkly SDKs that programs never call themselves.",
+    "@markuplint/html-parser": "A parser plugin that markuplint loads, not code a program calls.",
     "@mistlog/typetype": "A language and compiler that generates type declarations, not code a program calls.",
     "@mixmark-io/domino": "A fork of domino that turndown depends on, which programs never call themselves.",
     "@mpsuesser/oxlint-plugin-effect": "Deprecated on npm.",
@@ -6875,17 +7058,20 @@
     "@protobuf-ts/protoc": "A command-line installer of the protoc compiler, not a library.",
     "@protobufjs/base64": "A dependency of protobufjs that programs never call themselves.",
     "@protobufjs/eventemitter": "A dependency of protobufjs that programs never call themselves.",
+    "@react-native/gradle-plugin": "A Gradle plugin that the Android build of React Native loads, not code a program calls.",
     "@react-native/virtualized-lists": "A dependency of react-native that programs reach through react-native rather than call themselves.",
     "@redis/client": "The client inside the redis package, which re-exports it; replacing redis replaces it.",
     "@restatedev/restate-sdk-core": "A dependency of the Restate SDK packages that programs never call themselves.",
     "@rocicorp/zero-sqlite3": "A dependency of @rocicorp/zero that programs never call themselves.",
     "@smithy/util-base64": "A dependency of the AWS SDK for JavaScript that programs never call themselves.",
     "@smithy/util-utf8": "A dependency of the AWS SDK for JavaScript that programs never call themselves.",
+    "@socket.io/component-emitter": "A dependency of socket.io and socket.io-client that programs never call themselves.",
     "@solana/nominal-types": "A dependency of @solana/kit that programs never call themselves.",
     "@sproott/effect-atom-svelte": "Repeats effect-atom-svelte, which already binds atoms to Svelte 5.",
     "@sshkeda/check": "A command-line application, not a library.",
     "@storybook/test-runner": "A command-line application, not a library.",
     "@strapi/strapi": "A content management system application, not a library a program calls.",
+    "@stream-io/logger": "A dependency of the Stream SDKs that programs never call themselves.",
     "@supabase/auth-js": "A dependency of @supabase/supabase-js that programs call through it rather than themselves.",
     "@supabase/functions-js": "A dependency of @supabase/supabase-js that programs call through it rather than themselves.",
     "@supabase/storage-js": "A dependency of @supabase/supabase-js that programs call through it rather than themselves.",
@@ -6901,8 +7087,15 @@
     "@teambit/bit": "A command-line application, not a library.",
     "@ts-jison/lexer": "A run-time dependency of parsers that @ts-jison/parser-generator writes, which programs never call themselves.",
     "@typescript-eslint/type-utils": "Helpers for writing typescript-eslint rules, which only ESLint plugins call.",
+    "@varlock/nextjs-integration": "A build integration of varlock that next.config loads, not code a program calls.",
+    "@varlock/vite-integration": "A Vite plugin of varlock that the bundler loads, not code a program calls.",
     "@vercel/oidc": "A dependency of @vercel/functions, which re-exports its token helpers; replacing @vercel/functions replaces it.",
     "@vitest/runner": "A dependency of Vitest that programs never call themselves.",
+    "@web/test-runner-chrome": "A browser launcher that only @web/test-runner loads.",
+    "@web/test-runner-commands": "A part of @web/test-runner that only tests run by that runner call.",
+    "@web/test-runner-core": "A part of @web/test-runner that only that runner loads.",
+    "@web/test-runner-mocha": "A test framework adapter that only @web/test-runner loads.",
+    "@web/test-runner-playwright": "A browser launcher that only @web/test-runner loads.",
     "abstruse": "A continuous integration server application, not a library.",
     "ai-task-runner-effect": "Targets Effect 3, not Effect 4.",
     "alm": "A desktop IDE application, not a library.",
@@ -6932,6 +7125,7 @@
     "cross-platform-node-guide": "A guide published as a package, not code.",
     "crosshatch": "Targets only an Effect 4 pre-release: it imports effect/unstable modules, which no stable release exports.",
     "ctrace": "A command-line application, not a library.",
+    "cypress-real-events": "A Cypress plugin that adds commands to Cypress tests, not a library a program calls.",
     "david": "A command-line application, not a library.",
     "deno": "An installer of the Deno runtime, which runs programs rather than being called by them.",
     "diff2html-cli": "A command-line application, not a library.",
@@ -6955,12 +7149,14 @@
     "embla-carousel-reactive-utils": "A dependency of Embla Carousel that programs never call themselves.",
     "envsec": "A command-line application, not a library.",
     "eslint-import-resolver-typescript": "An ESLint plugin.",
+    "eslint-plugin-cypress": "An ESLint plugin.",
     "eslint-plugin-testing-library": "An ESLint plugin, not code a program calls.",
     "feathers": "Deprecated on npm.",
     "fkill-cli": "A command-line application, not a library.",
     "fnm": "A placeholder on npm for a command-line application that manages Node.js versions, not a library.",
     "foldkit-plus": "A bundle that re-exports the foldkit-* packages and adds setup commands, with no API of its own.",
     "forkyard": "An application that runs development stacks, not a library.",
+    "fs-mkdirp-stream": "A dependency of vinyl-fs that programs never call themselves.",
     "fs-write-stream-atomic": "Deprecated on npm.",
     "generator-nm": "Deprecated on npm.",
     "getmytypes": "A command-line application, not a library.",
@@ -6969,6 +7165,7 @@
     "graphweaver": "A command-line application, not a library.",
     "grunt-browserify": "A Grunt plugin that the task runner loads, not code a program calls.",
     "grunt-contrib-uglify": "A Grunt plugin that the task runner loads, not code a program calls.",
+    "grunt-rollup": "A Grunt plugin that the Grunt build loads, not code a program calls.",
     "grunt-ts": "A Grunt plugin that the task runner loads, not code a program calls.",
     "gtop": "A command-line application, not a library.",
     "hapi": "Deprecated on npm.",
@@ -7024,6 +7221,7 @@
     "pg-protocol": "A dependency of pg that programs never call themselves.",
     "pkg": "A command-line application that packages a project into an executable, not a library.",
     "pnpm": "A package manager, a command-line application, not a library.",
+    "postcss-color-gray": "A PostCSS plugin that PostCSS loads, not code a program calls.",
     "prelude.ts": "Deprecated on npm.",
     "prisma-markdown": "A Prisma generator that the Prisma CLI loads, not code a program calls.",
     "proggy": "A dependency of the npm command-line tool that programs never call themselves.",
@@ -7046,6 +7244,7 @@
     "sveltekit-effect": "Repeats svelte-effect-runtime, which already runs Effects in SvelteKit.",
     "sveltekit-effect-runtime": "Repeats svelte-effect-runtime, which already runs Effects in SvelteKit.",
     "svg-term-cli": "A command-line application, not a library.",
+    "tailwindcss-animate": "A Tailwind CSS plugin that Tailwind loads, not code a program calls.",
     "tambo": "A command-line application, not a library.",
     "taskbook": "A command-line application, not a library.",
     "tea-effect": "Repeats foldkit, the Elm Architecture on Effect that the list already has.",
