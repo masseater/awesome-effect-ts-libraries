@@ -61,10 +61,13 @@ export const linkedModules = (path: string, modules: readonly string[]): string 
 
 const tableRow = (cells: readonly string[]): string => `| ${pipe(cells, Arr.join(" | "))} |`;
 
+const tableCell = (cell: string): string => pipe(cell, Str.replaceAll("|", String.raw`\|`));
+
 export const table = (
   heads: readonly string[],
-  rows: readonly (readonly string[])[],
+  cellRows: readonly (readonly string[])[],
 ): readonly string[] => {
+  const rows = pipe(cellRows, Arr.map(Arr.map(tableCell)));
   const widths = pipe(
     heads,
     Arr.map((head, column) => {
