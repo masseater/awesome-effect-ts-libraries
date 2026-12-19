@@ -184,14 +184,14 @@ settings:
 catalogs:
   default:
     '@r_masseater/agent-effect-plugins':
-      specifier: 0.11.0
-      version: 0.11.0
+      specifier: 0.16.0
+      version: 0.16.0
     '@r_masseater/msch':
       specifier: 0.187.1
       version: 0.187.1
     '@r_masseater/node-repo':
-      specifier: 0.8.0
-      version: 0.8.0
+      specifier: 0.15.0
+      version: 0.15.0
     '@types/node':
       specifier: 26.6.11
       version: 26.6.11
@@ -202,9 +202,6 @@ catalogs:
       specifier: 7.0.2009
       version: 7.0.2009
   stack:
-    '@effect/platform-node':
-      specifier: 4.2.1
-      version: 4.2.1
     '@effect/tsgo':
       specifier: 0.78.0
       version: 0.78.0
@@ -273,16 +270,13 @@ importers:
     devDependencies:
       '@r_masseater/agent-effect-plugins':
         specifier: 'catalog:'
-        version: 0.11.0(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0(@opentelemetry/api@1.9.1)))(@effect/sql-sqlite-node@4.2.1(effect@4.2.1))(@npmcli/package-json@8.0.1)(@pnpm/deps.path@1101.0.11)(@pnpm/lockfile.fs@1100.2.20(@pnpm/logger@1100.0.0))(@pnpm/workspace.projects-reader@1101.1.9(@pnpm/logger@1100.0.0))(@pnpm/workspace.workspace-manifest-reader@1100.3.4)(@pnpm/workspace.workspace-manifest-writer@1100.2.13)(effect@4.2.1)(vite-plus@1.10.0(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(typescript@7.1.0-beta)(yaml@2.9.1))
+        version: 0.16.0(@effect/platform-node-shared@4.2.1(effect@4.2.1))(@effect/sql-sqlite-node@4.2.1(effect@4.2.1))(@npmcli/package-json@8.0.1)(@pnpm/deps.path@1101.0.11)(@pnpm/lockfile.fs@1100.2.20(@pnpm/logger@1100.0.0))(@pnpm/workspace.projects-reader@1101.1.9(@pnpm/logger@1100.0.0))(@pnpm/workspace.workspace-manifest-reader@1100.3.4)(@pnpm/workspace.workspace-manifest-writer@1100.2.13)(@r_masseater/quinvaro@0.1.1(effect@4.2.1)(minimatch@11.0.18))(@vscode/tree-sitter-wasm@0.3.1)(effect@4.2.1)(vite-plus@1.10.0(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(typescript@7.1.0-beta)(yaml@2.9.1))
 
   tools/catalog:
     devDependencies:
-      '@effect/platform-node':
-        specifier: catalog:stack
-        version: 4.2.1(effect@4.2.1)(redis@6.4.0(@opentelemetry/api@1.9.1))
       '@r_masseater/node-repo':
         specifier: 'catalog:'
-        version: 0.8.0(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0(@opentelemetry/api@1.9.1)))(@effect/sql-sqlite-node@4.2.1(effect@4.2.1))(@npmcli/package-json@8.0.1)(@pnpm/deps.path@1101.0.11)(@pnpm/lockfile.fs@1100.2.20(@pnpm/logger@1100.0.0))(@pnpm/workspace.projects-reader@1101.1.9(@pnpm/logger@1100.0.0))(@pnpm/workspace.workspace-manifest-reader@1100.3.4)(@pnpm/workspace.workspace-manifest-writer@1100.2.13)(effect@4.2.1)(vite-plus@1.10.0(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(typescript@7.1.0-beta)(yaml@2.9.1))
+        version: 0.15.0(@effect/platform-node-shared@4.2.1(effect@4.2.1))(@effect/sql-sqlite-node@4.2.1(effect@4.2.1))(@npmcli/package-json@8.0.1)(@pnpm/deps.path@1101.0.11)(@pnpm/lockfile.fs@1100.2.20(@pnpm/logger@1100.0.0))(@pnpm/workspace.projects-reader@1101.1.9(@pnpm/logger@1100.0.0))(@pnpm/workspace.workspace-manifest-reader@1100.3.4)(@pnpm/workspace.workspace-manifest-writer@1100.2.13)(@r_masseater/quinvaro@0.1.1(effect@4.2.1)(minimatch@11.0.18))(@vscode/tree-sitter-wasm@0.3.1)(effect@4.2.1)(vite-plus@1.10.0(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(typescript@7.1.0-beta)(yaml@2.9.1))
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -442,13 +436,6 @@ packages:
     engines: {node: '>=22.19.0'}
     peerDependencies:
       effect: ^4.2.1
-
-  '@effect/platform-node@4.2.1':
-    resolution: {integrity: sha512-CnhbuIoM8oxEzgsRznv7cCyaQtN8XBMoDuUtd7z/V759GlJOBZccu6L84Su5LQb+i1ywoZQ+K2laF8ZX9v7rHQ==}
-    engines: {node: '>=22.19.0'}
-    peerDependencies:
-      effect: ^4.2.1
-      redis: '>=5.1.0 <7.0.0'
 
   '@effect/sql-sqlite-node@4.2.1':
     resolution: {integrity: sha512-0GB2+aieNykbrC2IDNURRm1elicgk7TVxXRK0kIB1c50RCrE7XaVUKtzisXFsBt5+GY92gqwx7f32h8eNjb/0Q==}
@@ -1291,18 +1278,6 @@ packages:
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
 
-  '@r_masseater/agent-effect-plugins@0.11.0':
-    resolution: {integrity: sha512-MAK2iJhZ46o4l9XurxKMIaw/RShPO6pAYIlQ4/tVZaxOEx0HlAwYwVRsBLxi2TzF1UqpfQEn46WIApa4v31m2g==}
-    engines: {node: '>=26.13.1'}
-    hasBin: true
-    peerDependencies:
-      '@anthropic-ai/claude-agent-sdk': '>=0.3.332'
-      '@effect/platform-node': ^4.1.0
-      effect: ^4.1.0
-    peerDependenciesMeta:
-      '@anthropic-ai/claude-agent-sdk':
-        optional: true
-
   '@r_masseater/agent-effect-plugins@0.16.0':
     resolution: {integrity: sha512-r5m5g/g3zmuLF/zZ6IdTHmq4w8iGV+wHooEszcogo0abAgXH7+j6mfZSlIYzZKCkCzfvIItFCSK3xetn2G0NTA==}
     engines: {node: '>=26.13.1'}
@@ -1470,52 +1445,6 @@ packages:
       vite-plus:
         optional: true
 
-  '@r_masseater/node-repo@0.8.0':
-    resolution: {integrity: sha512-9Y1cLNrIR3jxAcu4GUKVnOEkvtFb31Cwvnm+JwDqOxRzfKKtKyRtuLMsHO72ypkm5AzIAmkuVl2xjPpE8YEDtQ==}
-    engines: {node: '>=26.13.1'}
-    peerDependencies:
-      '@anthropic-ai/claude-agent-sdk': '>=0.3.332'
-      '@effect/platform-node': '>=4.1.5'
-      '@effect/sql-sqlite-node': '>=4.1.5'
-      '@npmcli/package-json': '>=8.0.1'
-      '@pnpm/deps.path': '>=1101.0.11'
-      '@pnpm/lockfile.fs': '>=1100.2.20'
-      '@pnpm/workspace.projects-reader': '>=1101.1.9'
-      '@pnpm/workspace.workspace-manifest-reader': '>=1100.3.4'
-      '@pnpm/workspace.workspace-manifest-writer': '>=1100.2.13'
-      effect: ^4.1.0
-      quicktype-core: '>=26.0.0'
-      srvx: '>=1.0.8'
-      ts-content-mapper: '>=0.1.1'
-      vite-plus: ^1.8.0
-    peerDependenciesMeta:
-      '@anthropic-ai/claude-agent-sdk':
-        optional: true
-      '@effect/platform-node':
-        optional: true
-      '@effect/sql-sqlite-node':
-        optional: true
-      '@npmcli/package-json':
-        optional: true
-      '@pnpm/deps.path':
-        optional: true
-      '@pnpm/lockfile.fs':
-        optional: true
-      '@pnpm/workspace.projects-reader':
-        optional: true
-      '@pnpm/workspace.workspace-manifest-reader':
-        optional: true
-      '@pnpm/workspace.workspace-manifest-writer':
-        optional: true
-      quicktype-core:
-        optional: true
-      srvx:
-        optional: true
-      ts-content-mapper:
-        optional: true
-      vite-plus:
-        optional: true
-
   '@r_masseater/oxlint-plugin-decision@0.23.0':
     resolution: {integrity: sha512-h5v+aQxv86L+ZgC3Puob63V05zyGGZ8hAs0v2K/a8S9w16axFfH2SukiO1OCVbs9bg65X1/zrYaXf+TA4B2+hw==}
     engines: {node: '>=26.13.1'}
@@ -1644,42 +1573,6 @@ packages:
     peerDependenciesMeta:
       vite:
         optional: true
-
-  '@redis/bloom@6.4.0':
-    resolution: {integrity: sha512-haBv1OKeJoKxoAxwKEHPDKdoZaLIuWAKNr4VFRF2C3Rjjn7Ese5fijEW6295rMBIyddZfuIOcvH1aZ/yKzy8vQ==}
-    engines: {node: '>= 20.0.0'}
-    peerDependencies:
-      '@redis/client': ^6.4.0
-
-  '@redis/client@6.4.0':
-    resolution: {integrity: sha512-XEFSX0W1BUVFwtWC41vk5P/U5CqvacBWypFbmYHdF1gJeIYWWmEzsM2R5mPb+65SdODFQk7xuuMPFP6s1t9nhw==}
-    engines: {node: '>= 20.0.0'}
-    peerDependencies:
-      '@node-rs/xxhash': ^1.1.0
-      '@opentelemetry/api': '>=1 <2'
-    peerDependenciesMeta:
-      '@node-rs/xxhash':
-        optional: true
-      '@opentelemetry/api':
-        optional: true
-
-  '@redis/json@6.4.0':
-    resolution: {integrity: sha512-Dtxn3c2u5H5r3MA6kMrFI6iSOo4BIwibwkep94BMBD5ba1Eik1UYIwInX9lZ10RdUT4+BD7ZS9lAoORBvXUEYg==}
-    engines: {node: '>= 20.0.0'}
-    peerDependencies:
-      '@redis/client': ^6.4.0
-
-  '@redis/search@6.4.0':
-    resolution: {integrity: sha512-B4L2OD5BMwbOYewQ9KGJfukLUkRQz1gc91TEOxz76KLeJsLbHB0XXa7sKMNoB3JURPWvhuY0PE04fHQVYZPZKg==}
-    engines: {node: '>= 20.0.0'}
-    peerDependencies:
-      '@redis/client': ^6.4.0
-
-  '@redis/time-series@6.4.0':
-    resolution: {integrity: sha512-5QpeIlX/r0h0//JfJ8h4/Il9i0SGHhnOkdcocOhFDp0pb8VgVCEkxeCkUx8IR3g3rlq+uiPIf4NCueveHS9Vbw==}
-    engines: {node: '>= 20.0.0'}
-    peerDependencies:
-      '@redis/client': ^6.4.0
 
   '@rolldown/binding-android-arm-eabi@1.5.1':
     resolution: {integrity: sha512-ZGJ1GJMeVhFHiNbnHbct7YzanG2lBXfP1hiKVck278QOe2jQhPttXQ+euA1UbwrR9QgL057bMzJZVICpFnbXAQ==}
@@ -4084,10 +3977,6 @@ packages:
     resolution: {integrity: sha512-7urDNDyx3oJt9NGkymzT3qudju76BoJhT6ICWclx6274zxMeSUOhyiceHscSBk4Lfbs0IYpjOjUwLkaOzrsJdQ==}
     engines: {node: '>=22.13'}
 
-  redis@6.4.0:
-    resolution: {integrity: sha512-8Xk9zRovBNDzIO3xRi036QFgijIZKeIPjQJ5VhgxV8nxkxDP5GlE5se71G1I4TnUTojbCtmfKzXpioxlDhHJvg==}
-    engines: {node: '>= 20.0.0'}
-
   reflect.getprototypeof@1.0.10:
     resolution: {integrity: sha512-00o4I+DVrefhv+nX0ulyi3biSHCPDe+yLv5o/p6d/UVlirijB8E16FtfwSAi4g3tcqrQ4lRAqQSoFEZJehYEcw==}
     engines: {node: '>= 0.4'}
@@ -4493,10 +4382,6 @@ packages:
 
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
-
-  undici@8.14.1:
-    resolution: {integrity: sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==}
-    engines: {node: '>=22.19.0'}
 
   unicorn-magic@0.3.0:
     resolution: {integrity: sha512-+QBBXBCvifc56fsbuxZQ6Sic3wqqc3WWaqxs58gvJrcOuN83HGTCwz3oS5phzU9LthRNE9VrJCFCLUgHeeFnfA==}
@@ -4943,16 +4828,6 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0(@opentelemetry/api@1.9.1))':
-    dependencies:
-      '@effect/platform-node-shared': 4.2.1(effect@4.2.1)
-      effect: 4.2.1
-      redis: 6.4.0(@opentelemetry/api@1.9.1)
-      undici: 8.14.1
-    transitivePeerDependencies:
-      - bufferutil
-      - utf-8-validate
-
   '@effect/sql-sqlite-node@4.2.1(effect@4.2.1)':
     dependencies:
       effect: 4.2.1
@@ -4999,7 +4874,7 @@ snapshots:
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3
-      minimatch: 11.0.12
+      minimatch: 11.0.18
     transitivePeerDependencies:
       - supports-color
 
@@ -5669,24 +5544,6 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
-  '@r_masseater/agent-effect-plugins@0.11.0(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0(@opentelemetry/api@1.9.1)))(@effect/sql-sqlite-node@4.2.1(effect@4.2.1))(@npmcli/package-json@8.0.1)(@pnpm/deps.path@1101.0.11)(@pnpm/lockfile.fs@1100.2.20(@pnpm/logger@1100.0.0))(@pnpm/workspace.projects-reader@1101.1.9(@pnpm/logger@1100.0.0))(@pnpm/workspace.workspace-manifest-reader@1100.3.4)(@pnpm/workspace.workspace-manifest-writer@1100.2.13)(effect@4.2.1)(vite-plus@1.10.0(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(typescript@7.1.0-beta)(yaml@2.9.1))':
-    dependencies:
-      '@effect/platform-node': 4.2.1(effect@4.2.1)(redis@6.4.0(@opentelemetry/api@1.9.1))
-      '@r_masseater/node-repo': 0.8.0(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0(@opentelemetry/api@1.9.1)))(@effect/sql-sqlite-node@4.2.1(effect@4.2.1))(@npmcli/package-json@8.0.1)(@pnpm/deps.path@1101.0.11)(@pnpm/lockfile.fs@1100.2.20(@pnpm/logger@1100.0.0))(@pnpm/workspace.projects-reader@1101.1.9(@pnpm/logger@1100.0.0))(@pnpm/workspace.workspace-manifest-reader@1100.3.4)(@pnpm/workspace.workspace-manifest-writer@1100.2.13)(effect@4.2.1)(vite-plus@1.10.0(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(typescript@7.1.0-beta)(yaml@2.9.1))
-      effect: 4.2.1
-    transitivePeerDependencies:
-      - '@effect/sql-sqlite-node'
-      - '@npmcli/package-json'
-      - '@pnpm/deps.path'
-      - '@pnpm/lockfile.fs'
-      - '@pnpm/workspace.projects-reader'
-      - '@pnpm/workspace.workspace-manifest-reader'
-      - '@pnpm/workspace.workspace-manifest-writer'
-      - quicktype-core
-      - srvx
-      - ts-content-mapper
-      - vite-plus
-
   '@r_masseater/agent-effect-plugins@0.16.0(@effect/platform-node-shared@4.2.1(effect@4.2.1))(@effect/sql-sqlite-node@4.2.1(effect@4.2.1))(@npmcli/package-json@8.0.1)(@pnpm/deps.path@1101.0.11)(@pnpm/lockfile.fs@1100.2.20(@pnpm/logger@1100.0.0))(@pnpm/workspace.projects-reader@1101.1.9(@pnpm/logger@1100.0.0))(@pnpm/workspace.workspace-manifest-reader@1100.3.4)(@pnpm/workspace.workspace-manifest-writer@1100.2.13)(@r_masseater/quinvaro@0.1.1(effect@4.2.1)(minimatch@11.0.18))(@vscode/tree-sitter-wasm@0.3.1)(effect@4.2.1)(vite-plus@1.10.0(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(typescript@7.1.0-beta)(yaml@2.9.1))':
     dependencies:
       '@effect/platform-node-shared': 4.2.1(effect@4.2.1)
@@ -5899,20 +5756,6 @@ snapshots:
       '@vscode/tree-sitter-wasm': 0.3.1
       vite-plus: 1.10.0(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(typescript@7.1.0-beta)(yaml@2.9.1)
 
-  '@r_masseater/node-repo@0.8.0(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0(@opentelemetry/api@1.9.1)))(@effect/sql-sqlite-node@4.2.1(effect@4.2.1))(@npmcli/package-json@8.0.1)(@pnpm/deps.path@1101.0.11)(@pnpm/lockfile.fs@1100.2.20(@pnpm/logger@1100.0.0))(@pnpm/workspace.projects-reader@1101.1.9(@pnpm/logger@1100.0.0))(@pnpm/workspace.workspace-manifest-reader@1100.3.4)(@pnpm/workspace.workspace-manifest-writer@1100.2.13)(effect@4.2.1)(vite-plus@1.10.0(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(typescript@7.1.0-beta)(yaml@2.9.1))':
-    dependencies:
-      effect: 4.2.1
-    optionalDependencies:
-      '@effect/platform-node': 4.2.1(effect@4.2.1)(redis@6.4.0(@opentelemetry/api@1.9.1))
-      '@effect/sql-sqlite-node': 4.2.1(effect@4.2.1)
-      '@npmcli/package-json': 8.0.1
-      '@pnpm/deps.path': 1101.0.11
-      '@pnpm/lockfile.fs': 1100.2.20(@pnpm/logger@1100.0.0)
-      '@pnpm/workspace.projects-reader': 1101.1.9(@pnpm/logger@1100.0.0)
-      '@pnpm/workspace.workspace-manifest-reader': 1100.3.4
-      '@pnpm/workspace.workspace-manifest-writer': 1100.2.13
-      vite-plus: 1.10.0(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(typescript@7.1.0-beta)(yaml@2.9.1)
-
   '@r_masseater/oxlint-plugin-decision@0.23.0(@effect/platform-node-shared@4.2.1(effect@4.2.1))(@effect/sql-sqlite-node@4.2.1(effect@4.2.1))(effect@4.2.1)(oxlint@1.97.0(oxlint-tsgolint@7.0.2009)(vite-plus@1.10.0(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(typescript@7.1.0-beta)(yaml@2.9.1)))':
     dependencies:
       '@effect/platform-node-shared': 4.2.1(effect@4.2.1)
@@ -6065,26 +5908,6 @@ snapshots:
       - srvx
       - supports-color
       - ts-content-mapper
-
-  '@redis/bloom@6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.9.1))':
-    dependencies:
-      '@redis/client': 6.4.0(@opentelemetry/api@1.9.1)
-
-  '@redis/client@6.4.0(@opentelemetry/api@1.9.1)':
-    optionalDependencies:
-      '@opentelemetry/api': 1.9.1
-
-  '@redis/json@6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.9.1))':
-    dependencies:
-      '@redis/client': 6.4.0(@opentelemetry/api@1.9.1)
-
-  '@redis/search@6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.9.1))':
-    dependencies:
-      '@redis/client': 6.4.0(@opentelemetry/api@1.9.1)
-
-  '@redis/time-series@6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.9.1))':
-    dependencies:
-      '@redis/client': 6.4.0(@opentelemetry/api@1.9.1)
 
   '@rolldown/binding-android-arm-eabi@1.5.1':
     optional: true
@@ -7200,7 +7023,7 @@ snapshots:
       imurmurhash: 0.1.4
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
-      minimatch: 11.0.12
+      minimatch: 11.0.18
       natural-compare: 1.4.0
       optionator: 0.9.4
     optionalDependencies:
@@ -8482,17 +8305,6 @@ snapshots:
       js-yaml: 4.3.3
       strip-bom: 5.0.0
 
-  redis@6.4.0(@opentelemetry/api@1.9.1):
-    dependencies:
-      '@redis/bloom': 6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.9.1))
-      '@redis/client': 6.4.0(@opentelemetry/api@1.9.1)
-      '@redis/json': 6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.9.1))
-      '@redis/search': 6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.9.1))
-      '@redis/time-series': 6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.9.1))
-    transitivePeerDependencies:
-      - '@node-rs/xxhash'
-      - '@opentelemetry/api'
-
   reflect.getprototypeof@1.0.10:
     dependencies:
       call-bind: 1.0.9
@@ -9156,8 +8968,6 @@ snapshots:
       which-boxed-primitive: 1.1.1
 
   undici-types@8.9.0: {}
-
-  undici@8.14.1: {}
 
   unicorn-magic@0.3.0: {}
 

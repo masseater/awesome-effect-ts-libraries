@@ -13,16 +13,15 @@ catalogPrune: true
 minimumReleaseAgeExcludePrune: true
 
 catalog:
-  "@r_masseater/agent-effect-plugins": 0.11.0
+  "@r_masseater/agent-effect-plugins": 0.16.0
   "@r_masseater/msch": 0.187.1
-  "@r_masseater/node-repo": 0.8.0
+  "@r_masseater/node-repo": 0.15.0
   "@types/node": 26.6.11
   mdast-util-from-markdown: 2.1.0
   vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
   oxlint-tsgolint: 7.0.2009
 catalogs:
   stack:
-    "@effect/platform-node": 4.2.1
     "@effect/tsgo": 0.78.0
     effect: 4.2.1
     fallow: 3.52.0

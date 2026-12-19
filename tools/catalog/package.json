@@ -8,7 +8,6 @@
     "#/*": "./src/*"
   },
   "devDependencies": {
-    "@effect/platform-node": "catalog:stack",
     "@r_masseater/node-repo": "catalog:",
     "@types/node": "catalog:",
     "effect": "catalog:stack",
