@@ -15,7 +15,6 @@ jobs:
   refresh:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 360
     concurrency:
       group: refresh
     permissions:
@@ -25,20 +24,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/credentials@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@d005770b7c0c9250b8d371199c322134b41f8d04
         with:
           only: shared,github
       - id: setup
-        uses: masseater/ecosystems/.github/shared-actions/setup@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+        uses: masseater/ecosystems/.github/shared-actions/setup@d005770b7c0c9250b8d371199c322134b41f8d04
         with:
           cache: "true"
-          save: "false"
-          session-path: "true"
-          native: "false"
-          tools: "true"
-          rust-cache: "false"
-          sccache: "false"
-          telemetry: "false"
+          toolchain: "tools"
       - id: claude
         timeout-minutes: 300
         uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
@@ -68,7 +61,7 @@ jobs:
           EXECUTION_FILE: ${{ steps.claude.outputs.execution_file }}
         run: vp run catalog#report
       - if: always() && steps.claude.outcome != 'skipped'
-        uses: masseater/ecosystems/.github/shared-actions/credentials@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+        uses: masseater/ecosystems/.github/shared-actions/credentials@d005770b7c0c9250b8d371199c322134b41f8d04
         with:
           only: github
       - if: always() && steps.claude.outcome != 'skipped'
