@@ -130,7 +130,7 @@ const tagsFor = (
   );
 
 /** @stability unstable */
-export const writeTags = Effect.fn("writeTags")(function* writing(
+export const writeTags = Effect.fn(function* writing(
   entries: readonly Entry[],
   published: Published,
   effectVersions: readonly string[],
@@ -140,7 +140,7 @@ export const writeTags = Effect.fn("writeTags")(function* writing(
 });
 
 /** @stability unstable */
-export const readTags = Effect.fn("readTags")(function* reading() {
+export const readTags = Effect.fn(function* reading() {
   const fs = yield* FileSystem.FileSystem;
   const text = yield* fs.readFileString(TAGS_FILE);
   return yield* Schema.decodeEffect(TagsJson)(text);

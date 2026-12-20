@@ -131,7 +131,7 @@ const pointsTo = (guess: Guess, latest: Latest): boolean =>
       }),
   });
 
-const resolveGuess = Effect.fn("resolveGuess")(function* resolving(guess: Guess) {
+const resolveGuess = Effect.fn(function* resolving(guess: Guess) {
   const tried = yield* Effect.forEach(
     guess.names,
     (name) =>
@@ -161,7 +161,7 @@ const belongs =
 export type ListPackages = Readonly<{ links: number; packages: readonly string[] }>;
 
 /** @stability unstable */
-export const listPackages = Effect.fn("listPackages")(function* listing(
+export const listPackages = Effect.fn(function* listing(
   list: AwesomeList,
   supportsEffect4: (range: string) => boolean,
   concurrency: number,

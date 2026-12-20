@@ -95,7 +95,7 @@ const publishedOf = (packument: typeof Packument.Type): PublishedPackage => {
   };
 };
 
-const fetchPackage = Effect.fn("fetchPackage")(function* fetching(name: string) {
+const fetchPackage = Effect.fn(function* fetching(name: string) {
   const response = yield* fetchResponse(`${REGISTRY}${pipe(name, Str.replace("/", "%2f"))}`);
   if (response.status === NOT_FOUND) {
     return Option.none<PublishedPackage>();
@@ -122,7 +122,7 @@ export const dependenciesIn =
     });
 
 /** @stability unstable */
-export const fetchPackages = Effect.fn("fetchPackages")(function* fetching(
+export const fetchPackages = Effect.fn(function* fetching(
   names: readonly string[],
   concurrency: number,
 ) {

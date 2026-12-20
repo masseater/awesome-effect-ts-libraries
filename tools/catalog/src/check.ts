@@ -80,10 +80,7 @@ const findingsOfReplaced = (
   replaced: readonly string[],
 ): readonly Finding[] => pipe(replaced, Arr.flatMap(replacedFindings(published)));
 
-const moduleFindings = Effect.fn("moduleFindings")(function* checking(
-  path: string,
-  modules: readonly string[],
-) {
+const moduleFindings = Effect.fn(function* checking(path: string, modules: readonly string[]) {
   const fs = yield* FileSystem.FileSystem;
   const missing = yield* Effect.filter(
     modules,
@@ -128,7 +125,7 @@ const entryFindings =
       }),
     );
 
-const report = Effect.fn("report")(function* reporting(
+const report = Effect.fn(function* reporting(
   count: number,
   findings: readonly Finding[],
   candidates: readonly string[],

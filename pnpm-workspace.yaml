@@ -9,13 +9,12 @@ fetchRetryMintimeout: 10000
 fetchRetryMaxtimeout: 120000
 
 catalogMode: prefer
-catalogPrune: true
 minimumReleaseAgeExcludePrune: true
 
 catalog:
-  "@r_masseater/agent-effect-plugins": 0.16.0
-  "@r_masseater/msch": 0.187.1
-  "@r_masseater/node-repo": 0.15.0
+  "@r_masseater/agent-effect-plugins": 0.18.1
+  "@r_masseater/msch": 0.191.4
+  "@r_masseater/node-repo": 0.17.0
   "@types/node": 26.6.11
   mdast-util-from-markdown: 2.1.0
   vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
@@ -41,9 +40,6 @@ permissions:
     skills: true
   fallow:
     skills: true
-peerDependencyRules:
-  allowAny:
-    - vite
 allowBuilds:
   "@r_masseater/vite-plus-adopt": true
 audit:

@@ -61,9 +61,7 @@ const reportOf = (results: readonly ResultMessageType[]): string =>
     Arr.join("\n"),
   );
 
-const denialLines = Effect.fn("denialLines")(function* listing(
-  results: readonly ResultMessageType[],
-) {
+const denialLines = Effect.fn(function* listing(results: readonly ResultMessageType[]) {
   const denials = pipe(
     results,
     Arr.flatMap((message) => message.permission_denials ?? []),
@@ -106,7 +104,7 @@ export const readRunReport = readResults.pipe(Effect.map(reportOf));
  * @hime5 catalog.run-report.append-summary
  * @stability unstable
  */
-export const appendSummary = Effect.fn("appendSummary")(function* appending(text: string) {
+export const appendSummary = Effect.fn(function* appending(text: string) {
   const fs = yield* FileSystem.FileSystem;
   const summaryFile = yield* Config.String("GITHUB_STEP_SUMMARY");
   yield* Console.log(text);
