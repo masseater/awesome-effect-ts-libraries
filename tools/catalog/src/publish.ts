@@ -45,7 +45,7 @@ const exitedWell = (code: number): Effect.Effect<void, CatalogFailed> => {
   return Effect.fail(CatalogFailed.make({ message: `git push exited with ${code}` }));
 };
 
-const gitText = Effect.fn("gitText")(function* running(args: readonly string[]) {
+const gitText = Effect.fn(function* running(args: readonly string[]) {
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const text = yield* spawner.string(ChildProcess.make("git", args));
   return Str.trim(text);
@@ -54,7 +54,7 @@ const gitText = Effect.fn("gitText")(function* running(args: readonly string[]) 
 const authHeader = (token: Redacted.Redacted): string =>
   `AUTHORIZATION: basic ${Base64.encode(`x-access-token:${Redacted.value(token)}`)}`;
 
-const push = Effect.fn("push")(function* pushing(target: Target, token: Redacted.Redacted) {
+const push = Effect.fn(function* pushing(target: Target, token: Redacted.Redacted) {
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const code = yield* spawner.exitCode(
     ChildProcess.make(
@@ -72,7 +72,7 @@ const push = Effect.fn("push")(function* pushing(target: Target, token: Redacted
   return yield* exitedWell(code);
 });
 
-const openPull = Effect.fn("openPull")(function* opening(
+const openPull = Effect.fn(function* opening(
   target: Target,
   token: Redacted.Redacted,
   title: string,

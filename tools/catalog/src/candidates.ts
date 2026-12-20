@@ -86,7 +86,7 @@ const hitFindings =
       ),
     );
 
-const weeklyOf = Effect.fn("weeklyOf")(function* weighing(catalog: Catalog) {
+const weeklyOf = Effect.fn(function* weighing(catalog: Catalog) {
   const pairs = yield* fetchWeekly(replacedLibraries(catalog));
   const weekly = Record.fromEntries(pairs);
   return (name: string): number =>
@@ -96,7 +96,7 @@ const weeklyOf = Effect.fn("weeklyOf")(function* weighing(catalog: Catalog) {
     );
 });
 
-const searchReport = Effect.fn("searchReport")(function* reporting(catalog: Catalog) {
+const searchReport = Effect.fn(function* reporting(catalog: Catalog) {
   const weekly = yield* weeklyOf(catalog);
   const searched = yield* Effect.forEach(
     catalog.replacements,
@@ -116,10 +116,7 @@ const searchReport = Effect.fn("searchReport")(function* reporting(catalog: Cata
   } satisfies CandidateReport;
 });
 
-const listReport = Effect.fn("listReport")(function* reporting(
-  context: ListContext,
-  list: AwesomeList,
-) {
+const listReport = Effect.fn(function* reporting(context: ListContext, list: AwesomeList) {
   const listed = yield* listPackages(list, context.supportsEffect4, context.concurrency);
   const known = knownNames(context.catalog);
   const findings = pipe(
@@ -153,9 +150,7 @@ const merged = (findings: readonly Finding[]): readonly Finding[] =>
   );
 
 /** @stability unstable */
-export const candidateReport = Effect.fn("candidateReport")(function* reporting(
-  context: ListContext,
-) {
+export const candidateReport = Effect.fn(function* reporting(context: ListContext) {
   const searched = yield* searchReport(context.catalog);
   const listed = yield* Effect.forEach(AWESOME_LISTS, (list) => listReport(context, list), {
     concurrency: 1,

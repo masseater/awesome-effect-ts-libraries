@@ -106,7 +106,7 @@ const latestOf = (manifest: typeof LatestManifest.Type): Latest => ({
   ),
 });
 
-const getJson = Effect.fn("getJson")(function* getting(url: string) {
+const getJson = Effect.fn(function* getting(url: string) {
   const response = yield* fetchResponse(url);
   if (response.status === NOT_FOUND) {
     return Option.none<unknown>();
@@ -116,13 +116,13 @@ const getJson = Effect.fn("getJson")(function* getting(url: string) {
 });
 
 /** @stability unstable */
-export const fetchLatest = Effect.fn("fetchLatest")(function* fetching(name: string) {
+export const fetchLatest = Effect.fn(function* fetching(name: string) {
   const found = yield* getJson(`${REGISTRY}${name}/latest`);
   const manifest = yield* Effect.transposeOption(pipe(found, Option.map(decodeLatest)));
   return pipe(manifest, Option.map(latestOf));
 });
 
-const fetchOneWeekly = Effect.fn("fetchOneWeekly")(function* fetching(name: string) {
+const fetchOneWeekly = Effect.fn(function* fetching(name: string) {
   const found = yield* getJson(`${DOWNLOADS}${name}`);
   const weekly = yield* Effect.transposeOption(pipe(found, Option.map(decodeWeekly)));
   return Option.match(weekly, {
@@ -134,7 +134,7 @@ const fetchOneWeekly = Effect.fn("fetchOneWeekly")(function* fetching(name: stri
 /** @hime5 catalog.npm-search.weekly-pair */
 export type WeeklyPair = readonly [string, number];
 
-const fetchBulkWeekly = Effect.fn("fetchBulkWeekly")(function* fetching(names: readonly string[]) {
+const fetchBulkWeekly = Effect.fn(function* fetching(names: readonly string[]) {
   const joined = pipe(names, Arr.join(","));
   const found = yield* getJson(`${DOWNLOADS}${joined}`);
   const bulk = yield* Effect.transposeOption(pipe(found, Option.map(decodeBulk)));
@@ -155,7 +155,7 @@ const fetchBulkWeekly = Effect.fn("fetchBulkWeekly")(function* fetching(names: r
  * @hime5 catalog.npm-search.fetch-weekly
  * @stability unstable
  */
-export const fetchWeekly = Effect.fn("fetchWeekly")(function* fetching(names: readonly string[]) {
+export const fetchWeekly = Effect.fn(function* fetching(names: readonly string[]) {
   const isScoped = Str.startsWith(SCOPE_PREFIX);
   const scoped = pipe(names, Arr.filter(isScoped));
   const unscoped = pipe(
@@ -182,7 +182,7 @@ const hitOf = (found: typeof SearchObject.Type): SearchHit => ({
 });
 
 /** @stability unstable */
-export const searchNpm = Effect.fn("searchNpm")(function* searching(text: string) {
+export const searchNpm = Effect.fn(function* searching(text: string) {
   const query = new URLSearchParams({ text, size: String(SEARCH_SIZE) });
   const found = yield* getJson(`${REGISTRY}-/v1/search?${query.toString()}`);
   const result = yield* Effect.transposeOption(pipe(found, Option.map(decodeSearch)));
@@ -193,7 +193,7 @@ export const searchNpm = Effect.fn("searchNpm")(function* searching(text: string
 });
 
 /** @stability unstable */
-export const fetchText = Effect.fn("fetchText")(function* fetching(url: string) {
+export const fetchText = Effect.fn(function* fetching(url: string) {
   const response = yield* fetchResponse(url);
   return yield* response.text;
 });

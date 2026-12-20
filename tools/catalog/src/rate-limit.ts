@@ -50,7 +50,7 @@ const settled = (
  * @hime5 catalog.rate-limit.fetch-response
  * @stability unstable
  */
-export const fetchResponse = Effect.fn("fetchResponse")(function* fetching(url: string) {
+export const fetchResponse = Effect.fn(function* fetching(url: string) {
   const client = yield* HttpClient.HttpClient;
   return yield* client
     .get(url)

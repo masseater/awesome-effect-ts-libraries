@@ -61,7 +61,7 @@ const outputsOf = (catalog: Catalog, tags: Tags): readonly Output[] => [
   ),
 ];
 
-const staleIn = Effect.fn("staleIn")(function* listing(dir: string, outputs: readonly Output[]) {
+const staleIn = Effect.fn(function* listing(dir: string, outputs: readonly Output[]) {
   const fs = yield* FileSystem.FileSystem;
   const names = yield* Effect.orElseSucceed(fs.readDirectory(dir), (): readonly string[] => []);
   return pipe(
@@ -77,7 +77,7 @@ const staleIn = Effect.fn("staleIn")(function* listing(dir: string, outputs: rea
   );
 });
 
-const writeRendered = Effect.fn("writeRendered")(function* writing(
+const writeRendered = Effect.fn(function* writing(
   outputs: readonly Output[],
   stale: readonly string[],
 ) {
@@ -97,7 +97,7 @@ const writeRendered = Effect.fn("writeRendered")(function* writing(
   });
 });
 
-const checkRendered = Effect.fn("checkRendered")(function* checking(
+const checkRendered = Effect.fn(function* checking(
   outputs: readonly Output[],
   stale: readonly string[],
 ) {
@@ -125,9 +125,7 @@ const checkRendered = Effect.fn("checkRendered")(function* checking(
   });
 });
 
-const renderCatalog = Effect.fn("renderCatalog")(function* rendering({
-  check,
-}: Readonly<{ check: boolean }>) {
+const renderCatalog = Effect.fn(function* rendering({ check }: Readonly<{ check: boolean }>) {
   const catalog = yield* readCatalog;
   const tags = yield* readTags();
   const outputs = outputsOf(catalog, tags);
