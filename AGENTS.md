@@ -1,10 +1,10 @@
 # awesome-effect-ts-libraries
 
-Follow `mstyle`, a skill in the `mstyle` plugin of [masseater/skills](github:masseater/skills) that says which skills to load in each situation. The project settings of Claude Code enable that plugin and `mstyle-principles`, and `vp install` puts the other skills in `.agents/skills/`.
+Follow `mstyle`, a skill in the `mstyle` plugin of [masseater/agent-plugins](github:masseater/agent-plugins) that says which skills to load in each situation. The project settings of Claude Code enable that plugin and `mstyle-principles`, and `vp install` puts the other skills in `.agents/skills/`.
 
 Each workspace has its own AGENTS.md describing it and the rules that apply only there. Read it before changing that workspace.
 
-This repository holds masseater's list of Effect 4 modules and packages by use case. `libraries.json` is the list. Every page in `README.md`, `docs/` and the Claude Code plugin of this repository's marketplace is written from it, so change the list there and never edit those pages by hand. The owner chose to keep the plugin here, next to its list, rather than in masseater/skills.
+This repository holds masseater's list of Effect 4 modules and packages by use case. `libraries.json` is the list. Every page in `README.md`, `docs/` and the Claude Code plugin of this repository's marketplace is written from it, so change the list there and never edit those pages by hand. The owner chose to keep the plugin here, next to its list, rather than in masseater/agent-plugins.
 
 ## Tech stack
 
