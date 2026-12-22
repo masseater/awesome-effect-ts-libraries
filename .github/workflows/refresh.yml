@@ -2,7 +2,7 @@ name: refresh
 
 on:
   schedule:
-    - cron: "23 21 * * 0"
+    - cron: "23 7 * * 1"
   workflow_dispatch:
 
 permissions: {}
@@ -53,7 +53,8 @@ jobs:
             5. Read the modules of the installed effect and the official @effect packages, and add to `capabilities` what they make possible that no library in `replacements` gives on its own. Search GitHub and the web for sites, apps and library families written with Effect 4, and add to `showcase` each one whose dependencies include an Effect 4 release.
             6. Run `vp run catalog#catalog`, `vp run catalog#render` and `vp run verify`, and fix what fails until all three pass.
             7. Commit on a branch named `refresh/${{ github.run_id }}` at the end of each step above that changed something, and in step 2 after every round of agents, so that the work already done survives if the run stops. Never push and never open a pull request: the job pushes the branch and opens the pull request after you finish, with the subject of your last commit as its title and your report as its body. Write every commit message as a Conventional Commit whose subject is in Japanese, such as `feat(catalog): Bunny.net の公式クライアントを加える`, because the squashed commit takes the title and the commit message check rejects a subject without Japanese, and make the subject of the last commit sum up the whole run. Run `vp exec msch --message "<subject> (#1)"` and fix the subject until it passes before each commit.
-            8. End with this report, in this order and with these headings, whether or not anything changed, naming the source you checked for each addition and removal: `## Commits` with the subject of each commit, or why nothing changed; `## Check of the list` with the summary lines of the last `vp run catalog#catalog` and what you fixed; `## Candidates` with every library and package of step 2 and what you decided for it; `## Effect ecosystem` with each source of step 3, what it had since the last commit and what you added; `## State of JS` with the edition you read and each library you added or found already decided; `## Capabilities` and `## Showcase` with what you searched, what you added and what you passed over and why.
+            8. If you made any commit, take in what reached main during the run, because the check before the push rejects a branch that conflicts with main and the work of the whole run is lost with it. Run `git fetch origin main`, then `git merge FETCH_HEAD -m "<subject>"` with the subject of your last commit. When both sides changed libraries.json, keep the entries of both. Then repeat step 6, and commit what it changed.
+            9. End with this report, in this order and with these headings, whether or not anything changed, naming the source you checked for each addition and removal: `## Commits` with the subject of each commit, or why nothing changed; `## Check of the list` with the summary lines of the last `vp run catalog#catalog` and what you fixed; `## Candidates` with every library and package of step 2 and what you decided for it; `## Effect ecosystem` with each source of step 3, what it had since the last commit and what you added; `## State of JS` with the edition you read and each library you added or found already decided; `## Capabilities` and `## Showcase` with what you searched, what you added and what you passed over and why.
         env:
           GH_TOKEN: ${{ env.GITHUB_APP_TOKEN }}
       - if: always() && steps.claude.outputs.execution_file != ''
