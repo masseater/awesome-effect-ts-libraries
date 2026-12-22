@@ -31,7 +31,6 @@
         "allowedDuplicatedPackages": ["@r_masseater/node-repo"],
         "allowedExperimentalApis": ["@r_masseater/agent-effect-plugins"],
         "allowedUnstableApis": [
-          "@effect/platform-node",
           "catalog",
           "effect/Crypto",
           "effect/FileSystem",
