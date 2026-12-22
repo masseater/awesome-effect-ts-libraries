@@ -3,5 +3,6 @@
   "extends": [
     "github>masseater/msch//libs/msch/renovate",
     "github>masseater/ecosystems//libs/vite-plus-adopt/renovate"
-  ]
+  ],
+  "mode": "full"
 }
