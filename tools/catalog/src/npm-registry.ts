@@ -1,4 +1,3 @@
-import { DEPENDENCY_SECTION } from "@r_masseater/node-repo/kestrion";
 import {
   Array as Arr,
   DateTime,
@@ -57,11 +56,11 @@ const publishedOf = (packument: typeof Packument.Type): PublishedPackage => {
   const { latest } = packument["dist-tags"];
   const manifest = Record.get(packument.versions, latest);
   const rangeIn = (
-    field: typeof DEPENDENCY_SECTION.dependencies | typeof DEPENDENCY_SECTION.peerDependencies,
+    section: (found: typeof Manifest.Type) => typeof Dependencies.Type,
   ): Option.Option<string> =>
     pipe(
       manifest,
-      Option.flatMap((found) => Option.fromUndefinedOr(found[field])),
+      Option.flatMap((found) => Option.fromUndefinedOr(section(found))),
       Option.flatMap((dependencies) => Record.get(dependencies, "effect")),
     );
   return {
@@ -73,8 +72,8 @@ const publishedOf = (packument: typeof Packument.Type): PublishedPackage => {
       Option.filter(Predicate.isString),
     ),
     effectRange: pipe(
-      rangeIn(DEPENDENCY_SECTION.peerDependencies),
-      Option.orElse(() => rangeIn(DEPENDENCY_SECTION.dependencies)),
+      rangeIn((found) => found.peerDependencies),
+      Option.orElse(() => rangeIn((found) => found.dependencies)),
     ),
     publishedAt: pipe(
       Record.get(packument.time, latest),
