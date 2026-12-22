@@ -29,7 +29,7 @@
         "name": "@effect/language-service",
         "diagnostics": false,
         "allowedDuplicatedPackages": ["@r_masseater/node-repo"],
-        "allowedExperimentalApis": [],
+        "allowedExperimentalApis": ["@r_masseater/agent-effect-plugins"],
         "allowedUnstableApis": [
           "@effect/platform-node",
           "catalog",

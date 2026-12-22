@@ -1,4 +1,6 @@
 #!/usr/bin/env node
-import { runCli } from "#/cli.ts";
+import { start } from "@r_masseater/node-repo/command";
 
-runCli();
+import manifest from "#package.json" with { type: "json" };
+
+start(manifest, import("#/cli.ts"));

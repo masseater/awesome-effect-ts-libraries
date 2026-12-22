@@ -1,4 +1,3 @@
-import { runMain } from "@r_masseater/node-repo/node-main";
 import { Array as Arr, Effect, FileSystem, Match, pipe } from "effect";
 import { Command, Flag } from "effect/cli";
 
@@ -24,9 +23,6 @@ import {
 import { writeRunReport } from "./run-report.ts";
 import type { Tags } from "./tags.ts";
 import { readTags } from "./tags.ts";
-
-/** @hime5 catalog.cli.version */
-const VERSION = "0.0.1";
 
 /** @hime5 catalog.cli.output */
 type Output = Readonly<{ file: string; text: string }>;
@@ -144,8 +140,11 @@ const checkFlag = Flag.Boolean("check").pipe(
   Flag.withDefault(false),
 );
 
-/** @hime5 catalog.cli.command */
-const command = Command.make("catalog").pipe(
+/**
+ * @hime5 catalog.cli.command
+ * @internal
+ */
+export const command = Command.make("catalog").pipe(
   Command.withSubcommands([
     Command.make("check", {}, () => checkCatalog),
     Command.make("report", {}, () => writeRunReport),
@@ -159,7 +158,3 @@ const command = Command.make("catalog").pipe(
     ),
   ]),
 );
-
-export const runCli = (): void => {
-  command.pipe(Command.run({ version: VERSION }), runMain("catalog"));
-};
