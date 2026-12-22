@@ -5,6 +5,7 @@
   "description": "Checks libraries.json against npm and the installed effect, and writes the README, docs/ and the pick-effect-library skill from it.",
   "type": "module",
   "imports": {
+    "#package.json": "./package.json",
     "#/*": "./src/*"
   },
   "devDependencies": {
