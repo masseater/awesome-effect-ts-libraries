@@ -1,12 +1,6 @@
-import { repositoryConfig } from "@r_masseater/msch/config";
-import { defineConfig } from "vite-plus";
+import { defineConfig } from "@r_masseater/msch";
 
 export default defineConfig({
-  ...(await repositoryConfig({
-    root: import.meta.dirname,
-    usage: { endpoint: "https://telemetry.masseater.dev" },
-    fallow: { typeAware: { apiEntryPoints: ["vite.config.ts"] } },
-    run: { remoteCache: "https://task-cache.masseater.dev/projects" },
-  })),
-  msch: {},
+  msch: { usage: { endpoint: "https://telemetry.masseater.dev" } },
+  run: { cache: { remote: { url: "https://task-cache.masseater.dev/projects" } } },
 });
