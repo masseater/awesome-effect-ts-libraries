@@ -12,8 +12,8 @@ catalogMode: prefer
 minimumReleaseAgeExcludePrune: true
 
 catalog:
-  "@r_masseater/agent-effect-plugins": 0.22.0
-  "@r_masseater/msch": 0.199.1
+  "@r_masseater/agent-effect-plugins": 0.22.1
+  "@r_masseater/msch": 0.201.1
   "@r_masseater/node-repo": 0.20.0
   "@types/node": 26.6.12
   mdast-util-from-markdown: 2.1.0
@@ -22,7 +22,7 @@ catalog:
 catalogs:
   stack:
     "@effect/tsgo": 0.79.0
-    effect: 4.2.1
+    effect: 4.2.2
     fallow: 3.59.1
     fallow-type-aware: 3.59.1
     tsrs: 7.1.0
