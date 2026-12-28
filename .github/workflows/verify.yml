@@ -15,13 +15,14 @@ env:
 
 jobs:
   verify:
+    name: verify
     runs-on: ubuntu-latest
     permissions:
       actions: read
       contents: read
       id-token: write
     concurrency:
-      group: verify-${{ github.ref }}
+      group: verify-${{ github.ref }}-${{ github.event_name }}
     env:
       OTEL_TRACES_EXPORTER: otlp
       OTEL_EXPORTER_OTLP_ENDPOINT: http://127.0.0.1:4318
@@ -29,20 +30,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@a1a9677f7132facc3bc114e912a56d88347cb345
+      - uses: masseater/ecosystems/.github/shared-actions/setup@cb47386f3370dda3ea8508e2f928b9784768c0a3
         with:
           cache: "true"
           toolchain: "tools"
-      - uses: masseater/ecosystems/.github/shared-actions/verify@a1a9677f7132facc3bc114e912a56d88347cb345
+      - uses: masseater/ecosystems/.github/shared-actions/verify@cb47386f3370dda3ea8508e2f928b9784768c0a3
         timeout-minutes: 30
         with:
           full-history: "true"
           save-caches: "false"
           shard: "0"
           shards: "1"
-          task: ci
       - if: always()
-        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@a1a9677f7132facc3bc114e912a56d88347cb345
+        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@cb47386f3370dda3ea8508e2f928b9784768c0a3
         with:
           suffix: ""
 
@@ -52,4 +52,4 @@ jobs:
     permissions:
       actions: read
       contents: read
-    uses: masseater/ecosystems/.github/workflows/finished.yml@a1a9677f7132facc3bc114e912a56d88347cb345
+    uses: masseater/ecosystems/.github/workflows/finished.yml@cb47386f3370dda3ea8508e2f928b9784768c0a3
