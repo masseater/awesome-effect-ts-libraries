@@ -2,7 +2,7 @@
 
 Modules of [Effect](https://effect.website) 4 and the packages that work with it, sorted by what you want to do. Each page lists the core module first, then the official `@effect/*` packages, then community packages.
 
-Only Effect 4 is listed. Every package here depends on an `effect` range that includes a stable Effect 4 release, and every module exists in the current `effect` release. The [refresh workflow](https://github.com/masseater/awesome-effect-ts-libraries/actions/workflows/refresh.yml) checks this against npm every week and lets Claude fix, add and remove entries.
+Only Effect 4 is listed. Every package here depends on an `effect` range that includes a stable Effect 4 release, and every module exists in the current `effect` release. Claude checks this against npm every week and fixes, adds and removes entries.
 
 ## Use cases
 

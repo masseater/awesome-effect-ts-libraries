@@ -4,7 +4,6 @@ import { Command, Flag } from "effect/cli";
 import type { Catalog } from "./catalog.ts";
 import { CONCURRENCY, CatalogFailed, checkCatalog, readCatalog } from "./check.ts";
 import { DOCS_DIR, README_FILE, REFERENCES_DIR, SKILL_FILE } from "./paths.ts";
-import { publishRun } from "./publish.ts";
 import {
   CAPABILITIES_PAGE,
   REPLACEMENTS_PAGE,
@@ -20,7 +19,6 @@ import {
   renderShowcaseDoc,
   renderSkill,
 } from "./render.ts";
-import { writeRunReport } from "./run-report.ts";
 import type { Tags } from "./tags.ts";
 import { readTags } from "./tags.ts";
 
@@ -147,8 +145,6 @@ const checkFlag = Flag.Boolean("check").pipe(
 export const command = Command.make("catalog").pipe(
   Command.withSubcommands([
     Command.make("check", {}, () => checkCatalog),
-    Command.make("report", {}, () => writeRunReport),
-    Command.make("publish", {}, () => publishRun),
     Command.make(
       "render",
       {
