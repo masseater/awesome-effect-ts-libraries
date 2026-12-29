@@ -4,7 +4,7 @@ A refresh brings `libraries.json` up to date with npm and the Effect ecosystem a
 
 ## Steps
 
-1. Run `vp run catalog#catalog` and keep its output. npm answers most requests with 429, so the check takes from 15 minutes to an hour. Run it in the background and do steps 3 to 5 meanwhile.
+1. Run `vp run catalog#catalog` and keep its output. It takes about 20 minutes, because npm limits how often it answers searches and download counts. Run it in the background and do steps 3 to 5 meanwhile.
 2. Fix every error it prints.
    - Remove a package that is not on npm, is deprecated or matches no stable Effect 4 release. Correct or remove a module that the installed `effect` no longer has. Remove from `replacements` a library that is not on npm.
    - Decide each undecided candidate from its README or source. Add it to the `instead` of the row that does the same job, add a row with its own `search` for a need the table lacks, add an Effect 4 package to its category, put it in the row's `unrelated`, or put it in `declined` with a reason that holds for every need, such as a dependency that programs never call themselves, a platform binary or an application.
