@@ -16,9 +16,6 @@ import {
 import type { Tags } from "./tags.ts";
 import { tagSuffix } from "./tags.ts";
 
-/** @hime5 catalog.render.repository */
-const REPOSITORY = "https://github.com/masseater/awesome-effect-ts-libraries";
-
 /** @hime5 catalog.render.not-in-anchor */
 const NOT_IN_ANCHOR = /[^a-z0-9 -]/gu;
 
@@ -128,7 +125,7 @@ export const renderReadme = (catalog: Catalog): string =>
     "",
     "Modules of [Effect](https://effect.website) 4 and the packages that work with it, sorted by what you want to do. Each page lists the core module first, then the official `@effect/*` packages, then community packages.",
     "",
-    `Only Effect 4 is listed. Every package here depends on an \`effect\` range that includes a stable Effect 4 release, and every module exists in the current \`effect\` release. The [refresh workflow](${REPOSITORY}/actions/workflows/refresh.yml) checks this against npm every week and lets Claude fix, add and remove entries.`,
+    `Only Effect 4 is listed. Every package here depends on an \`effect\` range that includes a stable Effect 4 release, and every module exists in the current \`effect\` release. Claude checks this against npm every week and fixes, adds and removes entries.`,
     "",
     "## Use cases",
     "",
