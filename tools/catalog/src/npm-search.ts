@@ -49,6 +49,18 @@ const LatestManifest = Schema.Struct({
   peerDependencies: Dependencies,
 });
 
+/** @hime5 catalog.npm-search.dist-tags */
+const DistTags = Schema.Struct({ latest: Schema.OptionFromOptional(Schema.String) });
+
+/** @hime5 catalog.npm-search.versions */
+const Versions = Schema.Record(Schema.String, Schema.Unknown);
+
+/** @hime5 catalog.npm-search.packument */
+const Packument = Schema.Struct({
+  "dist-tags": Schema.OptionFromOptional(DistTags),
+  versions: Schema.OptionFromOptional(Versions),
+});
+
 /** @hime5 catalog.npm-search.search-object */
 const SearchObject = Schema.Struct({
   package: Schema.Struct({ name: Schema.String }),
@@ -63,6 +75,9 @@ const WeeklyDownloads = Schema.Struct({ downloads: Schema.Finite });
 
 /** @hime5 catalog.npm-search.decode-latest */
 const decodeLatest = Schema.decodeUnknownEffect(LatestManifest);
+
+/** @hime5 catalog.npm-search.decode-packument */
+const decodePackument = Schema.decodeUnknownEffect(Packument);
 
 /** @hime5 catalog.npm-search.decode-weekly */
 const decodeWeekly = Schema.decodeUnknownEffect(WeeklyDownloads);
@@ -117,8 +132,14 @@ const getJson = Effect.fn(function* getting(url: string) {
 
 /** @stability unstable */
 export const fetchLatest = Effect.fn(function* fetching(name: string) {
-  const found = yield* getJson(`${REGISTRY}${name}/latest`);
-  const manifest = yield* Effect.transposeOption(pipe(found, Option.map(decodeLatest)));
+  const found = yield* getJson(`${REGISTRY}${pipe(name, Str.replace("/", "%2f"))}`);
+  const packument = yield* Effect.transposeOption(pipe(found, Option.map(decodePackument)));
+  const latest = Option.gen(function* reading() {
+    const { "dist-tags": tags, versions } = yield* packument;
+    const { latest: version } = yield* tags;
+    return yield* Record.get(yield* versions, yield* version);
+  });
+  const manifest = yield* Effect.transposeOption(pipe(latest, Option.map(decodeLatest)));
   return pipe(manifest, Option.map(latestOf));
 });
 
