@@ -73,19 +73,15 @@ const SearchResult = Schema.Struct({ objects: Schema.Array(SearchObject) });
 /** @hime5 catalog.npm-search.weekly-downloads */
 const WeeklyDownloads = Schema.Struct({ downloads: Schema.Finite });
 
-/** @hime5 catalog.npm-search.decode-latest */
 const decodeLatest = Schema.decodeUnknownEffect(LatestManifest);
 
-/** @hime5 catalog.npm-search.decode-packument */
 const decodePackument = Schema.decodeUnknownEffect(Packument);
 
-/** @hime5 catalog.npm-search.decode-weekly */
 const decodeWeekly = Schema.decodeUnknownEffect(WeeklyDownloads);
 
 /** @hime5 catalog.npm-search.bulk-weekly */
 const BulkWeekly = Schema.Record(Schema.String, Schema.NullOr(WeeklyDownloads));
 
-/** @hime5 catalog.npm-search.decode-bulk */
 const decodeBulk = Schema.decodeUnknownEffect(BulkWeekly);
 
 /** @hime5 catalog.npm-search.bulk-size */
@@ -94,7 +90,6 @@ const BULK_SIZE = 128;
 /** @hime5 catalog.npm-search.scope-prefix */
 const SCOPE_PREFIX = "@";
 
-/** @hime5 catalog.npm-search.decode-search */
 const decodeSearch = Schema.decodeUnknownEffect(SearchResult);
 
 const repositoryOf = (repository: typeof Repository.Type | undefined): Option.Option<string> =>
@@ -173,7 +168,6 @@ const fetchBulkWeekly = Effect.fn(function* fetching(names: readonly string[]) {
 });
 
 /**
- * @hime5 catalog.npm-search.fetch-weekly
  * @stability unstable
  */
 export const fetchWeekly = Effect.fn(function* fetching(names: readonly string[]) {

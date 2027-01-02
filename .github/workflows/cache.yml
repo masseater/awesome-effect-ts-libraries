@@ -7,58 +7,20 @@ on:
 
 permissions: {}
 
-env:
-  TAKUMI_GUARD_TOKEN: ${{ secrets.TAKUMI_GUARD_TOKEN }}
-  VP_REMOTE_CACHE: read-write
-
 jobs:
-  cache:
-    name: cache
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    permissions:
-      actions: read
-      contents: read
-      id-token: write
-    concurrency:
-      group: cache-${{ github.ref }}
-    env:
-      OTEL_TRACES_EXPORTER: otlp
-      OTEL_EXPORTER_OTLP_ENDPOINT: http://127.0.0.1:4318
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@cb47386f3370dda3ea8508e2f928b9784768c0a3
-        with:
-          cache: "true"
-          toolchain: "tools"
-      - uses: masseater/ecosystems/.github/shared-actions/verify@cb47386f3370dda3ea8508e2f928b9784768c0a3
-        timeout-minutes: 30
-        with:
-          full-history: "true"
-          save-caches: "true"
-          shard: "0"
-          shards: "1"
-      - if: always()
-        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@cb47386f3370dda3ea8508e2f928b9784768c0a3
-        with:
-          suffix: ""
-
   caches:
-    needs: [cache]
-    if: always() && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     permissions:
       actions: write
       contents: read
-    uses: masseater/ecosystems/.github/workflows/maintain-caches.yml@cb47386f3370dda3ea8508e2f928b9784768c0a3
+    uses: masseater/ecosystems/.github/workflows/maintain-caches.yml@f2dcf8d0344efd4466d65f8ef85bec57c3a5f97c
     secrets:
       TAKUMI_GUARD_TOKEN: ${{ secrets.TAKUMI_GUARD_TOKEN }}
 
   finished:
-    needs: [cache, caches]
+    needs: [caches]
     if: always()
     permissions:
       actions: read
       contents: read
-    uses: masseater/ecosystems/.github/workflows/finished.yml@cb47386f3370dda3ea8508e2f928b9784768c0a3
+    uses: masseater/ecosystems/.github/workflows/finished.yml@f2dcf8d0344efd4466d65f8ef85bec57c3a5f97c

@@ -107,7 +107,6 @@ const OFFICIAL_PREFIX = "@effect/";
 /** @hime5 catalog.catalog.rank */
 const RANK = { module: 0, official: 1, community: 2 } as const;
 
-/** @hime5 catalog.catalog.ranks-equal */
 const ranksEqual = Arr.makeEquivalence(Equivalence.Number);
 
 export const moduleDir = (path: string): string =>

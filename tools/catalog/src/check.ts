@@ -12,6 +12,7 @@ import {
 import type { PlatformError } from "effect";
 
 import { candidateReport } from "./candidates.ts";
+import { CATALOG_FILE } from "./catalog-file.ts";
 import type { Entry } from "./catalog.ts";
 import {
   CatalogJson,
@@ -26,7 +27,6 @@ import { packageFindings, supportsEffect4, toolFindings } from "./findings.ts";
 import { fitFindings } from "./fit.ts";
 import type { Published } from "./npm-registry.ts";
 import { dependenciesIn, fetchPackages, publishedIn } from "./npm-registry.ts";
-import { CATALOG_FILE } from "./paths.ts";
 import { writeTags } from "./tags.ts";
 
 /** @hime5 catalog.check.effect */
