@@ -16,10 +16,13 @@ import { packageNamesOf } from "./catalog.ts";
 import { judge } from "./compatibility.ts";
 import type { Published, PublishedPackage } from "./npm-registry.ts";
 import { publishedIn } from "./npm-registry.ts";
-import { TAGS_FILE } from "./paths.ts";
+import { TAGS_FILE } from "./tags-file.ts";
 
 /** @hime5 catalog.tags.tag */
-export const TagSchema = Schema.Literals(["pre-release", "behind-effect"]);
+export const TagSchema = Schema.Enum({
+  preRelease: "pre-release",
+  behindEffect: "behind-effect",
+});
 
 export type Tag = typeof TagSchema.Type;
 
@@ -47,7 +50,7 @@ const prerelease = (found: PublishedPackage): readonly Tag[] =>
     Option.filter(SemVer.isPrerelease),
     Option.match({
       onNone: (): readonly Tag[] => [],
-      onSome: (): readonly Tag[] => ["pre-release"],
+      onSome: (): readonly Tag[] => [TagSchema.enums.preRelease],
     }),
   );
 
@@ -58,7 +61,7 @@ const behind = (found: PublishedPackage, effectVersions: readonly string[]): rea
     Option.filter((verdict) => verdict.effect4 && !verdict.acceptsLatest),
     Option.match({
       onNone: (): readonly Tag[] => [],
-      onSome: (): readonly Tag[] => ["behind-effect"],
+      onSome: (): readonly Tag[] => [TagSchema.enums.behindEffect],
     }),
   );
 
@@ -92,7 +95,6 @@ export const tagSuffix = (tags: Tags, name: string): string =>
 
 const quoted = (text: string): string => `"${text}"`;
 
-/** @hime5 catalog.tags.by-name */
 const byName = Order.mapInput(Order.String, ([name]: readonly [string, unknown]) => name);
 
 export const formatTags = (tags: Tags): string =>

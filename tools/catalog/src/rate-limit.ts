@@ -47,7 +47,6 @@ const settled = (
 };
 
 /**
- * @hime5 catalog.rate-limit.fetch-response
  * @stability unstable
  */
 export const fetchResponse = Effect.fn(function* fetching(url: string) {

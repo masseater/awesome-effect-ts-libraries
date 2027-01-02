@@ -17,9 +17,6 @@ const stableEffect4 = (versions: readonly string[]): readonly SemVer.SemVer[] =>
     Arr.sortBy(SemVer.Order),
   );
 
-export const latestEffect4 = (effectVersions: readonly string[]): Option.Option<string> =>
-  pipe(stableEffect4(effectVersions), Arr.last, Option.map(SemVer.format));
-
 export const judge = (range: string, effectVersions: readonly string[]): Option.Option<Verdict> =>
   pipe(
     Result.getSuccess(SemVerRange.parse(range)),

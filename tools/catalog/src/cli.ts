@@ -57,7 +57,11 @@ const outputsOf = (catalog: Catalog, tags: Tags): readonly Output[] => [
 
 const staleIn = Effect.fn(function* listing(dir: string, outputs: readonly Output[]) {
   const fs = yield* FileSystem.FileSystem;
-  const names = yield* Effect.orElseSucceed(fs.readDirectory(dir), (): readonly string[] => []);
+  const names = yield* fs
+    .readDirectory(dir)
+    .pipe(
+      Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed<readonly string[]>([])),
+    );
   return pipe(
     names,
     Arr.map((name) => `${dir}${name}`),
@@ -100,7 +104,7 @@ const checkRendered = Effect.fn(function* checking(
     outputs,
     ({ file, text }) =>
       fs.readFileString(file).pipe(
-        Effect.orElseSucceed(() => ""),
+        Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed("")),
         Effect.map((current) => current !== text),
       ),
     { concurrency: CONCURRENCY },

@@ -1,7 +1,7 @@
 import { Option } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 
-import { judge, latestEffect4 } from "./compatibility.ts";
+import { judge } from "./compatibility.ts";
 
 /** @hime5 catalog.compatibility-test.versions */
 const versions = ["3.22.6", "4.0.0-rc.118", "4.0.0", "4.1.7", "4.2.1", "4.3.0-beta.1"];
@@ -39,11 +39,5 @@ describe("judge", () => {
 
   it("returns none for a range it cannot read", () => {
     expect(judge("workspace:^", versions)).toStrictEqual(Option.none());
-  });
-});
-
-describe("latestEffect4", () => {
-  it("skips pre-releases", () => {
-    expect(latestEffect4(versions)).toStrictEqual(Option.some("4.2.1"));
   });
 });
